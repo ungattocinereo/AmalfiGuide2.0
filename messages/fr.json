@@ -150,7 +150,8 @@
       "places": "Lieux",
       "days": "Jours",
       "list": "Liste",
-      "greg": "Greg"
+      "greg": "Greg",
+      "info": "Pratique"
     },
     "today": {
       "sunset": "Coucher du soleil à {t}",
@@ -163,7 +164,8 @@
       "now": "Revenir à maintenant",
       "plan": "Que faire aujourd'hui",
       "planTomorrow": "Que faire demain",
-      "guide": "Tout le guide"
+      "guide": "Tout le guide",
+      "drag": "Glissez sur le ciel pour déplacer le soleil"
     },
     "part": {
       "morning": "Matin",
@@ -287,10 +289,19 @@
       "bags": "Combien de bagages",
       "note": "Autre chose à préciser à Greg",
       "preview": "Votre message pour Greg",
-      "send": "Envoyer sur WhatsApp",
-      "proto": "Prototype : le numéro de Greg, les prix et les conditions ne sont pas encore renseignés.",
+      "send": "Envoyer à Greg",
       "hello": "Bonjour Greg, je vous écris depuis votre guide.",
-      "need": "J'ai besoin de : {x}."
+      "need": "J'ai besoin de : {x}.",
+      "name": "Votre nom",
+      "contact": "E-mail ou numéro WhatsApp",
+      "contactHint": "Greg répond ici.",
+      "contactError": "Ajoutez un e-mail ou un numéro pour que Greg puisse répondre.",
+      "sending": "Envoi…",
+      "sent": "Demande envoyée",
+      "sentSub": "Greg répondra à {x}.",
+      "error": "Envoi impossible. Copiez le message et réessayez plus tard.",
+      "privacy": "Votre contact n'est transmis qu'à Greg, pour répondre à cette demande.",
+      "done": "Terminé"
     },
     "opt": {
       "other": "Autre",
@@ -344,6 +355,35 @@
     "u": {
       "h": "h",
       "min": "min"
+    },
+    "info": {
+      "title": "Se déplacer et plus",
+      "sub": "Billets, bus, parkings et les autres guides de Greg sur Amalfi.Day.",
+      "transport": "Transports",
+      "more": "Aussi sur Amalfi.Day",
+      "tickets": "Où acheter les billets",
+      "ticketsDesc": "Billets papier et applis pour bus, ferries et trains.",
+      "buses": "Bus et horaires",
+      "busesDesc": "Lignes SITA le long de la côte, avec les horaires à télécharger.",
+      "ferries": "Horaires des ferries",
+      "ferriesDesc": "Liaisons maritimes le long de la côte et vers les îles.",
+      "shuttle": "Navette aéroport",
+      "shuttleDesc": "Bus direct entre l'aéroport de Naples et la côte : Maiori, Minori, Ravello, Atrani, Amalfi.",
+      "shuttleBook": "Réserver en ligne",
+      "shuttleInfo": "Page du transporteur",
+      "shuttleAll": "Toutes les options depuis Naples",
+      "statusOk": "Le site de réservation répond. Vérifié à {t}.",
+      "statusDown": "Le site de réservation ne répond pas pour l'instant. Vérifié à {t}.",
+      "statusChecking": "Vérification du site de réservation…",
+      "season": "En service : {x}",
+      "parking": "Guide des parkings",
+      "parkingDesc": "Où laisser la voiture à Amalfi, Atrani et aux alentours.",
+      "moto": "Routes à moto",
+      "motoDesc": "Les routes préférées de Greg en scooter ou à moto.",
+      "beaches": "Avis sur les plages",
+      "beachesDesc": "Des notes sincères sur les plages de la côte.",
+      "blog": "Le blog de Greg",
+      "blogDesc": "Nouvelles et histoires de la côte."
     }
   }
 }

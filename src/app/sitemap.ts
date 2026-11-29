@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getCanonicalSlugs } from '@/lib/markdown-parser'
 
-const TAB_PATHS = ['/places', '/days', '/list', '/greg'] as const
+const TAB_PATHS = ['/places', '/info', '/list', '/greg', '/days'] as const
 
 const baseUrl = 'https://guide.amalfi.day'
 const locales = ['en', 'it', 'es', 'fr', 'de', 'ru'] as const

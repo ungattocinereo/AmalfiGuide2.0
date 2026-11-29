@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
+import { useTheme } from "next-themes";
 import { OPEN_COOKIE_BANNER_EVENT } from "@/components/cookie-banner";
 import { LEGAL_LINKS, STAY_LINKS } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
@@ -12,16 +13,19 @@ import { ATRANI, GUIDE_TIME_ZONE, hhmm, skyPhase, type SunTimes } from "@/lib/gu
 import { useGuide } from "./guide-context";
 import { Icon } from "./icons";
 import { Meter, Photo, PlaceName, PlaceTile, ServiceChips, placeHref } from "./place-bits";
+import { setRootTheme, type ThemeName } from "./theme";
 
 const SCRUB_MIN = 300;
 const SCRUB_MAX = 1410;
 const DAY_END = 1380; // after 23:00 the plan is for tomorrow
 
-/* The sun's path: a quadratic curve from the left horizon to the right one. */
-const ARC = "M24 130 Q180 -50 336 130";
+/* The sun's path: a quadratic curve from the left horizon to the right one.
+   Its x runs evenly with time, so a finger dragged across the sky stays over the sun. */
+const HORIZON = 175;
+const ARC = `M24 ${HORIZON} Q180 -115 336 ${HORIZON}`;
 const arcAt = (u: number): [number, number] => [
-    (1 - u) * (1 - u) * 24 + 2 * (1 - u) * u * 180 + u * u * 336,
-    (1 - u) * (1 - u) * 130 + 2 * (1 - u) * u * -50 + u * u * 130,
+    24 + 312 * u,
+    (1 - u) * (1 - u) * HORIZON + 2 * (1 - u) * u * -115 + u * u * HORIZON,
 ];
 const ARC_STEPS = 200;
 const ARC_LENGTHS = (() => {
@@ -34,16 +38,10 @@ const ARC_LENGTHS = (() => {
     }
     return lengths;
 })();
-/** The point a given share of the way along the arc, by length, so it matches the drawn stroke. */
-function arcPoint(share: number): [number, number] {
-    const target = share * ARC_LENGTHS[ARC_STEPS];
-    let i = 1;
-    while (i < ARC_STEPS && ARC_LENGTHS[i] < target) i++;
-    const span = ARC_LENGTHS[i] - ARC_LENGTHS[i - 1] || 1;
-    return arcAt((i - 1 + (target - ARC_LENGTHS[i - 1]) / span) / ARC_STEPS);
-}
+/** How much of the arc's length lies before the point at `u`, 0 to 1. */
+const arcShare = (u: number) => ARC_LENGTHS[Math.round(u * ARC_STEPS)] / ARC_LENGTHS[ARC_STEPS];
 
-const STARS: [number, number][] = [[40, 22], [78, 48], [112, 16], [150, 40], [205, 14], [238, 44], [262, 20], [318, 58], [334, 26], [20, 70], [176, 70], [296, 92]];
+const STARS: [number, number][] = [[40, 22], [78, 58], [112, 16], [150, 44], [205, 14], [238, 50], [262, 22], [318, 76], [334, 30], [20, 96], [64, 130], [300, 124]];
 
 function useTemperature(): number | null {
     const [temperature, setTemperature] = useState<number | null>(null);
@@ -79,37 +77,112 @@ function useEntrance(run: boolean): number {
     return progress;
 }
 
-function Sky({ minute, sun, entrance }: { minute: number | null; sun: SunTimes | null; entrance: number }) {
+/**
+ * While the guest has turned the sun into the night, the whole guide goes dark,
+ * and returns to their own theme when the sun comes back. Nothing is saved.
+ * The colours fade by themselves (see the @property rules in guide.css), so a
+ * drag in progress is never interrupted.
+ */
+function useNightTheme(night: boolean) {
+    const { resolvedTheme } = useTheme();
+    const own: ThemeName = resolvedTheme === "dark" ? "dark" : "light";
+    const forced = useRef(false);
+    const ownRef = useRef(own);
+    useEffect(() => {
+        ownRef.current = own;
+        const want = night && own !== "dark";
+        if (want === forced.current) return;
+        forced.current = want;
+        setRootTheme(want ? "dark" : own);
+    }, [night, own]);
+    useEffect(
+        () => () => {
+            if (forced.current) setRootTheme(ownRef.current);
+        },
+        [],
+    );
+}
+
+/** Marks a picture as loaded so CSS can bring it in, also when it came from the cache. */
+const markLoaded = (image: HTMLImageElement | null) => {
+    if (image?.complete && image.naturalWidth) image.dataset.in = "1";
+};
+
+type SkyProps = {
+    minute: number | null;
+    sun: SunTimes | null;
+    entrance: number;
+    /** Called with a new minute while the guest drags across the sky. */
+    onScrub: (minute: number) => void;
+};
+
+function Sky({ minute, sun, entrance, onScrub }: SkyProps) {
     const { t } = useGuide();
+    const drag = useRef<{ x: number; from: number; active: boolean } | null>(null);
     const ready = minute !== null && sun !== null;
     const share = ready ? Math.min(1, Math.max(0, (minute - sun.rise) / (sun.set - sun.rise))) * entrance : 0;
     const up = ready && minute >= sun.rise && minute <= sun.set;
-    const [x, y] = arcPoint(share);
+    const [x, y] = arcAt(share);
+
+    const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+        if (minute === null) return;
+        drag.current = { x: event.clientX, from: minute, active: false };
+    };
+    const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+        const state = drag.current;
+        if (!state) return;
+        const dx = event.clientX - state.x;
+        if (!state.active) {
+            if (Math.abs(dx) < 6) return;
+            state.active = true;
+            try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+            } catch {
+                // Capture is a nicety: the drag still works while the pointer stays over the sky.
+            }
+        }
+        // One sweep across the card covers the whole day.
+        const perPixel = (SCRUB_MAX - SCRUB_MIN) / event.currentTarget.clientWidth;
+        const next = Math.round((state.from + dx * perPixel) / 5) * 5;
+        onScrub(Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, next)));
+    };
+    const endDrag = () => {
+        drag.current = null;
+    };
+
     return (
-        <div className="g-sky" data-phase={ready ? skyPhase(minute, sun) : "day"}>
-            <svg viewBox="0 0 360 150" role="img" aria-label={sun ? `${t("contextWidget.sunset")} ${hhmm(sun.set)}` : t("contextWidget.sunset")}>
+        <div
+            className="g-sky"
+            data-phase={ready ? skyPhase(minute, sun) : "day"}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+        >
+            <svg viewBox="0 0 360 210" role="img" aria-label={sun ? `${t("contextWidget.sunset")} ${hhmm(sun.set)}` : t("contextWidget.sunset")}>
                 <g className="g-stars">
                     {STARS.map(([cx, cy], i) => (
                         <circle key={i} cx={cx} cy={cy} r={i % 3 ? 1 : 1.6} />
                     ))}
                 </g>
-                <path className="g-moon" d="M300 30a13 13 0 1 0 13 16 10.5 10.5 0 0 1-13-16z" />
+                <path className="g-moon" d="M306 34a13 13 0 1 0 13 16 10.5 10.5 0 0 1-13-16z" />
                 <path className="g-arc-base" d={ARC} />
-                <path className="g-arc-done" d={ARC} pathLength={100} strokeDasharray={`${share * 100} 100`} style={{ opacity: up ? 1 : 0.3 }} />
-                <line className="g-horizon" x1="0" y1="130" x2="360" y2="130" />
+                <path className="g-arc-done" d={ARC} pathLength={100} strokeDasharray={`${arcShare(share) * 100} 100`} style={{ opacity: up ? 1 : 0.3 }} />
+                <line className="g-horizon" x1="0" y1={HORIZON} x2="360" y2={HORIZON} />
                 {sun ? (
                     <>
-                        <text x="24" y="146" textAnchor="middle" className="g-t-big">{hhmm(sun.rise)}</text>
-                        <text x="336" y="146" textAnchor="middle" className="g-t-big">{hhmm(sun.set)}</text>
-                        <text x="52" y="146">{t("guide.today.sunrise")}</text>
-                        <text x="308" y="146" textAnchor="end">{t("guide.today.sunsetShort")}</text>
+                        <text x="24" y="196" textAnchor="middle" className="g-t-big">{hhmm(sun.rise)}</text>
+                        <text x="336" y="196" textAnchor="middle" className="g-t-big">{hhmm(sun.set)}</text>
+                        <text x="52" y="196">{t("guide.today.sunrise")}</text>
+                        <text x="308" y="196" textAnchor="end">{t("guide.today.sunsetShort")}</text>
                     </>
                 ) : null}
-                <circle className="g-sun" r="9" cx={x} cy={y} style={{ opacity: up ? 1 : 0 }} />
+                <circle className="g-sun" r="11" cx={x} cy={y} style={{ opacity: up ? 1 : 0 }} />
             </svg>
+            {/* The town stands in front of the sky and rises above the card; the sun passes behind it. */}
             <div className="g-sky-art">
-                <Image className="g-day" src="/guide-v2/atrani.webp" alt="Atrani" fill sizes="230px" priority />
-                <Image className="g-night" src="/guide-v2/atrani-night.webp" alt="" fill sizes="230px" />
+                <Image ref={markLoaded} onLoad={(event) => markLoaded(event.currentTarget)} className="g-day" src="/guide-v2/atrani.webp" alt="Atrani" fill sizes="(min-width: 900px) 400px, 70vw" priority draggable={false} />
+                <Image ref={markLoaded} onLoad={(event) => markLoaded(event.currentTarget)} className="g-night" src="/guide-v2/atrani-night.webp" alt="" fill sizes="(min-width: 900px) 400px, 70vw" draggable={false} />
             </div>
         </div>
     );
@@ -124,6 +197,7 @@ export function TodayScreen() {
     const entrance = useEntrance(now !== null);
 
     const minute = picked ?? now?.min ?? null;
+    useNightTheme(picked !== null && sun !== null && skyPhase(picked, sun) === "night");
     const late = minute !== null && minute >= DAY_END;
     const planFor = now ? (late ? (now.day + 1) % 7 : now.day) : null;
     const parts = useMemo(
@@ -154,7 +228,7 @@ export function TodayScreen() {
                     <p className="g-today-sub"><b>{headline}</b> {detail}</p>
                 </div>
                 <div>
-                    <Sky minute={minute} sun={sun} entrance={entrance} />
+                    <Sky minute={minute} sun={sun} entrance={entrance} onScrub={setPicked} />
                     <div className="g-scrub">
                         <input
                             type="range"
@@ -170,6 +244,7 @@ export function TodayScreen() {
                             <button type="button" className="g-link-btn" onClick={() => setPicked(null)}>{t("guide.today.now")}</button>
                         ) : null}
                     </div>
+                    <p className="g-small g-muted g-sky-hint">{t("guide.today.drag")}</p>
                 </div>
             </div>
 

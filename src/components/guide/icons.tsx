@@ -35,6 +35,10 @@ const SYMBOLS = {
     clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
     copy: <><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M5.5 15.5h-1v-11h11v1" /></>,
     send: <path d="M12 19V6M6.5 11.5 12 6l5.500 5.500" />,
+    parking: <><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" /><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3" /></>,
+    moto: <><circle cx="6" cy="16.5" r="2.5" /><circle cx="18" cy="16.5" r="2.5" /><path d="M8.5 16.5h7L14 9.5h-2.5M14 9.5l2.5-2M6 14l4-1 2 3.5" /></>,
+    umbrella: <path d="M3.5 12a8.5 8.5 0 0 1 17 0zM12 12v7a2 2 0 0 1-4 0M12 3.5v-1" />,
+    book: <path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof SYMBOLS;

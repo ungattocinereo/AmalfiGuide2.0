@@ -9,6 +9,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { LANGUAGES, type Language } from "@/lib/i18n/types";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
+import { setRootTheme, withThemeTransition } from "./theme";
 
 const noop = () => () => {};
 /** False on the server and during hydration, true afterwards. */
@@ -74,7 +75,17 @@ export function TopBar() {
                 type="button"
                 className="g-pill-btn"
                 aria-label={t(dark ? "navbar.lightMode" : "navbar.darkMode")}
-                onClick={() => setTheme(dark ? "light" : "dark")}
+                onClick={(event) => {
+                    const next = dark ? "light" : "dark";
+                    const box = event.currentTarget.getBoundingClientRect();
+                    withThemeTransition(
+                        () => {
+                            setRootTheme(next); // so the change is on screen inside the transition
+                            setTheme(next);
+                        },
+                        { x: box.left + box.width / 2, y: box.top + box.height / 2 },
+                    );
+                }}
             >
                 <Icon name="moon" />
             </button>
@@ -85,7 +96,7 @@ export function TopBar() {
 const TABS: { href: string; key: string; icon?: IconName }[] = [
     { href: "/", key: "today", icon: "sun" },
     { href: "/places", key: "places", icon: "pin" },
-    { href: "/days", key: "days", icon: "route" },
+    { href: "/info", key: "info", icon: "ticket" },
     { href: "/list", key: "list", icon: "list" },
     { href: "/greg", key: "greg" },
 ];

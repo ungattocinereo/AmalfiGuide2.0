@@ -7,20 +7,20 @@ import { useGuide } from "./guide-context";
 import { Icon } from "./icons";
 import { PlaceRow } from "./place-bits";
 
-type Filters = { type: PlaceType | "all"; area: "" | "atrani" | "amalfi" | "beyond"; open: boolean; query: string };
-const NO_FILTERS: Filters = { type: "all", area: "", open: false, query: "" };
+type Filters = { type: PlaceType | "all"; area: "" | "atrani" | "amalfi" | "beyond"; open: boolean };
+const NO_FILTERS: Filters = { type: "all", area: "", open: false };
 const TYPES: PlaceType[] = ["eat", "see", "hike", "swim", "shop"];
 
-export function PlacesScreen({ search }: { search: Record<string, string> }) {
+/** Every place of the guide by section. Filters only: with under thirty places a search adds nothing. */
+export function PlacesScreen() {
     const { sections, now, t } = useGuide();
     const [filters, setFilters] = useState<Filters>(NO_FILTERS);
-    const words = filters.query.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
 
     const matches = (place: GuidePlace): boolean => {
         if (filters.type !== "all" && place.type !== filters.type) return false;
         if (filters.area === "beyond" ? place.area === "atrani" || place.area === "amalfi" : filters.area && place.area !== filters.area) return false;
         if (filters.open && now && !hoursInfo(place.hours, now.day, now.min)?.open) return false;
-        return words.every((word) => search[place.id]?.includes(word));
+        return true;
     };
     const visible = sections.map((section) => section.items.filter(matches));
     const total = visible.reduce((n, items) => n + items.length, 0);
@@ -32,20 +32,8 @@ export function PlacesScreen({ search }: { search: Record<string, string> }) {
         <div className="g-wrap">
             <div className="g-screen-head"><h1 className="g-h-screen">{t("guide.tab.places")}</h1></div>
             <div className="g-filters">
-                <label className="g-search">
-                    <Icon name="search" />
-                    <input
-                        type="search"
-                        enterKeyHint="search"
-                        autoComplete="off"
-                        placeholder={t("guide.ask.placeholder")}
-                        aria-label={t("guide.ask.placeholder")}
-                        value={filters.query}
-                        onChange={(event) => setFilters((f) => ({ ...f, query: event.target.value }))}
-                    />
-                </label>
                 <div className="g-chips">
-                    <button type="button" className="g-chip" aria-pressed={filters.type === "all" && !filters.open && !filters.area} onClick={() => setFilters((f) => ({ ...NO_FILTERS, query: f.query }))}>{t("guide.f.all")}</button>
+                    <button type="button" className="g-chip" aria-pressed={filters.type === "all" && !filters.open && !filters.area} onClick={() => setFilters(NO_FILTERS)}>{t("guide.f.all")}</button>
                     <button type="button" className="g-chip" aria-pressed={filters.open} onClick={() => setFilters((f) => ({ ...f, open: !f.open }))}>{t("meta.openNow")}</button>
                     {TYPES.map((type) => (
                         <button key={type} type="button" className="g-chip" aria-pressed={filters.type === type} onClick={() => setFilters((f) => ({ ...f, type }))}>

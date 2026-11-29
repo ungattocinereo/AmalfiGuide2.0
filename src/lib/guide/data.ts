@@ -46,7 +46,6 @@ type Guide = {
     sections: GuideSection[];
     all: GuidePlace[];
     items: Map<string, { item: PlaceItem; place: GuidePlace; section: number }>;
-    search: Record<string, string>;
 };
 
 const cache = new Map<Language, Guide>();
@@ -68,7 +67,6 @@ function build(language: Language): Guide {
     const parsed = parseMarkdownContentForLanguage(language);
     const [intro, ...body] = parsed;
     const items: Guide["items"] = new Map();
-    const search: Record<string, string> = {};
     const problems: string[] = [];
 
     const sections = body.map((section, si) => ({
@@ -106,13 +104,12 @@ function build(language: Language): Guide {
                 sunsetHint: full.includes(SUNSET_WORD[language]),
             };
             items.set(item.slug, { item, place, section: si });
-            search[meta.id] = full;
             return place;
         }),
     }));
 
     if (problems.length) throw new Error(`Guide: card text rule broken\n${problems.join("\n")}`);
-    return { introTitle: intro?.title ?? "", sections, all: sections.flatMap((s) => s.items), items, search };
+    return { introTitle: intro?.title ?? "", sections, all: sections.flatMap((s) => s.items), items };
 }
 
 function guide(language: Language): Guide {
@@ -127,11 +124,6 @@ function guide(language: Language): Guide {
 /** Sections with their places, as the screens need them. */
 export function getGuideSections(language: Language): GuideSection[] {
     return guide(language).sections;
-}
-
-/** Lower-cased full text per place id, for the guide search. */
-export function getSearchIndex(language: Language): Record<string, string> {
-    return guide(language).search;
 }
 
 // Long source paragraphs are split at sentence ends so the page reads in short blocks.

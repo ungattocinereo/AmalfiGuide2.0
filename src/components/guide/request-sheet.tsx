@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GO_LINKS, GREG_WHATSAPP, SERVICES, type RequestGroup } from "@/data/guide-meta";
+import { useLocale } from "next-intl";
+import { CONTACT_ENDPOINT, CONTACT_LIMITS, CONTACT_MIN_FILL_MS, GO_LINKS, REQUEST_EN, SERVICES, type RequestGroup } from "@/data/guide-meta";
 import type { ServiceKey } from "@/lib/guide/types";
 import { useGuide, type GuideRequest, type Translate } from "./guide-context";
 import { Icon, type IconName } from "./icons";
 import { GoList } from "./place-bits";
 
-const optionLabel = (t: Translate, option: string) => (/^(opt|req|plan)\./.test(option) ? t(`guide.${option}`) : option);
+const isKey = (option: string) => /^(opt|req|plan)\./.test(option);
+const optionLabel = (t: Translate, option: string) => (isKey(option) ? t(`guide.${option}`) : option);
+const english = (key: string) => REQUEST_EN[key] ?? key;
+const clip = (text: string, max: number) => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);
+
+/** An email, or a phone number with at least seven digits. Same rule as the contact API. */
+const validContact = (value: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || (value.replace(/\D/g, "").length >= 7 && !/https?:|www\./i.test(value));
 
 function initialValues(service: ServiceKey, plan?: string): Record<string, string> {
     const values: Record<string, string> = { when: "req.today" };
@@ -16,21 +24,34 @@ function initialValues(service: ServiceKey, plan?: string): Record<string, strin
     return values;
 }
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () => void }) {
     const { t, toast } = useGuide();
+    const locale = useLocale();
     const service = SERVICES[request.service];
     const [values, setValues] = useState(() => initialValues(request.service, request.plan));
     const [note, setNote] = useState("");
+    const [name, setName] = useState("");
+    const [contact, setContact] = useState("");
+    const [trap, setTrap] = useState("");
+    const [contactError, setContactError] = useState(false);
+    const [status, setStatus] = useState<Status>("idle");
     const close = useRef<HTMLButtonElement>(null);
+    const contactField = useRef<HTMLInputElement>(null);
+    const openedAt = useRef(0);
 
     useEffect(() => {
+        openedAt.current = Date.now();
         close.current?.focus();
     }, []);
 
+    const chosen = service.groups.filter((g) => values[g.key]);
+    /** What the guest reads and could send themselves, in their language. */
     const message = [
         t("guide.req.hello"),
         t("guide.req.need", { x: t(`guide.svc.${request.service}`) }),
-        ...service.groups.filter((g) => values[g.key]).map((g) => `${t(`guide.${g.label}`)}: ${optionLabel(t, values[g.key])}`),
+        ...chosen.map((g) => `${t(`guide.${g.label}`)}: ${optionLabel(t, values[g.key])}`),
         ...(note.trim() ? [note.trim()] : []),
     ].join("\n");
 
@@ -38,6 +59,49 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
         const done = () => toast(t("guide.act.copied"));
         navigator.clipboard?.writeText(message).then(done, done);
     };
+
+    const send = async () => {
+        const reply = contact.trim();
+        if (!validContact(reply) || reply.length > CONTACT_LIMITS.contact) {
+            setContactError(true);
+            contactField.current?.focus();
+            return;
+        }
+        setContactError(false);
+        setStatus("sending");
+        // What Greg reads in Telegram: the choices in English, then the guest's own words.
+        const facts = chosen.map((g) => `${english(g.label)}: ${isKey(values[g.key]) ? english(values[g.key]) : values[g.key]}`);
+        const when = values.when ? english(values.when) : "Not specified";
+        const body = {
+            name: clip(name.trim(), CONTACT_LIMITS.name),
+            contact: reply,
+            service: clip(`Guide · ${english(`svc.${request.service}`)}`, CONTACT_LIMITS.service),
+            dates: clip([when, ...facts.filter((line) => !line.startsWith("When:"))].join("; "), CONTACT_LIMITS.dates),
+            message: clip(
+                [`Request from the guide (guide.amalfi.day), language: ${locale}, page: ${window.location.pathname}`, ...facts, "", "Guest's message:", message].join("\n"),
+                CONTACT_LIMITS.message,
+            ),
+            company_website: trap,
+            _form_started_at: openedAt.current,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            language: navigator.language,
+            page: window.location.href,
+        };
+        try {
+            // The API drops a form sent too soon after opening, without saying so: wait it out.
+            const wait = CONTACT_MIN_FILL_MS - (Date.now() - openedAt.current);
+            if (wait > 0) await new Promise((resolve) => window.setTimeout(resolve, wait));
+            const response = await fetch(CONTACT_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            });
+            setStatus(response.ok ? "sent" : "error");
+        } catch {
+            setStatus("error");
+        }
+    };
+
     const group = (g: RequestGroup) => (
         <fieldset key={g.key} className="g-grp">
             <legend>{t(`guide.${g.label}`)}</legend>
@@ -57,8 +121,26 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
         </fieldset>
     );
 
+    if (status === "sent") {
+        return (
+            <div className="g-wrap g-req g-sent" role="status">
+                <Icon name="check" />
+                <h2>{t("guide.req.sent")}</h2>
+                <p className="g-lead">{t("guide.req.sentSub", { x: contact.trim() })}</p>
+                <button ref={close} type="button" className="g-btn g-btn-main" onClick={onClose}>{t("guide.req.done")}</button>
+            </div>
+        );
+    }
+
     return (
-        <div className="g-wrap g-req">
+        <form
+            className="g-wrap g-req"
+            noValidate
+            onSubmit={(event) => {
+                event.preventDefault();
+                if (status !== "sending") void send();
+            }}
+        >
             <div className="g-req-head">
                 <Icon name={service.icon as IconName} />
                 <h2>{t(`guide.svc.${request.service}`)}</h2>
@@ -71,27 +153,54 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
             {service.groups.map(group)}
             <label className="g-grp">
                 <span className="g-grp-label">{t("guide.req.note")}</span>
-                <textarea className="g-note" value={note} onChange={(event) => setNote(event.target.value)} />
+                <textarea className="g-note" value={note} maxLength={600} onChange={(event) => setNote(event.target.value)} />
             </label>
+            <label className="g-grp">
+                <span className="g-grp-label">{t("guide.req.name")}</span>
+                <input className="g-field" type="text" autoComplete="name" maxLength={CONTACT_LIMITS.name} value={name} onChange={(event) => setName(event.target.value)} />
+            </label>
+            <label className="g-grp">
+                <span className="g-grp-label">{t("guide.req.contact")}</span>
+                <input
+                    ref={contactField}
+                    className="g-field"
+                    type="text"
+                    inputMode="email"
+                    autoComplete="email"
+                    maxLength={CONTACT_LIMITS.contact}
+                    aria-invalid={contactError}
+                    aria-describedby="g-contact-hint"
+                    value={contact}
+                    onChange={(event) => {
+                        setContact(event.target.value);
+                        if (contactError) setContactError(false);
+                    }}
+                />
+                <span id="g-contact-hint" className={contactError ? "g-field-error" : "g-small g-muted"}>
+                    {contactError ? t("guide.req.contactError") : t("guide.req.contactHint")}
+                </span>
+            </label>
+            {/* Not for people: bots fill it in, and the API then ignores the form. */}
+            <input className="g-hp" type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(event) => setTrap(event.target.value)} />
             <div className="g-grp">
                 <p className="g-grp-label">{t("guide.req.preview")}</p>
                 <p className="g-bubble">{message}</p>
             </div>
-            {GREG_WHATSAPP ? null : <p className="g-proto">{t("guide.req.proto")}</p>}
+            <p className="g-small g-muted">{t("guide.req.privacy")}</p>
+            {status === "error" ? <p className="g-field-error" role="alert">{t("guide.req.error")}</p> : null}
             <div className="g-d-bar">
-                {/* Without a number WhatsApp opens its own contact picker. */}
-                <a className="g-btn g-btn-main" href={`https://wa.me/${GREG_WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
-                    {t("guide.req.send")}
-                </a>
+                <button type="submit" className="g-btn g-btn-main" disabled={status === "sending"}>
+                    {t(status === "sending" ? "guide.req.sending" : "guide.req.send")}
+                </button>
                 <button type="button" className="g-bar-tick" aria-label={t("guide.act.copy")} onClick={copy}>
                     <Icon name="copy" />
                 </button>
             </div>
-        </div>
+        </form>
     );
 }
 
-/** The request to Greg: the guest picks options, the guide writes the message in their language. */
+/** The request to Greg: the guest picks options, the guide writes the message and sends it to him. */
 export function RequestSheet() {
     const { request, closeRequest, t } = useGuide();
 

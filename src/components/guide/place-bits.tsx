@@ -162,6 +162,25 @@ export function PlaceTile({ place, hours }: { place: GuidePlace; hours: HoursInf
     );
 }
 
+/** A place as a small pill: round photo, name with its icon, one fact. For quick-pick rows. */
+export function PlacePill({ place }: { place: GuidePlace }) {
+    const { t, now } = useGuide();
+    const live = now ? hoursInfo(place.hours, now.day, now.min) : null;
+    let fact: React.ReactNode = <small>{AREA_NAME[place.area]}</small>;
+    if (live?.open) fact = <small className="g-on">{t("guide.why.openUntil", { t: hhmm(live.until) })}</small>;
+    else if (live && live.next !== null) fact = <small>{t("guide.why.opensAt", { t: hhmm(live.next) })}</small>;
+    else if (place.duration) fact = <small>{AREA_NAME[place.area]}, {place.duration}</small>;
+    return (
+        <Link className="g-pill-card" href={placeHref(place)}>
+            <Photo place={place} plain sizes="52px" />
+            <span>
+                <strong className="g-name"><PlaceName place={place} /></strong>
+                {fact}
+            </span>
+        </Link>
+    );
+}
+
 /** Lemons, the current rank and how far the next one is. */
 export function Meter() {
     const { state, t } = useGuide();

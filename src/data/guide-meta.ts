@@ -98,10 +98,15 @@ export const LEGAL_LINKS = [
 ] as const;
 
 /**
- * Greg's WhatsApp number in international format, digits only.
- * Empty until Greg provides it: WhatsApp then opens its own contact picker.
+ * Requests to Greg go to the contact API of amalfi.day, which forwards them
+ * to his Telegram. Same contract as the forms on the main site:
+ * name, contact, dates, service, message (+ the honeypot company_website).
  */
-export const GREG_WHATSAPP = "";
+export const CONTACT_ENDPOINT = "https://amalfi.day/api/contact";
+/** Server limits of that API. */
+export const CONTACT_LIMITS = { name: 80, contact: 120, dates: 160, service: 80, message: 2000 } as const;
+/** The API silently drops a form sent sooner than this after it was opened. */
+export const CONTACT_MIN_FILL_MS = 4000;
 
 /** An option that starts with "req." or "opt." is a message key under "guide"; anything else is shown as is. */
 export type RequestGroup = { key: string; label: string; options: string[] };
@@ -124,3 +129,81 @@ export const SERVICES: Record<ServiceKey, { icon: string; links?: boolean; group
 };
 
 export const SERVICE_KEYS = Object.keys(SERVICES) as ServiceKey[];
+
+/**
+ * English labels for the request Greg receives, so it reads the same
+ * whatever language the guest uses.
+ */
+export const REQUEST_EN: Record<string, string> = {
+    "svc.walk": "A walk with Greg",
+    "svc.guide": "Find a guide",
+    "svc.taxi": "Taxi and transfer",
+    "svc.ferry": "Ferry and bus",
+    "svc.tickets": "Tickets and bookings",
+    "svc.porter": "Luggage porters",
+    "svc.exp": "An experience",
+    "req.when": "When",
+    "req.people": "People",
+    "req.route": "Day",
+    "req.from": "From",
+    "req.to": "To",
+    "req.what": "What",
+    "req.lang": "Guide language",
+    "req.bags": "Bags",
+    "req.today": "Today",
+    "req.tomorrow": "Tomorrow",
+    "req.later": "Another day",
+    "req.gregPicks": "Greg decides",
+    "plan.atrani": "A slow day in Atrani",
+    "plan.amalfi": "Amalfi in one day",
+    "plan.valley": "Valley walk and lemons",
+    "plan.above": "Above the coast",
+    "opt.other": "Other",
+    "opt.airport": "Naples airport",
+    "opt.station": "Salerno station",
+    "opt.pier": "Ferry pier",
+    "opt.busstop": "Bus stop",
+    "opt.parking": "Car park",
+    "opt.apartment": "My apartment",
+    "opt.boat": "Boat trip",
+    "opt.cooking": "Cooking class",
+    "opt.lemon": "Lemon grove visit",
+    "opt.wine": "Wine tasting",
+    "opt.table": "A restaurant table",
+    "opt.concert": "A concert",
+    "opt.villa": "A villa or museum",
+    "opt.history": "History and towns",
+    "opt.hike": "A hike",
+    "opt.food": "Food and wine",
+};
+
+const MAIN_SITE = "https://amalfi.day";
+
+/** Cards of the Practical tab. Each one leads to a page Greg keeps on amalfi.day. */
+export type InfoCard = { key: string; icon: string; image: string; url: string };
+
+export const INFO_TRANSPORT: InfoCard[] = [
+    { key: "tickets", icon: "ticket", image: "info-tickets", url: `${MAIN_SITE}/timetables/#tickets` },
+    { key: "buses", icon: "bus", image: "info-bus", url: `${MAIN_SITE}/timetables/` },
+    { key: "ferries", icon: "ferry", image: "svc-ferry", url: `${MAIN_SITE}/ferry-timetables/` },
+    { key: "parking", icon: "parking", image: "info-parking", url: `${MAIN_SITE}/parking/` },
+];
+
+export const INFO_MORE: InfoCard[] = [
+    { key: "moto", icon: "moto", image: "info-moto", url: `${MAIN_SITE}/moto/` },
+    { key: "beaches", icon: "umbrella", image: "info-beaches", url: `${MAIN_SITE}/beaches/` },
+    { key: "blog", icon: "book", image: "info-blog", url: `${MAIN_SITE}/blog/` },
+];
+
+/** The Naples Airport shuttle. `book` and `info` are checked by /api/shuttle-status. */
+export const SHUTTLE = {
+    image: "info-shuttle",
+    book: "https://shuttlebus.pintourbus.com",
+    info: "https://www.pintourbus.com/en/shuttle-bus/",
+    all: `${MAIN_SITE}/how-to-get/`,
+    /**
+     * When the shuttle runs, e.g. "1 Apr – 31 Oct". The operator's site does not
+     * publish it in a readable form, so Greg fills it in. null: not shown.
+     */
+    season: null as string | null,
+};
