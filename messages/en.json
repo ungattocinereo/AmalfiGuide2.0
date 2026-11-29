@@ -132,7 +132,9 @@
       "evening": "Evening"
     }
   },
-  "accessibility": { "skipToGuide": "Skip to guide" },
+  "accessibility": {
+    "skipToGuide": "Skip to guide"
+  },
   "contextWidget": {
     "label": "Local context",
     "sunset": "Sunset",
@@ -142,5 +144,206 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "goTo": "Go to photo"
+  },
+  "guide": {
+    "tab": {
+      "places": "Places",
+      "days": "Days",
+      "list": "Checklist",
+      "greg": "Greg"
+    },
+    "today": {
+      "sunset": "Sunset at {t}",
+      "left": "{d} of daylight left",
+      "down": "The sun is down. Sunrise at {t}.",
+      "before": "Sunrise at {t}",
+      "sunrise": "Sunrise",
+      "sunsetShort": "Sunset",
+      "scrub": "Move the sun to plan another hour",
+      "now": "Back to now",
+      "plan": "What fits today",
+      "planTomorrow": "What fits tomorrow",
+      "guide": "The whole guide"
+    },
+    "part": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "afternoon": "Afternoon",
+      "golden": "Golden hour and sunset",
+      "evening": "Evening",
+      "now": "Now",
+      "done": "over"
+    },
+    "why": {
+      "openUntil": "Open until {t}",
+      "opensAt": "Opens at {t}",
+      "best": "Best time: {x}"
+    },
+    "game": {
+      "lemons": "Lemons: {n}",
+      "how": "One lemon for every place you tick off. Finish a day plan to earn its stamp.",
+      "rank0": "Guest",
+      "rank1": "Neighbour",
+      "rank2": "Regular",
+      "rank3": "Local",
+      "next": "{n} more to become {x}",
+      "top": "You know the coast like a local.",
+      "quest": "Today's challenge",
+      "questSub": "Tick it off today for a bonus lemon.",
+      "questDone": "Done. The bonus lemon is yours.",
+      "plus": "Lemons +{n}",
+      "stamp": "Day stamp earned: {x}",
+      "day": "Day {n} on the coast",
+      "stamps": "Day stamps"
+    },
+    "act": {
+      "visit": "Mark visited",
+      "visited": "Visited",
+      "save": "Add to my list",
+      "saved": "In my list",
+      "directions": "Get directions",
+      "more": "Read more",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "detail": {
+      "tip": "Greg's tip",
+      "more": "More from {x}",
+      "route": "Route map"
+    },
+    "days": {
+      "title": "Ready days",
+      "sub": "Days built from this guide. Tick the stops as you go.",
+      "progress": "{n} of {m}",
+      "withGreg": "Walk this day with Greg",
+      "addAll": "Add the day to my list",
+      "added": "Day added to your list"
+    },
+    "slot": {
+      "morning": "Morning",
+      "lunch": "Lunch",
+      "afternoon": "Afternoon",
+      "sunset": "Sunset",
+      "dinner": "Dinner"
+    },
+    "plan": {
+      "atrani": "A slow day in Atrani",
+      "amalfi": "Amalfi in one day",
+      "valley": "Valley walk and lemons",
+      "above": "Above the coast"
+    },
+    "list": {
+      "mine": "My list",
+      "mineEmpty": "Nothing here yet. Tap the bookmark on any place to add it.",
+      "browse": "Browse places",
+      "essentials": "Ten things not to miss",
+      "pack": "Before you head out",
+      "packSub": "Resets every morning.",
+      "note": "Ticks are kept on this phone only."
+    },
+    "pack": {
+      "water": "Water bottle",
+      "cash": "Cash for small bars and buses",
+      "shoes": "Shoes for stairs",
+      "sun": "Sunscreen and a hat",
+      "swim": "Swimsuit and towel",
+      "times": "Last ferry and bus times checked"
+    },
+    "greg": {
+      "title": "How can Greg help?",
+      "sub": "Pick what you need. The guide builds the request, you only send it.",
+      "help": "Need a hand?"
+    },
+    "svc": {
+      "walk": "A walk with Greg",
+      "guide": "Find a guide",
+      "taxi": "Taxi and transfer",
+      "ferry": "Ferry and bus",
+      "tickets": "Tickets and bookings",
+      "porter": "Luggage porters",
+      "exp": "An experience"
+    },
+    "svcDesc": {
+      "walk": "Greg shows you his places in person.",
+      "guide": "A local guide in your language.",
+      "taxi": "Airport, station or a ride along the coast.",
+      "ferry": "Timetables and help choosing a route.",
+      "tickets": "A table, a concert, a villa visit.",
+      "porter": "Bags carried up the stairs to your door.",
+      "exp": "Boat, cooking class, lemon grove."
+    },
+    "req": {
+      "when": "When",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "later": "Another day",
+      "people": "How many people",
+      "route": "Which day",
+      "gregPicks": "Greg decides",
+      "from": "From",
+      "to": "To",
+      "what": "What",
+      "lang": "Guide language",
+      "bags": "How many bags",
+      "note": "Anything else Greg should know",
+      "preview": "Your message to Greg",
+      "send": "Send on WhatsApp",
+      "proto": "Prototype: Greg's number, prices and terms are not filled in yet.",
+      "hello": "Hi Greg, I am writing from your guide.",
+      "need": "I need: {x}."
+    },
+    "opt": {
+      "other": "Other",
+      "airport": "Naples airport",
+      "station": "Salerno station",
+      "pier": "Ferry pier",
+      "busstop": "Bus stop",
+      "parking": "Car park",
+      "apartment": "My apartment",
+      "boat": "Boat trip",
+      "cooking": "Cooking class",
+      "lemon": "Lemon grove visit",
+      "wine": "Wine tasting",
+      "table": "A restaurant table",
+      "concert": "A concert",
+      "villa": "A villa or museum",
+      "history": "History and towns",
+      "hike": "A hike",
+      "food": "Food and wine"
+    },
+    "ask": {
+      "title": "A quick answer from the guide",
+      "placeholder": "Search the guide",
+      "q1": "Where can I eat right now?",
+      "q2": "Where to watch the sunset?",
+      "q3": "An easy walk",
+      "q4": "A beach near Atrani",
+      "found": "From the guide: {n}",
+      "none": "Nothing in the guide matches. Try a place name or a dish.",
+      "send": "Search"
+    },
+    "f": {
+      "all": "All",
+      "eat": "Eat",
+      "see": "See",
+      "hike": "Hike",
+      "swim": "Swim",
+      "shop": "Shop",
+      "beyond": "Beyond"
+    },
+    "places": {
+      "empty": "No places match these filters.",
+      "clear": "Clear filters"
+    },
+    "stay": {
+      "title": "Stay with Greg in Atrani"
+    },
+    "about": {
+      "title": "Who writes this guide"
+    },
+    "u": {
+      "h": "h",
+      "min": "min"
+    }
   }
 }

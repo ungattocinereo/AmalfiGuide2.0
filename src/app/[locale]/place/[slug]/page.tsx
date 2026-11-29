@@ -8,9 +8,8 @@ import {
     findPlaceBySlug,
     getCanonicalSlugs,
 } from "@/lib/markdown-parser";
-import { PlaceDetails } from "@/components/place-details";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import { PlaceScreen } from "@/components/guide/place-screen";
+import { getPlaceDetail } from "@/lib/guide/data";
 import { getLocaleUrl, SITE_URL } from "@/lib/site-config";
 import { buildPlaceJsonLd } from "@/lib/places-jsonld";
 
@@ -48,7 +47,7 @@ export async function generateMetadata({
     alternateLanguages["x-default"] = `${SITE_URL}/place/${slug}`;
 
     const title = `${place.name} | Amalfi.Day`;
-    const description = place.shortInfo || place.tagline || t("description");
+    const description = getPlaceDetail(locale as Language, slug)?.place.blurb || place.shortInfo || place.tagline || t("description");
 
     return {
         title,
@@ -85,22 +84,24 @@ export default async function PlacePage({
 
     setRequestLocale(locale);
 
-    const place = findPlaceBySlug(locale as Language, slug);
-    if (!place) notFound();
+    const detail = getPlaceDetail(locale as Language, slug);
+    if (!detail) notFound();
 
-    const jsonLd = buildPlaceJsonLd(place, locale);
+    const jsonLd = buildPlaceJsonLd(detail.item, locale);
 
     return (
-        <main id="guide-content" className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-200">
+        <main id="guide-content" className="g-app">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <Navbar />
-            <div className="pt-[72px] md:pt-[88px]">
-                <PlaceDetails item={place} layoutId={place.slug} mode="page" />
-            </div>
-            <Footer />
+            <PlaceScreen
+                place={detail.place}
+                paragraphs={detail.paragraphs}
+                links={detail.links}
+                sectionTitle={detail.sectionTitle}
+                more={detail.more}
+            />
         </main>
     );
 }

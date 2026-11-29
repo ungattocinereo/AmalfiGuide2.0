@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getCanonicalSlugs } from '@/lib/markdown-parser'
 
+const TAB_PATHS = ['/places', '/days', '/list', '/greg'] as const
+
 const baseUrl = 'https://guide.amalfi.day'
 const locales = ['en', 'it', 'es', 'fr', 'de', 'ru'] as const
 
@@ -26,6 +28,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: { languages: alternateLanguages },
     })
+  }
+
+  // The guide's other tabs
+  for (const path of TAB_PATHS) {
+    for (const locale of locales) {
+      const alternateLanguages: Record<string, string> = {}
+      for (const loc of locales) {
+        alternateLanguages[loc] = getLocaleUrl(loc, path)
+      }
+      entries.push({
+        url: getLocaleUrl(locale, path),
+        lastModified: now,
+        changeFrequency: 'weekly',
+        priority: path === '/places' ? 0.9 : 0.5,
+        alternates: { languages: alternateLanguages },
+      })
+    }
   }
 
   // Per-place pages — one URL per locale × slug, each with full hreflang alternates

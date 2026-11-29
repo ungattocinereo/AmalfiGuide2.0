@@ -16,7 +16,8 @@ export type PlaceItem = {
     shortInfoHtml: string;
     details: string;
     detailsHtml: string;
-    links: { label: string; url: string }[];
+    /** kind is the bold label of the link line, e.g. "Google Maps" or "TripAdvisor". */
+    links: { label: string; url: string; kind?: string }[];
     hours?: string;
     price?: string;
     duration?: string;
@@ -163,9 +164,11 @@ export function parseMarkdownContent(filePath: string): CategorySection[] {
             // Parse markdown links [Label](url)
             const linkMatch = line.match(/\[(.*?)\]\((.*?)\)/);
             if (linkMatch) {
+                const kindMatch = line.match(/\*\*([^*]+)\*\*/);
                 currentItem.links.push({
                     label: linkMatch[1],
-                    url: linkMatch[2]
+                    url: linkMatch[2],
+                    kind: kindMatch ? kindMatch[1].trim() : undefined
                 });
             }
             continue;

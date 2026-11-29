@@ -132,7 +132,9 @@
       "evening": "Soir"
     }
   },
-  "accessibility": { "skipToGuide": "Aller au guide" },
+  "accessibility": {
+    "skipToGuide": "Aller au guide"
+  },
   "contextWidget": {
     "label": "Contexte local",
     "sunset": "Coucher de soleil",
@@ -142,5 +144,206 @@
     "previous": "Photo précédente",
     "next": "Photo suivante",
     "goTo": "Aller à la photo"
+  },
+  "guide": {
+    "tab": {
+      "places": "Lieux",
+      "days": "Jours",
+      "list": "Liste",
+      "greg": "Greg"
+    },
+    "today": {
+      "sunset": "Coucher du soleil à {t}",
+      "left": "Encore {d} de jour",
+      "down": "Le soleil est couché. Lever à {t}.",
+      "before": "Lever du soleil à {t}",
+      "sunrise": "Lever",
+      "sunsetShort": "Coucher",
+      "scrub": "Déplacez le soleil pour prévoir une autre heure",
+      "now": "Revenir à maintenant",
+      "plan": "Que faire aujourd'hui",
+      "planTomorrow": "Que faire demain",
+      "guide": "Tout le guide"
+    },
+    "part": {
+      "morning": "Matin",
+      "midday": "Midi",
+      "afternoon": "Après-midi",
+      "golden": "Heure dorée et coucher du soleil",
+      "evening": "Soirée",
+      "now": "Maintenant",
+      "done": "terminé"
+    },
+    "why": {
+      "openUntil": "Ouvert jusqu'à {t}",
+      "opensAt": "Ouvre à {t}",
+      "best": "Meilleur moment : {x}"
+    },
+    "game": {
+      "lemons": "Citrons : {n}",
+      "how": "Un citron pour chaque lieu coché. Terminez une journée pour gagner son tampon.",
+      "rank0": "Invité",
+      "rank1": "Voisin",
+      "rank2": "Habitué",
+      "rank3": "Du coin",
+      "next": "Encore {n} pour devenir {x}",
+      "top": "Vous connaissez la côte comme quelqu'un du coin.",
+      "quest": "Défi du jour",
+      "questSub": "Cochez-le aujourd'hui pour un citron bonus.",
+      "questDone": "Fait. Le citron bonus est à vous.",
+      "plus": "Citrons +{n}",
+      "stamp": "Tampon du jour : {x}",
+      "day": "Jour {n} sur la côte",
+      "stamps": "Tampons des journées"
+    },
+    "act": {
+      "visit": "Marquer visité",
+      "visited": "Visité",
+      "save": "Ajouter à ma liste",
+      "saved": "Dans ma liste",
+      "directions": "Itinéraire",
+      "more": "Lire la suite",
+      "copy": "Copier",
+      "copied": "Copié"
+    },
+    "detail": {
+      "tip": "Le conseil de Greg",
+      "more": "Aussi dans {x}",
+      "route": "Carte de l'itinéraire"
+    },
+    "days": {
+      "title": "Journées prêtes",
+      "sub": "Des journées avec les lieux du guide. Cochez les étapes en chemin.",
+      "progress": "{n} sur {m}",
+      "withGreg": "Faire cette journée avec Greg",
+      "addAll": "Ajouter la journée à ma liste",
+      "added": "Journée ajoutée à votre liste"
+    },
+    "slot": {
+      "morning": "Matin",
+      "lunch": "Déjeuner",
+      "afternoon": "Après-midi",
+      "sunset": "Coucher du soleil",
+      "dinner": "Dîner"
+    },
+    "plan": {
+      "atrani": "Une journée tranquille à Atrani",
+      "amalfi": "Amalfi en une journée",
+      "valley": "Vallée et citrons",
+      "above": "Au-dessus de la côte"
+    },
+    "list": {
+      "mine": "Ma liste",
+      "mineEmpty": "Encore vide. Touchez le signet d'un lieu pour l'ajouter.",
+      "browse": "Parcourir les lieux",
+      "essentials": "Dix choses à ne pas manquer",
+      "pack": "Avant de sortir",
+      "packSub": "Remis à zéro chaque matin.",
+      "note": "Les coches restent uniquement sur ce téléphone."
+    },
+    "pack": {
+      "water": "Gourde",
+      "cash": "Espèces pour les bars et les bus",
+      "shoes": "Chaussures pour les escaliers",
+      "sun": "Crème solaire et chapeau",
+      "swim": "Maillot et serviette",
+      "times": "Horaires du dernier ferry et du dernier bus vérifiés"
+    },
+    "greg": {
+      "title": "Comment Greg peut-il vous aider ?",
+      "sub": "Choisissez ce qu'il vous faut. Le guide prépare la demande, vous l'envoyez.",
+      "help": "Besoin d'un coup de main ?"
+    },
+    "svc": {
+      "walk": "Une balade avec Greg",
+      "guide": "Trouver un guide",
+      "taxi": "Taxi et transfert",
+      "ferry": "Ferry et bus",
+      "tickets": "Billets et réservations",
+      "porter": "Porteurs de bagages",
+      "exp": "Une expérience"
+    },
+    "svcDesc": {
+      "walk": "Greg vous montre ses lieux en personne.",
+      "guide": "Un guide local dans votre langue.",
+      "taxi": "Aéroport, gare ou trajet le long de la côte.",
+      "ferry": "Horaires et aide pour choisir le trajet.",
+      "tickets": "Une table, un concert, la visite d'une villa.",
+      "porter": "Vos valises montées par les escaliers jusqu'à la porte.",
+      "exp": "Bateau, cours de cuisine, citronneraie."
+    },
+    "req": {
+      "when": "Quand",
+      "today": "Aujourd'hui",
+      "tomorrow": "Demain",
+      "later": "Un autre jour",
+      "people": "Combien de personnes",
+      "route": "Quelle journée",
+      "gregPicks": "Greg choisit",
+      "from": "De",
+      "to": "Vers",
+      "what": "Quoi",
+      "lang": "Langue du guide",
+      "bags": "Combien de bagages",
+      "note": "Autre chose à préciser à Greg",
+      "preview": "Votre message pour Greg",
+      "send": "Envoyer sur WhatsApp",
+      "proto": "Prototype : le numéro de Greg, les prix et les conditions ne sont pas encore renseignés.",
+      "hello": "Bonjour Greg, je vous écris depuis votre guide.",
+      "need": "J'ai besoin de : {x}."
+    },
+    "opt": {
+      "other": "Autre",
+      "airport": "Aéroport de Naples",
+      "station": "Gare de Salerne",
+      "pier": "Embarcadère",
+      "busstop": "Arrêt de bus",
+      "parking": "Parking",
+      "apartment": "Mon appartement",
+      "boat": "Sortie en bateau",
+      "cooking": "Cours de cuisine",
+      "lemon": "Visite d'une citronneraie",
+      "wine": "Dégustation de vins",
+      "table": "Une table au restaurant",
+      "concert": "Un concert",
+      "villa": "Une villa ou un musée",
+      "history": "Histoire et villages",
+      "hike": "Une randonnée",
+      "food": "Cuisine et vin"
+    },
+    "ask": {
+      "title": "Une réponse rapide du guide",
+      "placeholder": "Chercher dans le guide",
+      "q1": "Où manger maintenant ?",
+      "q2": "Où regarder le coucher du soleil ?",
+      "q3": "Une balade facile",
+      "q4": "Une plage près d'Atrani",
+      "found": "Dans le guide : {n}",
+      "none": "Rien dans le guide ne correspond. Essayez un nom de lieu ou un plat.",
+      "send": "Chercher"
+    },
+    "f": {
+      "all": "Tous",
+      "eat": "Manger",
+      "see": "Voir",
+      "hike": "Randonnées",
+      "swim": "Plages",
+      "shop": "Boutiques",
+      "beyond": "Alentours"
+    },
+    "places": {
+      "empty": "Aucun lieu avec ces filtres.",
+      "clear": "Effacer les filtres"
+    },
+    "stay": {
+      "title": "Séjournez chez Greg à Atrani"
+    },
+    "about": {
+      "title": "Qui écrit ce guide"
+    },
+    "u": {
+      "h": "h",
+      "min": "min"
+    }
   }
 }

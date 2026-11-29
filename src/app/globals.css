@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "mapbox-gl/dist/mapbox-gl.css";
+@import "./guide.css";
 
 @plugin "tailwindcss-animate";
 

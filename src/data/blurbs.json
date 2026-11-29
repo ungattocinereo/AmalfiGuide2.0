@@ -1,0 +1,503 @@
+{
+ "magdalene": {
+  "blurb": {
+   "en": "Piazzetta Umberto I, the village living room. Follow the green arrows and stop for a coffee.",
+   "it": "Piazzetta Umberto I, il salotto del paese. Segui le frecce verdi e fermati per un caffè.",
+   "es": "Piazzetta Umberto I, el salón del pueblo. Sigue las flechas verdes y tómate un café.",
+   "fr": "Piazzetta Umberto I, le salon du village. Suivez les flèches vertes et prenez un café.",
+   "de": "Piazzetta Umberto I, das Wohnzimmer des Dorfes. Grünen Pfeilen folgen, Kaffee trinken.",
+   "ru": "Пьяццетта Умберто I, гостиная деревни. Идите за зелёными стрелками и выпейте кофе."
+  },
+  "tip": {
+   "en": "Follow the green arrows (flood evacuation signs) to the piazzetta and have a coffee there.",
+   "it": "Segui le frecce verdi (segnali di evacuazione alluvione) fino alla piazzetta e prendi un caffè.",
+   "es": "Sigue las flechas verdes (señales de evacuación por inundación) hasta la plaza y toma un café.",
+   "fr": "Suivez les flèches vertes (évacuation en cas de crue) jusqu'à la place et prenez un café.",
+   "de": "Folge den grünen Pfeilen (Hochwasser-Evakuierung) zur Piazzetta und trink dort einen Kaffee.",
+   "ru": "Идите за зелёными стрелками (знаки эвакуации при паводке) на площадь и выпейте там кофе."
+  }
+ },
+ "castiglione": {
+  "blurb": {
+   "en": "Pebble cove under two cliffs, 200 steps down. Sun until about 1 PM, so go in the morning.",
+   "it": "Spiaggia di ciottoli tra due scogliere, 200 gradini. Sole fino alle 13 circa, vai al mattino.",
+   "es": "Cala de guijarros entre dos acantilados, 200 escalones. Sol hasta la 1 de la tarde, ve temprano.",
+   "fr": "Crique de galets entre deux falaises, 200 marches. Soleil jusqu'à 13 h environ, venez tôt.",
+   "de": "Kieselbucht zwischen Felsen, 200 Stufen hinab. Sonne bis etwa 13 Uhr, also früh kommen.",
+   "ru": "Галечный пляж между скал, 200 ступеней вниз. Солнце до 13:00, приходите с утра."
+  },
+  "tip": {
+   "en": "Arrive early: the beach gets sun only until about 1 PM, and the descent is around 200 steps.",
+   "it": "Arriva presto: la spiaggia ha il sole solo fino alle 13 circa e la discesa è di circa 200 gradini.",
+   "es": "Llega temprano: la playa tiene sol solo hasta la 1 y el descenso son unos 200 escalones.",
+   "fr": "Venez tôt : la plage n'a le soleil que jusqu'à 13 h environ, et la descente compte 200 marches.",
+   "de": "Komm früh: Der Strand hat nur bis etwa 13 Uhr Sonne, der Abstieg sind rund 200 Stufen.",
+   "ru": "Приходите рано: солнце на пляже только до 13:00, а спуск занимает около 200 ступеней."
+  }
+ },
+ "atrani-waterfall": {
+  "blurb": {
+   "en": "A seasonal fall above Via dei Dogi. A trickle in summer, a real cascade after rain.",
+   "it": "Una cascata stagionale sopra via dei Dogi. Un filo d'acqua d'estate, vera dopo la pioggia.",
+   "es": "Cascada de temporada sobre Via dei Dogi. Un hilo en verano, caudalosa tras la lluvia.",
+   "fr": "Cascade saisonnière au-dessus de la Via dei Dogi. Un filet l'été, belle après la pluie.",
+   "de": "Saisonaler Wasserfall oberhalb der Via dei Dogi. Im Sommer ein Rinnsal, nach Regen kräftig.",
+   "ru": "Сезонный водопад над Via dei Dogi. Летом ручеёк, после дождя настоящий каскад."
+  },
+  "tip": {
+   "en": "Go after rain: in high summer the fall is only a trickle. Walk up Via dei Dogi to the end, then take the gravel path.",
+   "it": "Vai dopo la pioggia: in piena estate è solo un filo d'acqua. Sali per via dei Dogi fino in fondo, poi il sentiero.",
+   "es": "Ve tras la lluvia: en pleno verano es solo un hilo. Sube por Via dei Dogi hasta el final y sigue el sendero de grava.",
+   "fr": "Allez-y après la pluie : en plein été ce n'est qu'un filet. Montez la Via dei Dogi jusqu'au bout, puis le sentier.",
+   "de": "Geh nach Regen: im Hochsommer ist es nur ein Rinnsal. Via dei Dogi bis zum Ende, dann den Schotterweg.",
+   "ru": "Идите после дождя: в разгар лета это лишь ручеёк. Поднимитесь по Via dei Dogi до конца, дальше по тропе."
+  }
+ },
+ "bando": {
+  "blurb": {
+   "en": "12th-century sanctuary up 750 stone steps, with a 15th-century fresco inside. Booking required.",
+   "it": "Santuario del XII secolo in cima a 750 gradini, con affresco del '400. Serve prenotare.",
+   "es": "Santuario del siglo XII tras 750 escalones de piedra, con un fresco del XV. Hay que reservar.",
+   "fr": "Sanctuaire du XIIe siècle après 750 marches, fresque du XVe à l'intérieur. Réservation requise.",
+   "de": "Heiligtum aus dem 12. Jh. nach 750 Steinstufen, innen ein Fresko des 15. Jh. Anmeldung nötig.",
+   "ru": "Святилище XII века после 750 каменных ступеней, внутри фреска XV века. Нужна запись."
+  },
+  "tip": {
+   "en": "Book ahead on their Facebook page (S S.M. Del Bando). Entry is free; donations help restoration.",
+   "it": "Prenota in anticipo sulla loro pagina Facebook (S S.M. Del Bando). Ingresso gratuito, offerte per il restauro.",
+   "es": "Reserva antes en su página de Facebook (S S.M. Del Bando). Entrada gratis; los donativos ayudan a restaurar.",
+   "fr": "Réservez sur leur page Facebook (S S.M. Del Bando). Entrée gratuite, dons pour la restauration.",
+   "de": "Vorab über die Facebook-Seite (S S.M. Del Bando) buchen. Eintritt frei, Spenden für die Restaurierung.",
+   "ru": "Запишитесь заранее на их странице в Facebook (S S.M. Del Bando). Вход бесплатный, пожертвования на реставрацию."
+  }
+ },
+ "duomo": {
+  "blurb": {
+   "en": "Arab-Norman facade, bronze doors from Constantinople and a cloister. Go at 9:00 for quiet.",
+   "it": "Facciata arabo-normanna, porte di bronzo da Costantinopoli e chiostro. Alle 9 c'è ancora calma.",
+   "es": "Fachada árabe-normanda, puertas de bronce de Constantinopla y claustro. A las 9 aún hay calma.",
+   "fr": "Façade arabo-normande, portes de bronze de Constantinople et cloître. À 9 h, c'est encore calme.",
+   "de": "Arabisch-normannische Fassade, Bronzetüren aus Konstantinopel, Kreuzgang. Um 9 Uhr noch ruhig.",
+   "ru": "Арабо-норманнский фасад, бронзовые двери из Константинополя, клуатр. В 9:00 ещё тихо."
+  },
+  "tip": {
+   "en": "Arrive around 9:00 AM for the quiet, before the day-trippers. The ticket also covers the Cloister and Museum.",
+   "it": "Arriva verso le 9 per la quiete, prima dei gitanti. Il biglietto include chiostro e museo.",
+   "es": "Llega hacia las 9:00 para disfrutar la calma antes de los excursionistas. La entrada incluye claustro y museo.",
+   "fr": "Arrivez vers 9 h, avant les visiteurs d'un jour. Le billet comprend le cloître et le musée.",
+   "de": "Gegen 9 Uhr kommen, vor den Tagesausflüglern. Das Ticket gilt auch für Kreuzgang und Museum.",
+   "ru": "Приходите около 9:00, до туристов-однодневников. Билет включает клуатр и музей."
+  }
+ },
+ "belvedere": {
+  "blurb": {
+   "en": "Harbor and cathedral from above, via a pedestrian tunnel and a one-minute lift for €3.",
+   "it": "Porto e cattedrale dall'alto, con galleria pedonale e ascensore da 3 €. Niente scale.",
+   "es": "Puerto y catedral desde lo alto, por un túnel peatonal y un ascensor de 3 €. Sin escaleras.",
+   "fr": "Port et cathédrale d'en haut, par un tunnel piéton et un ascenseur à 3 €. Sans escaliers.",
+   "de": "Hafen und Dom von oben, per Fußgängertunnel und Aufzug für 3 €. Keine Treppen.",
+   "ru": "Порт и собор сверху: пешеходный туннель и лифт за 3 €. Без лестниц."
+  },
+  "tip": {
+   "en": "From Atrani walk to the Luna Rossa garage tunnel; the lift is €3 up, free down, and runs 8:00 to midnight.",
+   "it": "Da Atrani vai al tunnel del garage Luna Rossa: ascensore 3 € in salita, discesa gratis, 8:00-24:00.",
+   "es": "Desde Atrani ve al túnel junto al garaje Luna Rossa: ascensor 3 € subida, bajada gratis, de 8:00 a 24:00.",
+   "fr": "Depuis Atrani, gagnez le tunnel du garage Luna Rossa : ascenseur 3 € à la montée, gratuit à la descente, 8 h-minuit.",
+   "de": "Von Atrani zum Tunnel am Parkhaus Luna Rossa: Aufzug 3 € hoch, runter gratis, 8:00 bis Mitternacht.",
+   "ru": "Из Атрани идите к туннелю у гаража Luna Rossa: лифт 3 € вверх, вниз бесплатно, с 8:00 до полуночи."
+  }
+ },
+ "mulini": {
+  "blurb": {
+   "en": "Ruined watermills, a big cave and a small waterfall, cool and silent above the busy piazza.",
+   "it": "Mulini ad acqua in rovina, una grande grotta e una cascata, in fondo a via Capo di Piazza.",
+   "es": "Molinos en ruinas, una gran cueva y una cascada, al final de Via Capo di Piazza.",
+   "fr": "Moulins en ruine, grande grotte et cascade, tout au bout de la Via Capo di Piazza.",
+   "de": "Mühlenruinen, große Höhle und Wasserfall am Ende der Via Capo di Piazza. Kühl und still.",
+   "ru": "Руины мельниц, большая пещера и водопад в конце Via Capo di Piazza. Прохладно и тихо."
+  },
+  "tip": {
+   "en": "Walk Via Capo di Piazza to the very end, turn left at the closed gate by the villa and take the steps up.",
+   "it": "Percorri via Capo di Piazza fino in fondo, svolta a sinistra al cancello chiuso della villa e sali i gradini.",
+   "es": "Sube Via Capo di Piazza hasta el final, gira a la izquierda en la verja cerrada de la villa y sube los escalones.",
+   "fr": "Montez la Via Capo di Piazza jusqu'au bout, tournez à gauche à la grille fermée de la villa, puis les marches.",
+   "de": "Via Capo di Piazza bis ganz zum Ende, am geschlossenen Tor der Villa links und die Stufen hinauf.",
+   "ru": "Идите по Via Capo di Piazza до конца, у закрытых ворот виллы налево и вверх по ступеням."
+  }
+ },
+ "ferriere": {
+  "blurb": {
+   "en": "Shaded 2-3 hour walk past ferns, waterfalls and the ruins of old paper mills.",
+   "it": "Camminata ombreggiata di 2-3 ore tra felci, cascate e rovine di antiche cartiere.",
+   "es": "Paseo en sombra de 2-3 horas entre helechos, cascadas y ruinas de antiguas papeleras.",
+   "fr": "Marche ombragée de 2 à 3 h entre fougères, cascades et ruines d'anciennes papeteries.",
+   "de": "Schattiger Weg, 2 bis 3 Stunden, vorbei an Farnen, Wasserfällen und alten Papiermühlen.",
+   "ru": "Тенистая прогулка на 2-3 часа: папоротники, водопады и руины бумажных мельниц."
+  },
+  "tip": {
+   "en": "Wear non-slip shoes. The shade makes it a good walk for summer.",
+   "it": "Porta scarpe antiscivolo. L'ombra la rende una buona camminata estiva.",
+   "es": "Lleva calzado antideslizante. La sombra la hace buena para el verano.",
+   "fr": "Chaussez des chaussures antidérapantes. L'ombre en fait une bonne balade d'été.",
+   "de": "Rutschfeste Schuhe tragen. Dank des Schattens auch im Sommer gut machbar.",
+   "ru": "Наденьте нескользящую обувь. Благодаря тени это хорошая летняя прогулка."
+  }
+ },
+ "ziro": {
+  "blurb": {
+   "en": "Medieval tower on the ridge, 4-5 km pine loop from Pontone. The platform view tops the coast.",
+   "it": "Torre medievale sul crinale, anello di 4-5 km nei pini da Pontone. Vista tra le migliori.",
+   "es": "Torre medieval en la cresta, circuito de 4-5 km entre pinos desde Pontone, con vistas únicas.",
+   "fr": "Tour médiévale sur la crête, boucle de 4-5 km sous les pins depuis Pontone. Vue superbe.",
+   "de": "Mittelalterturm auf dem Grat, 4-5 km Rundweg durch Pinien ab Pontone. Top-Aussicht.",
+   "ru": "Средневековая башня на гребне, круг 4-5 км по сосновому лесу от Понтоне. Вид лучший."
+  },
+  "tip": {
+   "en": "Start from Pontone (bus from Amalfi): the 4-5 km loop is easy-to-moderate and shaded by pines.",
+   "it": "Parti da Pontone (bus da Amalfi): l'anello di 4-5 km è facile-medio e all'ombra dei pini.",
+   "es": "Empieza en Pontone (bus desde Amalfi): el circuito de 4-5 km es fácil-moderado y da sombra de pinos.",
+   "fr": "Partez de Pontone (bus depuis Amalfi) : boucle de 4-5 km, facile à moyenne, à l'ombre des pins.",
+   "de": "Start in Pontone (Bus ab Amalfi): Die 4-5 km Runde ist leicht bis mittel und schattig.",
+   "ru": "Начните в Понтоне (автобус из Амальфи): круг 4-5 км, лёгкий или средний, в тени сосен."
+  }
+ },
+ "gods": {
+  "blurb": {
+   "en": "7 km on the cliff ridges from Bomerano to Nocelle, with sea views the whole way.",
+   "it": "Il sentiero più noto della costa: 7 km sui crinali da Bomerano a Nocelle, mare sempre in vista.",
+   "es": "7 km por las crestas de Bomerano a Nocelle, con acantilados y mar a la vista todo el camino.",
+   "fr": "7 km sur les crêtes, de Bomerano à Nocelle, avec falaises et mer en vue du début à la fin.",
+   "de": "7 km über die Gratkämme von Bomerano nach Nocelle, mit Klippen und Meer im Blick.",
+   "ru": "7 км по хребтам от Бомерано до Ночелле, с обрывами и морем перед глазами."
+  },
+  "tip": {
+   "en": "Take SITA bus 5080 from Amalfi to Bomerano. From Nocelle, bus to Positano or ~1,700 steps down to Arienzo.",
+   "it": "Bus SITA 5080 da Amalfi a Bomerano. Da Nocelle a Positano in bus o con circa 1.700 gradini fino ad Arienzo.",
+   "es": "Bus SITA 5080 de Amalfi a Bomerano. Desde Nocelle a Positano en bus o unos 1.700 escalones hasta Arienzo.",
+   "fr": "Bus SITA 5080 d'Amalfi à Bomerano. De Nocelle à Positano en bus ou 1 700 marches jusqu'à Arienzo.",
+   "de": "SITA-Bus 5080 ab Amalfi nach Bomerano. Ab Nocelle per Bus oder rund 1.700 Stufen nach Arienzo.",
+   "ru": "Автобус SITA 5080 из Амальфи до Бомерано. Из Ночелле автобусом или около 1700 ступеней до Ариенцо."
+  }
+ },
+ "lemon": {
+  "blurb": {
+   "en": "Easy 3 km between Maiori and Minori through lemon terraces. Granita at stalls on the way.",
+   "it": "Facile sentiero di 3 km tra Maiori e Minori tra terrazze di limoni. Granita alle bancarelle.",
+   "es": "Paseo fácil de 3 km entre Maiori y Minori por bancales de limoneros. Granizado en los puestos.",
+   "fr": "Balade facile de 3 km entre Maiori et Minori dans les terrasses de citronniers. Granita en route.",
+   "de": "Leichter 3-km-Weg zwischen Maiori und Minori durch Zitronenterrassen. Granita an Ständen.",
+   "ru": "Лёгкая тропа 3 км между Майори и Минори по лимонным террасам. По пути гранита."
+  },
+  "tip": {
+   "en": "Stop at the small stalls along the way for fresh lemonade or lemon granita.",
+   "it": "Fermati alle bancarelle lungo il sentiero per una limonata fresca o una granita al limone.",
+   "es": "Para en los puestos del camino y prueba limonada fresca o granizado de limón.",
+   "fr": "Arrêtez-vous aux petits stands pour une citronnade fraîche ou une granita au citron.",
+   "de": "Halte an den kleinen Ständen für frische Limonade oder Zitronen-Granita.",
+   "ru": "Остановитесь у ларьков по пути за свежим лимонадом или лимонной гранитой."
+  }
+ },
+ "palme": {
+  "blurb": {
+   "en": "Two brothers' trattoria since 1990. Grilled seafood, pistachio pesto pasta, gluten-free options.",
+   "it": "Trattoria di due fratelli dal 1990. Pesce alla griglia e pasta al pesto di pistacchi.",
+   "es": "Trattoria de dos hermanos desde 1990. Mariscos a la parrilla y pasta al pesto de pistacho.",
+   "fr": "Trattoria de deux frères depuis 1990. Poisson grillé et pâtes au pesto de pistache.",
+   "de": "Trattoria zweier Brüder seit 1990. Gegrilltes aus dem Meer, Pasta mit Pistazienpesto.",
+   "ru": "Траттория двух братьев с 1990 года. Рыба на гриле и паста с фисташковым песто."
+  },
+  "tip": {
+   "en": "Order the grilled seafood, the pistachio pesto pasta or Fish in Crazy Water. Closed Thursdays.",
+   "it": "Prendi il pesce alla griglia, la pasta al pesto di pistacchi o il pesce all'acqua pazza. Chiuso il giovedì.",
+   "es": "Pide los mariscos a la parrilla, la pasta al pesto de pistacho o el pescado al agua loca. Cierra los jueves.",
+   "fr": "Prenez les fruits de mer grillés, les pâtes au pesto de pistache ou le poisson à l'acqua pazza. Fermé le jeudi.",
+   "de": "Bestell Gegrilltes, Pasta mit Pistazienpesto oder Fisch in Acqua Pazza. Donnerstag Ruhetag.",
+   "ru": "Закажите рыбу на гриле, пасту с фисташковым песто или рыбу all'acqua pazza. Закрыто по четвергам."
+  }
+ },
+ "arcate": {
+  "blurb": {
+   "en": "Waterfront tables and a menu largely unchanged since 1965. The fish gets only salt and pepper.",
+   "it": "Tavoli sul mare e menu quasi invariato dal 1965. Il pesce è solo sale e pepe.",
+   "es": "Mesas junto al mar y una carta casi igual desde 1965. El pescado, solo con sal y pimienta.",
+   "fr": "Tables au bord de l'eau, carte quasi inchangée depuis 1965. Le poisson, juste sel et poivre.",
+   "de": "Tische direkt am Wasser, Speisekarte seit 1965 kaum verändert. Fisch nur mit Salz und Pfeffer.",
+   "ru": "Столики у самой воды, меню почти не менялось с 1965 года. Рыба только с солью и перцем."
+  },
+  "tip": {
+   "en": "Come for fish cooked simply. As of 2024 they focus on the restaurant and may not serve pizza.",
+   "it": "Vieni per il pesce cucinato in modo semplice. Dal 2024 puntano sul ristorante, forse niente pizza.",
+   "es": "Ven por el pescado sencillo. Desde 2024 se centran en el restaurante y puede que no haya pizza.",
+   "fr": "Venez pour le poisson simplement cuisiné. Depuis 2024, restaurant avant tout, peut-être sans pizza.",
+   "de": "Wegen des schlicht zubereiteten Fischs kommen. Seit 2024 Fokus aufs Restaurant, evtl. keine Pizza.",
+   "ru": "Приходите за просто приготовленной рыбой. С 2024 года упор на ресторан, пиццы может не быть."
+  }
+ },
+ "birecto": {
+  "blurb": {
+   "en": "Pastries from 8:00, pasta and pizza by day, cocktails after. Still serves lunch at 16:00.",
+   "it": "Pasticciotto dalle 8, pasta e pizza di giorno, cocktail dopo. Pranzo servito anche alle 16.",
+   "es": "Pasticciotto desde las 8, pasta y pizza de día, cócteles después. Comida incluso a las 16:00.",
+   "fr": "Pasticciotto dès 8 h, pâtes et pizza en journée, cocktails ensuite. Déjeuner possible à 16 h.",
+   "de": "Pasticciotto ab 8 Uhr, tagsüber Pasta und Pizza, danach Cocktails. Mittagessen auch um 16 Uhr.",
+   "ru": "Пастичотто с 8:00, днём паста и пицца, потом коктейли. Обед возможен даже в 16:00."
+  },
+  "tip": {
+   "en": "Come early for breakfast, the croissants go fast. Need lunch at 16:00? This is where to go.",
+   "it": "Vieni presto per colazione, i croissant finiscono subito. Pranzo alle 16? Qui la cucina è aperta.",
+   "es": "Ve temprano al desayuno, los croissants vuelan. ¿Comida a las 16:00? Aquí la cocina sigue abierta.",
+   "fr": "Venez tôt pour le petit-déjeuner, les croissants partent vite. Déjeuner à 16 h ? C'est ici.",
+   "de": "Zum Frühstück früh kommen, die Croissants sind schnell weg. Mittagessen um 16 Uhr? Hier geht es.",
+   "ru": "На завтрак приходите рано: круассаны разлетаются быстро. Обед в 16:00 тоже здесь."
+  }
+ },
+ "paranza": {
+  "blurb": {
+   "en": "Fresh catch 200 m from the water, in the Michelin Guide. Order the scampi cream risotto.",
+   "it": "Pesce freschissimo a 200 m dall'acqua, nella Guida Michelin. Da provare il risotto agli scampi.",
+   "es": "Pescado fresco a 200 m del agua, en la Guía Michelin. Pide el risotto con crema de cigalas.",
+   "fr": "Poisson frais à 200 m de l'eau, au Guide Michelin. Spécialité : risotto à la crème de scampi.",
+   "de": "Frischer Fang, 200 m vom Wasser, im Michelin-Führer. Spezialität: Risotto mit Scampi-Creme.",
+   "ru": "Свежий улов в 200 м от воды, в гиде Michelin. Фирменное: ризотто с кремом из лангустинов."
+  },
+  "tip": {
+   "en": "Order the risotto con crema di scampi and ask the staff for a wine pairing. Closed Tuesdays.",
+   "it": "Ordina il risotto con crema di scampi e chiedi al personale l'abbinamento col vino. Chiuso il martedì.",
+   "es": "Pide el risotto con crema di scampi y deja que el personal te recomiende el vino. Cierra los martes.",
+   "fr": "Prenez le risotto con crema di scampi et demandez un accord mets-vins au personnel. Fermé le mardi.",
+   "de": "Risotto con crema di scampi bestellen, die Weinempfehlung vom Personal holen. Dienstag Ruhetag.",
+   "ru": "Закажите ризотто con crema di scampi и спросите у персонала вино к нему. Закрыто по вторникам."
+  }
+ },
+ "smeraldino": {
+  "blurb": {
+   "en": "Seafood on Amalfi's seaport: scialatielli and salt-crust sea bass. Terrace is best at sunset.",
+   "it": "Pesce sul porto di Amalfi: scialatielli e branzino al sale. Terrazza al massimo al tramonto.",
+   "es": "Marisco en el puerto de Amalfi: scialatielli y lubina a la sal. La terraza, mejor al atardecer.",
+   "fr": "Poisson sur le port d'Amalfi : scialatielli, bar en croûte de sel. Terrasse idéale au couchant.",
+   "de": "Fisch am Hafen: Scialatielli, Wolfsbarsch im Salzmantel. Abends auf die Terrasse.",
+   "ru": "Морепродукты в порту Амальфи: шалатьелли и сибас в соли. Терраса лучше всего на закате."
+  },
+  "tip": {
+   "en": "Time your meal for sunset on the terrace. Try the seafood scialatielli or the sea bass in salt crust.",
+   "it": "Scegli l'ora del tramonto per la terrazza. Assaggia gli scialatielli ai frutti di mare o il branzino al sale.",
+   "es": "Cena al atardecer en la terraza. Prueba los scialatielli de marisco o la lubina a la sal.",
+   "fr": "Calez votre repas sur le coucher du soleil, en terrasse. Essayez les scialatielli aux fruits de mer ou le bar en croûte de sel.",
+   "de": "Plane das Essen zum Sonnenuntergang auf der Terrasse. Probier Scialatielli mit Meeresfrüchten oder Wolfsbarsch im Salzmantel.",
+   "ru": "Подгадайте ужин к закату на террасе. Попробуйте шалатьелли с морепродуктами или сибаса в соли."
+  }
+ },
+ "ciccio": {
+  "blurb": {
+   "en": "Family table since 1931 with its own garden. Fish carpaccio, free shuttle from Amalfi.",
+   "it": "Tavola di famiglia dal 1931 con orto proprio. Carpaccio di pesce e navetta gratuita da Amalfi.",
+   "es": "Mesa familiar desde 1931 con huerto propio. Carpaccio de pescado, traslado gratis.",
+   "fr": "Table familiale depuis 1931, potager maison. Carpaccio de poisson, navette gratuite depuis Amalfi.",
+   "de": "Familienbetrieb seit 1931 mit eigenem Gemüsegarten. Fischcarpaccio, Gratis-Shuttle ab Amalfi.",
+   "ru": "Семейный ресторан с 1931 года, свой огород. Карпаччо из рыбы, бесплатный шаттл из Амальфи."
+  },
+  "tip": {
+   "en": "Order the fish carpaccio, and use the free shuttle from Amalfi to get up to Vettica.",
+   "it": "Ordina il carpaccio di pesce e usa la navetta gratuita da Amalfi per salire a Vettica.",
+   "es": "Pide el carpaccio de pescado y usa el transporte gratuito desde Amalfi para subir a Vettica.",
+   "fr": "Prenez le carpaccio de poisson et la navette gratuite depuis Amalfi pour monter à Vettica.",
+   "de": "Fischcarpaccio bestellen und den Gratis-Shuttle ab Amalfi nach Vettica nutzen.",
+   "ru": "Закажите карпаччо из рыбы и поднимитесь в Веттику на бесплатном шаттле из Амальфи."
+  }
+ },
+ "apicella": {
+  "blurb": {
+   "en": "Takeaway red pizza and bread, 70 m from the Duomo. No seating, open mostly mornings.",
+   "it": "Pizza rossa e pane da asporto a 70 m dal Duomo. Niente tavoli, aperto soprattutto al mattino.",
+   "es": "Pizza roja y pan para llevar a 70 m del Duomo. Sin mesas, abierto sobre todo por la mañana.",
+   "fr": "Pizza rouge et pain à emporter à 70 m du Duomo. Pas de tables, ouvert surtout le matin.",
+   "de": "Rote Pizza und Brot zum Mitnehmen, 70 m vom Dom. Keine Sitzplätze, vor allem vormittags offen.",
+   "ru": "Красная пицца и хлеб на вынос в 70 м от Дуомо. Без столиков, в основном по утрам."
+  },
+  "tip": {
+   "en": "Go in the morning (open 7:00 to 14:00) and eat standing: it is takeout only, with no seating.",
+   "it": "Vai di mattina (7-14) e mangia in piedi: solo asporto, niente posti a sedere.",
+   "es": "Ve por la mañana (7:00-14:00) y come de pie: solo para llevar, sin asientos.",
+   "fr": "Venez le matin (7 h-14 h) et mangez debout : uniquement à emporter, sans places assises.",
+   "de": "Vormittags hingehen (7-14 Uhr) und im Stehen essen: nur Mitnahme, keine Sitzplätze.",
+   "ru": "Приходите утром (7:00-14:00) и ешьте на ходу: только на вынос, сидячих мест нет."
+  }
+ },
+ "rua": {
+  "blurb": {
+   "en": "Wood-fired pizza, plus crocche and arancini, right in the center of Amalfi.",
+   "it": "Pizza a legna, più crocché e arancini, nel centro di Amalfi.",
+   "es": "Pizza al horno de leña, más croquetas de patata y arancini, en pleno centro de Amalfi.",
+   "fr": "Pizza au feu de bois, croquettes de pomme de terre et arancini, en plein centre d'Amalfi.",
+   "de": "Holzofenpizza, dazu Kartoffelkroketten und Arancini, mitten in Amalfi.",
+   "ru": "Пицца из дровяной печи, картофельные крокеты и аранчини в самом центре Амальфи."
+  },
+  "tip": {
+   "en": "Try the traditional fried snacks, crocche (potato croquettes) and arancini, with a wood-fired pizza.",
+   "it": "Assaggia gli snack fritti tipici: crocché di patate e arancini, con una pizza a legna.",
+   "es": "Prueba los fritos tradicionales: crocche de patata y arancini, junto a una pizza de leña.",
+   "fr": "Goûtez les fritures traditionnelles : crocche de pommes de terre et arancini, avec une pizza au feu de bois.",
+   "de": "Probier die frittierten Klassiker: Crocche (Kartoffelkroketten) und Arancini, dazu Holzofenpizza.",
+   "ru": "Попробуйте жареные закуски: крокке (картофельные крокеты) и аранчини, плюс пиццу из дровяной печи."
+  }
+ },
+ "pizza-express": {
+  "blurb": {
+   "en": "No-frills local pizzeria on Via Pietro Capuano. Pizzas at €5-8, vegan ones too.",
+   "it": "Pizzeria locale senza fronzoli in via Pietro Capuano. Pizze da 5-8 €, anche vegane.",
+   "es": "Pizzería local sin florituras en Via Pietro Capuano. Pizzas de 5-8 €, también veganas.",
+   "fr": "Pizzeria locale sans chichis, Via Pietro Capuano. Pizzas à 5-8 €, dont des véganes.",
+   "de": "Schlichte Lokalpizzeria in der Via Pietro Capuano. Pizza für 5-8 €, auch vegane.",
+   "ru": "Простая местная пиццерия на Via Pietro Capuano. Пицца за 5-8 €, есть веганская."
+  },
+  "tip": {
+   "en": "Grab a hot box to go and eat it by the harbor. Vegan options include artichoke and mushroom.",
+   "it": "Prendi una scatola calda da portare via e mangiala sul porto. Opzioni vegane con carciofi o funghi.",
+   "es": "Pide una caja para llevar y come junto al puerto. Hay opciones veganas de alcachofa o champiñón.",
+   "fr": "Prenez une boîte chaude à emporter et mangez-la près du port. Options véganes : artichaut, champignons.",
+   "de": "Heiße Pizza einpacken lassen und am Hafen essen. Vegane Varianten mit Artischocke oder Pilzen.",
+   "ru": "Возьмите горячую пиццу с собой и съешьте у порта. Есть веганские варианты: артишоки, грибы."
+  }
+ },
+ "mimi": {
+  "blurb": {
+   "en": "Family grocery since 2007 on Via dei Dogi: mozzarella DOP, cured meats, pasta, olive oil.",
+   "it": "Alimentari di famiglia dal 2007 in via dei Dogi: mozzarella DOP, salumi, pasta, olio d'oliva.",
+   "es": "Tienda familiar desde 2007 en Via dei Dogi: mozzarella DOP, embutidos, pasta, aceite de oliva.",
+   "fr": "Épicerie familiale depuis 2007 Via dei Dogi : mozzarella DOP, charcuterie, pâtes, huile d'olive.",
+   "de": "Familienladen seit 2007 in der Via dei Dogi: Mozzarella DOP, Wurst, Pasta, Olivenöl.",
+   "ru": "Семейная лавка с 2007 года на Via dei Dogi: моцарелла DOP, колбасы, паста, оливковое масло."
+  },
+  "tip": {
+   "en": "Good for picnic ingredients; staff recommend local products. Open 8:00-12:00 and 16:00-20:00.",
+   "it": "Ideale per ingredienti da picnic; il personale consiglia i prodotti locali. Aperto 8-12 e 16-20.",
+   "es": "Ideal para ingredientes de picnic; el personal recomienda productos locales. Abre 8-12 y 16-20.",
+   "fr": "Idéal pour un pique-nique ; le personnel conseille les produits locaux. Ouvert 8 h-12 h et 16 h-20 h.",
+   "de": "Gut für Picknick-Zutaten; das Personal empfiehlt Lokales. Geöffnet 8-12 und 16-20 Uhr.",
+   "ru": "Хорошо для продуктов на пикник; персонал советует местное. Открыто 8-12 и 16-20."
+  }
+ },
+ "deco": {
+  "blurb": {
+   "en": "Full supermarket with deli counter, fresh meat and fish. Open 7:30-13:30 and 16:30-21:00.",
+   "it": "Supermercato completo con banco salumeria, carne e pesce freschi. Aperto 7:30-13:30 e 16:30-21.",
+   "es": "Supermercado completo con charcutería, carne y pescado fresco. Abre 7:30-13:30 y 16:30-21:00.",
+   "fr": "Supermarché complet avec charcuterie, viande et poisson frais. Ouvert 7h30-13h30, 16h30-21h.",
+   "de": "Vollsortiment-Supermarkt mit Feinkost, Frischfleisch und Fisch. Geöffnet 7:30-13:30, 16:30-21 Uhr.",
+   "ru": "Супермаркет: гастрономия, свежее мясо и рыба. Часы: 7:30-13:30 и 16:30-21:00."
+  },
+  "tip": null
+ },
+ "dogi": {
+  "blurb": {
+   "en": "Small alimentari on Piazza dei Dogi: regional cheeses, cold cuts, wine. Personal service.",
+   "it": "Piccolo alimentari in Piazza dei Dogi: formaggi regionali, salumi, vini. Servizio personale.",
+   "es": "Pequeño colmado en Piazza dei Dogi: quesos regionales, embutidos, vinos. Trato personal.",
+   "fr": "Petite épicerie Piazza dei Dogi : fromages régionaux, charcuterie, vins. Service personnalisé.",
+   "de": "Kleiner Alimentari an der Piazza dei Dogi: regionale Käse, Wurst, Wein. Persönlicher Service.",
+   "ru": "Небольшая лавка на Piazza dei Dogi: местные сыры, колбасы, вина. Личное обслуживание."
+  },
+  "tip": null
+ },
+ "tramontina": {
+  "blurb": {
+   "en": "Buffalo mozzarella sandwiches, even a Mozzarella Burger. Tables over Piazza dei Dogi.",
+   "it": "Panini alla mozzarella di bufala, perfino un Mozzarella Burger. Tavolini su Piazza dei Dogi.",
+   "es": "Bocadillos de mozzarella de búfala, incluso una Mozzarella Burger. Mesas sobre Piazza dei Dogi.",
+   "fr": "Sandwichs à la mozzarella de bufflonne, jusqu'au Mozzarella Burger. Terrasse Piazza dei Dogi.",
+   "de": "Büffelmozzarella-Sandwiches, sogar ein Mozzarella Burger. Terrasse an der Piazza dei Dogi.",
+   "ru": "Сэндвичи с моцареллой буффало, даже Mozzarella Burger. Столики на Piazza dei Dogi."
+  },
+  "tip": {
+   "en": "Try the Mozzarella Burger, with mozzarella instead of bread. Everything is made to order.",
+   "it": "Prova il Mozzarella Burger, con la mozzarella al posto del pane. Tutto è preparato al momento.",
+   "es": "Prueba la Mozzarella Burger, con mozzarella en vez de pan. Todo se prepara al momento.",
+   "fr": "Essayez le Mozzarella Burger, avec de la mozzarella à la place du pain. Tout est préparé à la commande.",
+   "de": "Probier den Mozzarella Burger mit Mozzarella statt Brötchen. Alles wird frisch zubereitet.",
+   "ru": "Попробуйте Mozzarella Burger: моцарелла вместо булки. Всё готовят под заказ."
+  }
+ },
+ "cimbrone": {
+  "blurb": {
+   "en": "Marble busts and open sea on the Terrazza dell'Infinito. 20 minutes by bus from Amalfi.",
+   "it": "Busti di marmo e mare aperto sulla Terrazza dell'Infinito. Da Amalfi 20 minuti di bus.",
+   "es": "Bustos de mármol y mar abierto en la Terrazza dell'Infinito. Desde Amalfi, 20 minutos en bus.",
+   "fr": "Bustes de marbre et mer à perte de vue sur la Terrazza dell'Infinito. 20 min de bus d'Amalfi.",
+   "de": "Marmorbüsten und offenes Meer an der Terrazza dell'Infinito. 20 Minuten mit dem Bus ab Amalfi.",
+   "ru": "Мраморные бюсты и открытое море на Terrazza dell'Infinito. От Амальфи 20 минут на автобусе."
+  },
+  "tip": null
+ },
+ "sal-de-riso": {
+  "blurb": {
+   "en": "A master pastry chef's shop with cakes and gelato. Start with the Delizia al Limone.",
+   "it": "Pasticceria di un maestro pasticciere con torte e gelato. Inizia dalla Delizia al Limone.",
+   "es": "Pastelería de un maestro con tartas y helado. Empieza por la Delizia al Limone.",
+   "fr": "Pâtisserie d'un maître pâtissier : gâteaux, glaces. Commencez par la Delizia al Limone.",
+   "de": "Konditorei eines Meisterpatissiers mit Torten und Eis. Zuerst die Delizia al Limone.",
+   "ru": "Кондитерская мастера: торты и джелато. Начните с Delizia al Limone."
+  },
+  "tip": {
+   "en": "Start with the Delizia al Limone. Prices are above average but match the quality; also good for an aperitivo.",
+   "it": "Inizia dalla Delizia al Limone. Prezzi sopra la media ma all'altezza; ottimo anche per l'aperitivo.",
+   "es": "Empieza por la Delizia al Limone. Precios por encima de la media, a la altura; también para un aperitivo.",
+   "fr": "Commencez par la Delizia al Limone. Prix au-dessus de la moyenne, à la hauteur ; bien aussi pour l'apéritif.",
+   "de": "Zuerst die Delizia al Limone. Preise über dem Schnitt, aber passend; auch gut für einen Aperitivo.",
+   "ru": "Начните с Delizia al Limone. Цены выше среднего, но качество соответствует; хорошо и для аперитива."
+  }
+ },
+ "chiunzi": {
+  "blurb": {
+   "en": "Mountain pass at about 3,000 feet with a meter-long pizza and hearty meat. Car recommended.",
+   "it": "Passo di montagna a circa 900 m con pizza a metro e carne abbondante. Meglio l'auto.",
+   "es": "Puerto de montaña a unos 900 m con pizza de un metro y carnes contundentes. Mejor en coche.",
+   "fr": "Col à environ 900 m avec pizza d'un mètre et viandes copieuses. La voiture est conseillée.",
+   "de": "Bergpass auf rund 900 m mit Meter-Pizza und deftigem Fleisch. Mit dem Auto am besten.",
+   "ru": "Перевал на высоте около 900 м, пицца длиной в метр и сытное мясо. Лучше на машине."
+  },
+  "tip": {
+   "en": "A car gives the most flexibility; the SITA bus (Maiori-Tramonti-Nocera) also runs there.",
+   "it": "L'auto dà più libertà; c'è anche il bus SITA (linea Maiori-Tramonti-Nocera).",
+   "es": "El coche da más libertad; también llega el bus SITA (línea Maiori-Tramonti-Nocera).",
+   "fr": "La voiture est plus souple ; le bus SITA (ligne Maiori-Tramonti-Nocera) y va aussi.",
+   "de": "Mit dem Auto am flexibelsten; auch der SITA-Bus (Maiori-Tramonti-Nocera) fährt hin.",
+   "ru": "На машине удобнее; ходит и автобус SITA (линия Майори-Трамонти-Ночера)."
+  }
+ },
+ "praia": {
+  "blurb": {
+   "en": "Tiny pebble beach at a gorge mouth. The sun leaves early, so swim in the morning.",
+   "it": "Minuscola spiaggia di ciottoli alla foce di una gola. Il sole se ne va presto, nuota al mattino.",
+   "es": "Playa diminuta de guijarros en una garganta. El sol se va pronto: nada por la mañana.",
+   "fr": "Minuscule plage de galets à l'embouchure d'une gorge. Le soleil part tôt, baignez-vous le matin.",
+   "de": "Winziger Kiesstrand an einer Schlucht. Die Sonne verschwindet früh, also morgens baden.",
+   "ru": "Крохотный галечный пляж у устья ущелья. Солнце уходит рано, купайтесь утром."
+  },
+  "tip": {
+   "en": "Swim in the morning, then have a long lunch at a beachside trattoria. The sun goes by early afternoon.",
+   "it": "Nuota al mattino e pranza con calma in una trattoria sulla spiaggia. Il sole se ne va nel primo pomeriggio.",
+   "es": "Báñate por la mañana y almuerza largo en una trattoria de la playa. El sol se va a primera hora de la tarde.",
+   "fr": "Baignez-vous le matin, puis déjeunez longuement dans une trattoria de la plage. Le soleil part tôt l'après-midi.",
+   "de": "Morgens schwimmen, dann in Ruhe in einer Strand-Trattoria essen. Die Sonne geht früh am Nachmittag.",
+   "ru": "Купайтесь утром, затем долгий обед в траттории на пляже. Солнце уходит в начале дня."
+  }
+ },
+ "artisti": {
+  "blurb": {
+   "en": "Club on the Duoglio cove with loungers and hot showers. Free boat from Amalfi or 400 steps.",
+   "it": "Lido nella baia di Duoglio con lettini e docce calde. Barca gratuita da Amalfi o 400 gradini.",
+   "es": "Club en la cala de Duoglio con tumbonas y duchas. Barco gratis desde Amalfi o 400 escalones.",
+   "fr": "Plage privée dans la crique de Duoglio, transats et douches. Bateau gratuit d'Amalfi.",
+   "de": "Strandclub in der Duoglio-Bucht mit Liegen und Duschen. Gratis-Boot ab Amalfi.",
+   "ru": "Пляжный клуб в бухте Дуольо: шезлонги и душ. Из Амальфи ходит бесплатный катер."
+  },
+  "tip": {
+   "en": "Take the free boat from the Darsena pier in Amalfi, or climb 400 steps along the Amalfi Drive.",
+   "it": "Prendi la barca gratuita dal molo della Darsena di Amalfi, oppure fai 400 gradini lungo la Amalfi Drive.",
+   "es": "Toma el barco gratis desde el muelle de la Darsena en Amalfi o sube 400 escalones por la Amalfi Drive.",
+   "fr": "Prenez le bateau gratuit depuis le quai de la Darsena à Amalfi, ou montez 400 marches par l'Amalfi Drive.",
+   "de": "Gratis-Boot vom Darsena-Pier in Amalfi nehmen oder 400 Stufen an der Amalfi Drive gehen.",
+   "ru": "Бесплатный катер от пирса Darsena в Амальфи или 400 ступеней по Amalfi Drive."
+  }
+ }
+}

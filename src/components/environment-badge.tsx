@@ -14,7 +14,7 @@ export function EnvironmentBadge() {
 
   return (
     <div
-      className={`fixed bottom-4 left-4 z-[9999] rounded-full px-3 py-1 text-xs font-bold text-white shadow-lg ${colors[env] ?? 'bg-gray-500'}`}
+      className={`pointer-events-none fixed left-1/2 top-1 z-[9999] -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-white opacity-80 shadow-lg ${colors[env] ?? 'bg-gray-500'}`}
     >
       {env.toUpperCase()}
     </div>

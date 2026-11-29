@@ -80,7 +80,7 @@ export function CookieBanner() {
         <div
             role="dialog"
             aria-label="Cookie consent"
-            className="fixed bottom-0 left-0 right-0 z-[9999] p-4 animate-in slide-in-from-bottom duration-300 sm:left-auto sm:w-[min(28rem,calc(100vw-2rem))] sm:p-5"
+            className="fixed bottom-[calc(62px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-[9999] p-4 min-[900px]:bottom-0 animate-in slide-in-from-bottom duration-300 sm:left-auto sm:w-[min(28rem,calc(100vw-2rem))] sm:p-5"
         >
             <div className="mx-auto flex max-w-2xl flex-col items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-xl dark:border-gray-700 dark:bg-gray-900 sm:p-5">
                 <p className="text-sm text-gray-600 dark:text-gray-300 flex-1 leading-relaxed">

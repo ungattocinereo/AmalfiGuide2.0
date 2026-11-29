@@ -1,14 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Merriweather } from "next/font/google";
+import { Golos_Text, Merriweather } from "next/font/google";
 import "../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { LayoutProvider } from "@/components/layout-context";
 import { LanguageProvider } from "@/components/language-context";
 import { EnvironmentBadge } from "@/components/environment-badge";
 import { CookieBanner } from "@/components/cookie-banner";
 import { Analytics } from "@vercel/analytics/react";
 import { ConsentAnalytics } from "@/components/consent-analytics";
 import { NetworkStatus } from "@/components/network-status";
+import { GuideProvider } from "@/components/guide/guide-context";
+import { IconSprite } from "@/components/guide/icons";
+import { RequestSheet } from "@/components/guide/request-sheet";
+import { getGuideSections } from "@/lib/guide/data";
+import type { Language } from "@/lib/i18n/types";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -23,8 +27,19 @@ const merriweather = Merriweather({
   display: "swap",
 });
 
+const golos = Golos_Text({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-golos",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#1A0A00",
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFAF4" },
+    { media: "(prefers-color-scheme: dark)", color: "#1A0A00" },
+  ],
 };
 
 export function generateStaticParams() {
@@ -110,7 +125,7 @@ export default async function LocaleLayout({
   const accessibilityT = await getTranslations({ locale, namespace: "accessibility" });
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={`${merriweather.variable} ${golos.variable}`} suppressHydrationWarning>
       <head>
         {/* Schema.org structured data */}
         <script
@@ -207,7 +222,7 @@ export default async function LocaleLayout({
           }}
         />
       </head>
-      <body className={`${merriweather.variable} font-serif antialiased`}>
+      <body className="antialiased">
         <a
           href="#guide-content"
           className="fixed left-4 top-4 z-[10001] -translate-y-24 rounded-full bg-[#F43600] px-4 py-2 font-sans text-sm font-bold text-white transition-transform focus:translate-y-0"
@@ -222,9 +237,11 @@ export default async function LocaleLayout({
         >
           <NextIntlClientProvider messages={messages}>
             <LanguageProvider>
-              <LayoutProvider>
+              <GuideProvider sections={getGuideSections(locale as Language)}>
+                <IconSprite />
                 {children}
-              </LayoutProvider>
+                <RequestSheet />
+              </GuideProvider>
               <CookieBanner />
               <NetworkStatus />
             </LanguageProvider>

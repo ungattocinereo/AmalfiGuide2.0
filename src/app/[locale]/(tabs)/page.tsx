@@ -1,10 +1,10 @@
-import { MainContent } from "@/components/main-content";
-import { parseMarkdownContentForLanguage } from "@/lib/markdown-parser";
-import { setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { TodayScreen } from "@/components/guide/today-screen";
 import { routing } from "@/i18n/routing";
 import type { Language } from "@/lib/i18n/types";
+import { parseMarkdownContentForLanguage } from "@/lib/markdown-parser";
 import { buildPlacesJsonLd } from "@/lib/places-jsonld";
 
 export const dynamic = "force-static";
@@ -32,7 +32,7 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(placesJsonLd) }}
       />
-      <MainContent content={content} />
+      <TodayScreen />
     </>
   );
 }
