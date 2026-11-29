@@ -1,4 +1,4 @@
-import { TabBar, TopBar } from "@/components/guide/shell";
+import { LemonButton, TabBar, TopBar } from "@/components/guide/shell";
 
 /** The app shell shared by the five tabs: top bar, the screen, tab bar. */
 export default function TabsLayout({ children }: { children: React.ReactNode }) {
@@ -8,6 +8,7 @@ export default function TabsLayout({ children }: { children: React.ReactNode }) 
                 <TopBar />
                 {children}
             </main>
+            <LemonButton />
             <TabBar />
         </div>
     );

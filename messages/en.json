@@ -370,12 +370,7 @@
       "shuttle": "Airport shuttle",
       "shuttleDesc": "Direct bus between Naples Airport and the coast: Maiori, Minori, Ravello, Atrani, Amalfi.",
       "shuttleBook": "Book online",
-      "shuttleInfo": "Operator's page",
-      "shuttleAll": "All ways from Naples",
-      "statusOk": "Booking site is online. Checked at {t}.",
-      "statusDown": "Booking site is not responding right now. Checked at {t}.",
-      "statusChecking": "Checking the booking site…",
-      "season": "Runs: {x}",
+      "statusDown": "The booking site is not responding right now.",
       "parking": "Parking guide",
       "parkingDesc": "Where to leave the car in Amalfi, Atrani and nearby.",
       "moto": "Moto roads",
@@ -383,7 +378,10 @@
       "beaches": "Beach reviews",
       "beachesDesc": "Honest notes on the coast's beaches.",
       "blog": "Greg's blog",
-      "blogDesc": "News and stories from the coast."
+      "blogDesc": "News and stories from the coast.",
+      "shuttlePaused": "Not running now: the operator says rides will be back soon. Checked {d}.",
+      "shuttleWinter": "Winter timetable, fewer runs. Checked {d}.",
+      "shuttleRunning": "Running daily. Checked {d}."
     }
   }
 }

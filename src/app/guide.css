@@ -373,6 +373,21 @@
   .g-svc-t .g-links { margin-top: 6px; }
   div.g-svc .g-links a { color: var(--g-ink); }
 
+  .g-svc-status[data-state="note"] { color: var(--g-ink); }
+  .g-svc-status[data-state="note"]::before { background: var(--g-sun); }
+  .g-svc-status { align-items: flex-start; }
+  .g-svc-status::before { margin-top: 6px; }
+
+  /* The lemon above the tab bar: plain until every day stamp is earned, then gold. */
+  .g-lemon { position: fixed; z-index: 19; right: var(--g-gut-r); bottom: calc(var(--g-tabs-h) + env(safe-area-inset-bottom, 0px) + 14px); width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: var(--g-surface); border: 1px solid var(--g-line); box-shadow: 0 12px 26px -14px rgba(26, 10, 0, .55); }
+  .g-lemon img { width: 50px; height: 50px; transform: rotate(-8deg); }
+  .g-lemon i { position: absolute; right: -4px; bottom: -4px; min-width: 30px; padding: 3px 6px; border-radius: 999px; background: var(--g-ink); color: var(--g-ground); font: 700 10.5px/1 var(--g-ui); font-style: normal; text-align: center; }
+  .g-lemon[data-gold="true"] { border-color: var(--g-sun); box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-sun) 45%, transparent), 0 12px 30px -10px rgba(246, 185, 59, .9); animation: g-lemon-glow 2.4s ease-in-out infinite; }
+  .g-lemon[data-gold="true"] i { background: var(--g-accent); color: var(--g-on-accent); }
+  .g-lemon:active { transform: scale(.96); }
+  @keyframes g-lemon-glow { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--g-sun) 22%, transparent), 0 12px 34px -8px rgba(246, 185, 59, 1); } }
+  @media (min-width: 900px) { .g-lemon { right: 28px; bottom: 28px; } }
+
   /* Request sheet */
   .g-field { width: 100%; height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--g-line); background: var(--g-surface); font: inherit; font-size: 16px; color: var(--g-ink); }
   .g-field:focus { outline: 0; border-color: var(--g-accent); }

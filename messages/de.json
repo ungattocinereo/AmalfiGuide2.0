@@ -370,12 +370,7 @@
       "shuttle": "Flughafen-Shuttle",
       "shuttleDesc": "Direktbus zwischen dem Flughafen Neapel und der Küste: Maiori, Minori, Ravello, Atrani, Amalfi.",
       "shuttleBook": "Online buchen",
-      "shuttleInfo": "Seite des Betreibers",
-      "shuttleAll": "Alle Wege ab Neapel",
-      "statusOk": "Die Buchungsseite ist erreichbar. Geprüft um {t}.",
-      "statusDown": "Die Buchungsseite antwortet gerade nicht. Geprüft um {t}.",
-      "statusChecking": "Buchungsseite wird geprüft…",
-      "season": "Fährt: {x}",
+      "statusDown": "Die Buchungsseite antwortet gerade nicht.",
       "parking": "Park-Guide",
       "parkingDesc": "Wo das Auto in Amalfi, Atrani und Umgebung bleibt.",
       "moto": "Motorradstrecken",
@@ -383,7 +378,10 @@
       "beaches": "Strände im Test",
       "beachesDesc": "Ehrliche Notizen zu den Stränden der Küste.",
       "blog": "Gregs Blog",
-      "blogDesc": "Neuigkeiten und Geschichten von der Küste."
+      "blogDesc": "Neuigkeiten und Geschichten von der Küste.",
+      "shuttlePaused": "Fährt derzeit nicht: Laut Betreiber kommen die Fahrten bald zurück. Geprüft am {d}.",
+      "shuttleWinter": "Winterfahrplan, weniger Fahrten. Geprüft am {d}.",
+      "shuttleRunning": "Fährt täglich. Geprüft am {d}."
     }
   }
 }

@@ -370,12 +370,7 @@
       "shuttle": "Navetta per l'aeroporto",
       "shuttleDesc": "Bus diretto tra l'aeroporto di Napoli e la costiera: Maiori, Minori, Ravello, Atrani, Amalfi.",
       "shuttleBook": "Prenota online",
-      "shuttleInfo": "Pagina del vettore",
-      "shuttleAll": "Tutti i modi da Napoli",
-      "statusOk": "Il sito di prenotazione è online. Verificato alle {t}.",
-      "statusDown": "Il sito di prenotazione ora non risponde. Verificato alle {t}.",
-      "statusChecking": "Verifico il sito di prenotazione…",
-      "season": "Attivo: {x}",
+      "statusDown": "Il sito di prenotazione ora non risponde.",
       "parking": "Guida ai parcheggi",
       "parkingDesc": "Dove lasciare l'auto ad Amalfi, Atrani e dintorni.",
       "moto": "Strade in moto",
@@ -383,7 +378,10 @@
       "beaches": "Recensioni delle spiagge",
       "beachesDesc": "Note sincere sulle spiagge della costiera.",
       "blog": "Il blog di Greg",
-      "blogDesc": "Notizie e storie dalla costiera."
+      "blogDesc": "Notizie e storie dalla costiera.",
+      "shuttlePaused": "Ora non è attivo: il vettore annuncia che le corse torneranno presto. Verificato il {d}.",
+      "shuttleWinter": "Orario invernale, meno corse. Verificato il {d}.",
+      "shuttleRunning": "Attivo ogni giorno. Verificato il {d}."
     }
   }
 }

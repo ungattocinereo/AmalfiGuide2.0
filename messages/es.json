@@ -370,12 +370,7 @@
       "shuttle": "Lanzadera al aeropuerto",
       "shuttleDesc": "Autobús directo entre el aeropuerto de Nápoles y la costa: Maiori, Minori, Ravello, Atrani, Amalfi.",
       "shuttleBook": "Reservar online",
-      "shuttleInfo": "Página del operador",
-      "shuttleAll": "Todas las opciones desde Nápoles",
-      "statusOk": "La web de reservas funciona. Comprobado a las {t}.",
-      "statusDown": "La web de reservas no responde ahora. Comprobado a las {t}.",
-      "statusChecking": "Comprobando la web de reservas…",
-      "season": "Funciona: {x}",
+      "statusDown": "La web de reservas no responde ahora.",
       "parking": "Guía de aparcamiento",
       "parkingDesc": "Dónde dejar el coche en Amalfi, Atrani y alrededores.",
       "moto": "Rutas en moto",
@@ -383,7 +378,10 @@
       "beaches": "Reseñas de playas",
       "beachesDesc": "Notas sinceras sobre las playas de la costa.",
       "blog": "El blog de Greg",
-      "blogDesc": "Noticias e historias de la costa."
+      "blogDesc": "Noticias e historias de la costa.",
+      "shuttlePaused": "Ahora no funciona: el operador anuncia que los viajes volverán pronto. Comprobado el {d}.",
+      "shuttleWinter": "Horario de invierno, menos viajes. Comprobado el {d}.",
+      "shuttleRunning": "Funciona a diario. Comprobado el {d}."
     }
   }
 }

@@ -89,6 +89,8 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
             service: clip(`Guide · ${english(`svc.${request.service}`)}`, CONTACT_LIMITS.service),
             dates: clip(summary.join(" · ") || "Not specified", CONTACT_LIMITS.dates),
             message: clip([note.trim(), source].filter(Boolean).join("\n\n"), CONTACT_LIMITS.message),
+            // Tells the contact API to head the Telegram message as a guide inquiry.
+            source: "guide",
             company_website: trap,
             _form_started_at: openedAt.current,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,

@@ -23,10 +23,11 @@ async function responds(url: string): Promise<boolean> {
 }
 
 /**
- * Do the airport shuttle's booking site and the operator's page respond?
- * This checks that the sites are up, not that the shuttle runs on a given day.
+ * Does the airport shuttle's booking site respond?
+ * This checks that the site is up, not that the shuttle runs on a given day:
+ * see SHUTTLE.status in src/data/guide-meta.ts for that.
  */
 export async function GET() {
-    const [book, info] = await Promise.all([responds(SHUTTLE.book), responds(SHUTTLE.info)]);
-    return NextResponse.json({ checkedAt: new Date().toISOString(), book, info }, { headers: { "Cache-Control": CACHE } });
+    const book = await responds(SHUTTLE.book);
+    return NextResponse.json({ checkedAt: new Date().toISOString(), book }, { headers: { "Cache-Control": CACHE } });
 }

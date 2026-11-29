@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { GO_LINKS, SERVICE_KEYS } from "@/data/guide-meta";
+import { ART_DIR, GO_LINKS, SERVICE_KEYS } from "@/data/guide-meta";
 import { hoursInfo } from "@/lib/guide/hours";
 import type { GuidePlace } from "@/lib/guide/types";
 import { useGuide } from "./guide-context";
@@ -44,7 +44,7 @@ export function GregScreen() {
                 {SERVICE_KEYS.map((key) => (
                     <button key={key} type="button" className={key === "walk" ? "g-svc g-svc-lead" : "g-svc"} onClick={() => openRequest(key)}>
                         <span className="g-ph">
-                            <Image src={`/guide-v2/svc-${key}.webp`} alt="" fill sizes={key === "walk" ? "(min-width: 900px) 480px, 100vw" : "(min-width: 900px) 240px, 50vw"} priority={key === "walk"} />
+                            <Image src={`${ART_DIR}/svc-${key}.webp`} alt="" fill sizes={key === "walk" ? "(min-width: 900px) 480px, 100vw" : "(min-width: 900px) 240px, 50vw"} priority={key === "walk"} />
                             <i className="g-ai">AI</i>
                         </span>
                         <span className="g-svc-t">

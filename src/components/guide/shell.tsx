@@ -6,6 +6,8 @@ import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/language-context";
 import { Link, usePathname } from "@/i18n/navigation";
+import { PLANS } from "@/data/guide-meta";
+import { planComplete } from "@/lib/guide/game";
 import { LANGUAGES, type Language } from "@/lib/i18n/types";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
@@ -124,5 +126,28 @@ export function TabBar() {
                 </Link>
             ))}
         </nav>
+    );
+}
+
+/**
+ * The lemon that floats above the tab bar and leads to the ready days.
+ * It turns gold once every day stamp has been earned.
+ */
+export function LemonButton() {
+    const { state, t } = useGuide();
+    const pathname = usePathname();
+    if (pathname === "/days") return null;
+    const earned = PLANS.filter((plan) => planComplete(plan, state.done)).length;
+    const gold = earned === PLANS.length;
+    return (
+        <Link
+            className="g-lemon"
+            href="/days"
+            data-gold={gold}
+            aria-label={`${t("guide.days.title")}: ${t("guide.days.progress", { n: earned, m: PLANS.length })}`}
+        >
+            <Image src={gold ? "/guide-v2/lemon-gold.webp" : "/guide-v2/lemon.webp"} alt="" width={52} height={52} />
+            <i>{earned}/{PLANS.length}</i>
+        </Link>
     );
 }

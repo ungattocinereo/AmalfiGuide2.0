@@ -179,6 +179,12 @@ export const REQUEST_EN: Record<string, string> = {
 
 const MAIN_SITE = "https://amalfi.day";
 
+/**
+ * Folder of the card paintings. Images are cached for a month by file name,
+ * so a redrawn set goes into a new folder instead of replacing files in place.
+ */
+export const ART_DIR = "/guide-v2/r2";
+
 /** Cards of the Practical tab. Each one leads to a page Greg keeps on amalfi.day. */
 export type InfoCard = { key: string; icon: string; image: string; url: string };
 
@@ -195,15 +201,16 @@ export const INFO_MORE: InfoCard[] = [
     { key: "blog", icon: "book", image: "info-blog", url: `${MAIN_SITE}/blog/` },
 ];
 
-/** The Naples Airport shuttle. `book` and `info` are checked by /api/shuttle-status. */
+/**
+ * The Naples Airport shuttle (Pintour).
+ * `status` is what the operator's booking site showed when someone last looked:
+ * "running" (daily), "winter" (reduced winter timetable) or "paused" (no rides sold).
+ * The site only shows this in the browser, so it is updated here by hand, with the date.
+ * 2026-11-29: the booking page says "Rides will be back soon" and sells no rides.
+ * /api/shuttle-status separately checks that the booking site responds at all.
+ */
 export const SHUTTLE = {
     image: "info-shuttle",
     book: "https://shuttlebus.pintourbus.com",
-    info: "https://www.pintourbus.com/en/shuttle-bus/",
-    all: `${MAIN_SITE}/how-to-get/`,
-    /**
-     * When the shuttle runs, e.g. "1 Apr – 31 Oct". The operator's site does not
-     * publish it in a readable form, so Greg fills it in. null: not shown.
-     */
-    season: null as string | null,
+    status: { state: "paused" as "running" | "winter" | "paused", checked: "2026-11-29" },
 };
