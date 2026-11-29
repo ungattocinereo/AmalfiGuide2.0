@@ -61,15 +61,13 @@ const serwist = new Serwist({
   runtimeCaching: smartOfflineCache,
 });
 
-// Mapbox requests need the browser's normal network path. Even NetworkOnly
-// through Serwist can fail once this worker controls a preview page.
+// Requests to other origins take the browser's normal network path. The worker
+// cannot make them itself: its own Content-Security-Policy (see /sw.js in
+// vercel.json) allows only this origin, so a cross-origin request routed
+// through Serwist fails once the worker controls the page. That covers the
+// Mapbox map, the weather, and the request form posting to amalfi.day.
 self.addEventListener("fetch", (event: FetchEvent) => {
-  const hostname = new URL(event.request.url).hostname;
-  if (
-    hostname === "api.mapbox.com" ||
-    hostname === "events.mapbox.com" ||
-    hostname.endsWith(".tiles.mapbox.com")
-  ) {
+  if (new URL(event.request.url).origin !== self.location.origin) {
     event.stopImmediatePropagation();
   }
 });
