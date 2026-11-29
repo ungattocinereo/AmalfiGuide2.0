@@ -9,6 +9,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { PLANS } from "@/data/guide-meta";
 import { planComplete } from "@/lib/guide/game";
 import { LANGUAGES, type Language } from "@/lib/i18n/types";
+import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
 import { setRootTheme, withThemeTransition } from "./theme";
@@ -130,8 +131,8 @@ export function TabBar() {
 }
 
 /**
- * The lemon that floats above the tab bar and leads to the ready days.
- * It turns gold once every day stamp has been earned.
+ * The lemon that floats above the tab bar and leads to the ready days, with a
+ * mark of how many day stamps are earned. With all of them it is the same lemon in gold.
  */
 export function LemonButton() {
     const { state, t } = useGuide();
@@ -146,8 +147,11 @@ export function LemonButton() {
             data-gold={gold}
             aria-label={`${t("guide.days.title")}: ${t("guide.days.progress", { n: earned, m: PLANS.length })}`}
         >
-            <Image src={gold ? "/guide-v2/lemon-gold.webp" : "/guide-v2/lemon.webp"} alt="" width={52} height={52} />
-            <i>{earned}/{PLANS.length}</i>
+            <Image key={gold ? "gold" : "plain"} src={gold ? GOLD_LEMON_IMAGE : LEMON_IMAGE} alt="" width={76} height={76} />
+            <span className="g-lemon-mark">
+                <Icon name="check" />
+                {earned}/{PLANS.length}
+            </span>
         </Link>
     );
 }

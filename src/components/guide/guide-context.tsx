@@ -7,6 +7,7 @@ import { dailyQuest, planComplete } from "@/lib/guide/game";
 import { guideStore, useGuideState, useRomeNow, type GuideState } from "@/lib/guide/store";
 import { isColdSea, sunTimes, type RomeNow, type SunTimes } from "@/lib/guide/time";
 import type { GuidePlace, GuideSection, ServiceKey } from "@/lib/guide/types";
+import { GoldenLemon } from "./golden-lemon";
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -53,6 +54,8 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
     const now = useRomeNow();
     const [message, setMessage] = useState<string | null>(null);
     const [request, setRequest] = useState<GuideRequest | null>(null);
+    /** True while the "you earned the golden lemon" moment is on screen. */
+    const [golden, setGolden] = useState(false);
     const timer = useRef<number | null>(null);
 
     const all = useMemo(() => sections.flatMap((s) => s.items), [sections]);
@@ -89,7 +92,9 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
             }
             const done = guideStore.get().done;
             const stamp = PLANS.find((plan, i) => !wasComplete[i] && planComplete(plan, done));
-            toast(stamp ? t("guide.game.stamp", { x: t(`guide.plan.${stamp.key}`) }) : t("guide.game.plus", { n: lemons }));
+            // The last day stamp earns the golden lemon, which gets its own moment instead of a toast.
+            if (stamp && PLANS.every((plan) => planComplete(plan, done))) setGolden(true);
+            else toast(stamp ? t("guide.game.stamp", { x: t(`guide.plan.${stamp.key}`) }) : t("guide.game.plus", { n: lemons }));
         },
         [all, now, t, toast],
     );
@@ -113,6 +118,7 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
         <GuideContext.Provider value={value}>
             {children}
             {message ? <div className="g-toast" role="status">{message}</div> : null}
+            {golden ? <GoldenLemon onClose={() => setGolden(false)} /> : null}
         </GuideContext.Provider>
     );
 }

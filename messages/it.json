@@ -196,7 +196,10 @@
       "plus": "Limoni +{n}",
       "stamp": "Timbro del giorno: {x}",
       "day": "Giorno {n} in costiera",
-      "stamps": "Timbri dei giorni"
+      "stamps": "Timbri dei giorni",
+      "goldTitle": "Il limone d'oro è tuo",
+      "goldSub": "Tutte e quattro le giornate sono completate.",
+      "goldClose": "Continua"
     },
     "act": {
       "visit": "Segna visitato",

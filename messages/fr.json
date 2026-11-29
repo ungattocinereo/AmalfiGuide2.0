@@ -196,7 +196,10 @@
       "plus": "Citrons +{n}",
       "stamp": "Tampon du jour : {x}",
       "day": "Jour {n} sur la côte",
-      "stamps": "Tampons des journées"
+      "stamps": "Tampons des journées",
+      "goldTitle": "Le citron d'or est à vous",
+      "goldSub": "Les quatre journées sont terminées.",
+      "goldClose": "Continuer"
     },
     "act": {
       "visit": "Marquer visité",

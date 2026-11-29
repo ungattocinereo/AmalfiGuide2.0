@@ -196,7 +196,10 @@
       "plus": "Lemons +{n}",
       "stamp": "Day stamp earned: {x}",
       "day": "Day {n} on the coast",
-      "stamps": "Day stamps"
+      "stamps": "Day stamps",
+      "goldTitle": "The golden lemon is yours",
+      "goldSub": "All four ready days are done.",
+      "goldClose": "Continue"
     },
     "act": {
       "visit": "Mark visited",

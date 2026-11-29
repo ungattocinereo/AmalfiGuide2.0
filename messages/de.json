@@ -196,7 +196,10 @@
       "plus": "Zitronen +{n}",
       "stamp": "Tagesstempel: {x}",
       "day": "Tag {n} an der Küste",
-      "stamps": "Tagesstempel"
+      "stamps": "Tagesstempel",
+      "goldTitle": "Die goldene Zitrone gehört Ihnen",
+      "goldSub": "Alle vier Tage sind geschafft.",
+      "goldClose": "Weiter"
     },
     "act": {
       "visit": "Als besucht markieren",

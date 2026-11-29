@@ -196,7 +196,10 @@
       "plus": "Limones +{n}",
       "stamp": "Sello del día: {x}",
       "day": "Día {n} en la costa",
-      "stamps": "Sellos de los días"
+      "stamps": "Sellos de los días",
+      "goldTitle": "El limón de oro es tuyo",
+      "goldSub": "Los cuatro días están completados.",
+      "goldClose": "Continuar"
     },
     "act": {
       "visit": "Marcar visitado",
