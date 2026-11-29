@@ -25,7 +25,7 @@ export const PLACE_META: Record<string, PlaceMeta> = {
     "duomo-di-santandrea-amalfi-cathedral": { id: "duomo", type: "see", area: "amalfi", img: "Duomo-di-Sant-Andrea" },
     "belvedere-of-san-lorenzo": { id: "belvedere", type: "see", area: "amalfi", img: "elevator-amalfi" },
     "secret-waterfall-valle-dei-mulini": { id: "mulini", type: "see", area: "amalfi", img: "waterfall-in-amalfi-new-from-inside" },
-    "valle-delle-ferriere": { id: "ferriere", type: "hike", area: "amalfi", img: null, route: "valle-delle-ferriere" },
+    "valle-delle-ferriere": { id: "ferriere", type: "hike", area: "amalfi", img: "Valle-delle-Ferriere", route: "valle-delle-ferriere" },
     "torre-dello-ziro": { id: "ziro", type: "hike", area: "atrani", img: "torre-dello-ziro", route: "torre-dello-ziro" },
     "path-of-the-gods-sentiero-degli-dei": { id: "gods", type: "hike", area: "agerola", img: "Path-of-the-Gods", route: "path-of-the-gods" },
     "the-lemon-path-sentiero-dei-limoni": { id: "lemon", type: "hike", area: "minori", img: "The-Lemon Path", route: "the-lemon-path" },

@@ -57,7 +57,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
     };
 
     return (
-        <article className="g-place">
+        <article className={route ? "g-place g-place-hike" : "g-place"}>
             <div className="g-d-media g-ph">
                 <Image src={place.image} alt={place.name} fill sizes="(min-width: 900px) 720px, 100vw" priority placeholder={place.blur ? "blur" : "empty"} blurDataURL={place.blur} />
                 {place.ai ? <i className="g-ai" title={t("aiDisclosure.modified")}>AI</i> : null}
@@ -89,6 +89,17 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                     {place.distance ? <Fact icon="route" label={t("meta.distanceLabel")}>{place.distance}</Fact> : null}
                     {place.best ? <Fact icon="sun" label={t("meta.bestTimeLabel")}>{t(`meta.bestTime.${place.best}`)}</Fact> : null}
                 </div>
+                {route ? (
+                    <>
+                        <h2 className="g-h-sec">{t("guide.detail.route")}</h2>
+                        <div className="g-route-map"><MapboxRouteMap route={route} /></div>
+                        <p className="g-links" aria-label={t("routeMap.downloadTitle")}>
+                            {([["GPX", route.gpxUrl], ["KML", route.kmlUrl], ["KMZ", route.kmzUrl]] as const).map(([label, url]) => (
+                                <a key={label} href={url} download>{label}</a>
+                            ))}
+                        </p>
+                    </>
+                ) : null}
                 {place.tip ? (
                     <aside className="g-tip">
                         <Image src="/guide-v2/greg.webp" alt="" width={40} height={40} />
@@ -108,17 +119,6 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                         {t("guide.act.more")}
                         <Icon name="next" />
                     </button>
-                ) : null}
-                {route ? (
-                    <>
-                        <h2 className="g-h-sec">{t("guide.detail.route")}</h2>
-                        <div className="g-route-map"><MapboxRouteMap route={route} /></div>
-                        <p className="g-links" aria-label={t("routeMap.downloadTitle")}>
-                            {([["GPX", route.gpxUrl], ["KML", route.kmlUrl], ["KMZ", route.kmzUrl]] as const).map(([label, url]) => (
-                                <a key={label} href={url} download>{label}</a>
-                            ))}
-                        </p>
-                    </>
                 ) : null}
                 {links.length ? (
                     <p className="g-links">

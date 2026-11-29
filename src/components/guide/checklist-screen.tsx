@@ -35,6 +35,7 @@ export function ChecklistScreen() {
                 <h1 className="g-h-screen">{t("guide.tab.list")}</h1>
                 {state.days.length ? <p className="g-muted">{t("guide.game.day", { n: state.days.length })}</p> : null}
             </div>
+            <div className="g-list-grid">
             <div className="g-card">
                 <Meter />
                 <div className="g-stamps" aria-label={t("guide.game.stamps")}>
@@ -51,6 +52,7 @@ export function ChecklistScreen() {
                 </Link>
             </div>
 
+            <div>
             <section className="g-block">
                 <h2 className="g-h-sec">{t("guide.list.mine")}</h2>
                 {mine.length ? (
@@ -92,6 +94,8 @@ export function ChecklistScreen() {
                 </ul>
             </section>
             <p className="g-small g-muted g-note-top">{t("guide.list.note")}</p>
+            </div>
+            </div>
         </div>
     );
 }

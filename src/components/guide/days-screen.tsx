@@ -17,6 +17,7 @@ export function DaysScreen() {
                 <h1 className="g-h-screen">{t("guide.days.title")}</h1>
                 <p className="g-muted">{t("guide.days.sub")}</p>
             </div>
+            <div className="g-plans">
             {PLANS.map((plan) => (
                 <section key={plan.key} className="g-plan">
                     <div className="g-plan-head">
@@ -62,6 +63,7 @@ export function DaysScreen() {
                     </div>
                 </section>
             ))}
+            </div>
         </div>
     );
 }

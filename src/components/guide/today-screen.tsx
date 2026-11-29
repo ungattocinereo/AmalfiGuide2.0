@@ -281,6 +281,7 @@ export function TodayScreen() {
                 </div>
             </section>
 
+            <div className="g-today-lower">
             <section className="g-block g-block-tight">
                 <div className="g-card">
                     <Meter />
@@ -351,6 +352,8 @@ export function TodayScreen() {
                     </div>
                 </div>
             </section>
+
+            </div>
 
             <footer className="g-foot">
                 {LEGAL_LINKS.map((link) => (

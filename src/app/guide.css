@@ -426,6 +426,74 @@
   .g-sent svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--g-accent); color: var(--g-on-accent); stroke-width: 2.4; }
   .g-sent h2 { font: 900 26px/1.15 var(--g-display); }
   .g-btn[disabled] { opacity: .6; }
+
+  /* ---------- Desktop ----------
+     From 1100px the guide stops being a stretched phone: a wider measure, grids
+     instead of side-scrolling strips, and a place page with the picture beside the text. */
+  @media (min-width: 1100px) {
+    .g-wrap { max-width: 1280px; padding-left: 40px; padding-right: 48px; }
+    .g-top { padding-block: 18px; }
+    .g-h-sec { font-size: 24px; }
+    .g-block { padding-block: 34px 6px; gap: 18px; }
+
+    /* toDAY */
+    .g-today-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; padding-block: 12px 8px; }
+    .g-mark { font-size: 84px; }
+    .g-today-date { font-size: 16px; }
+    .g-today-sub { font-size: 19px; max-width: 30ch; }
+    .g-part { padding-block: 6px 26px; }
+    .g-part-head h3 { font-size: 21px; }
+    .g-scroller { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; overflow: visible; margin: 0; padding: 0; }
+    .g-tile { flex: none; }
+    .g-tile .g-ph { aspect-ratio: 4 / 3; border-radius: 22px; }
+    .g-tile .g-name, .g-row-body .g-name { font-size: 19px; }
+    .g-blurb { font-size: 14.5px; }
+    .g-today-lower { columns: 2; column-gap: 72px; }
+    .g-today-lower > * { break-inside: avoid; }
+    .g-chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+    .g-foot { padding-top: 40px; }
+
+    /* Places */
+    .g-filters { padding-block: 12px; }
+    .g-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; }
+    .g-row .g-ph { width: 124px; }
+    .g-sec-head { padding-top: 38px; }
+
+    /* Practical and Greg */
+    .g-svcs { gap: 20px; }
+    .g-svc-t { padding: 14px 16px 18px; gap: 6px; }
+    .g-svc strong { font-size: 17px; }
+    .g-svc-t > span { font-size: 14px; }
+    .g-pill-row .g-scroller { display: flex; flex-wrap: wrap; gap: 10px; }
+    .g-golist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; border-top: 0; }
+    .g-golist a { border-top: 1px solid var(--g-line); }
+    .g-greg-head img { width: 84px; height: 84px; }
+    .g-h-greg { font-size: 34px; }
+
+    /* Checklist and ready days */
+    .g-list-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 64px; align-items: start; }
+    .g-list-grid > .g-card { position: sticky; top: 24px; }
+    .g-list-grid .g-block:first-child { padding-top: 0; }
+    .g-cks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+    .g-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; }
+    .g-stop .g-ph { width: 76px; height: 76px; }
+
+    /* A place: the picture stays beside the text while it scrolls */
+    .g-place { max-width: 1280px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); column-gap: 56px; padding: 32px 48px 0 40px; border-inline: 0; align-items: start; }
+    .g-place .g-d-media { position: sticky; top: 32px; aspect-ratio: 4 / 5; max-height: calc(100dvh - 64px); border-radius: 28px; }
+    .g-place .g-d-top { top: 16px; left: 16px; right: 16px; }
+    .g-place .g-d-body { grid-column: 2; max-width: none; padding: 8px 0 48px; gap: 18px; }
+    .g-place .g-d-body h1 { font-size: 44px; }
+    .g-place .g-lead { font-size: 20px; }
+    .g-place .g-prose { font-size: 17px; }
+    .g-place .g-route-map { aspect-ratio: 16 / 10; border-radius: 22px; }
+    .g-place .g-d-bar { grid-column: 2; position: sticky; bottom: 0; padding: 14px 0 20px; border-radius: 0; }
+    .g-place .g-more-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  }
+  @media (min-width: 1500px) {
+    .g-view { padding-left: 112px; }
+    .g-tabs { width: 112px; }
+  }
 }
 
 /* The palette is registered as colours, so switching the theme fades every surface at once. */
