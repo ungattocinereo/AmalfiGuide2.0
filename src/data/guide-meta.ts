@@ -87,6 +87,9 @@ export const GO_LINKS = [
 
 export const STAY_LINKS = [
     { key: "footer.apartmentOverview", url: "https://amalfi.day/apartments" },
+    { key: "guide.stay.review", url: "https://g.page/r/CUJycpoULzh4EAE/review" },
+    { key: "footer.instagram", url: "https://www.instagram.com/amalfi.day" },
+    { key: "footer.facebook", url: "https://www.facebook.com/amalfi.day/" },
     { key: "footer.booking", url: "https://www.booking.com/hotel/it/cristallpont-amalfi-day.html" },
     { key: "footer.airbnb", url: "https://airbnb.com/p/atrani" },
 ] as const;
