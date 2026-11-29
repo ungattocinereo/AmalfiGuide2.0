@@ -69,18 +69,26 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
         }
         setContactError(false);
         setStatus("sending");
-        // What Greg reads in Telegram: the choices in English, then the guest's own words.
-        const facts = chosen.map((g) => `${english(g.label)}: ${isKey(values[g.key]) ? english(values[g.key]) : values[g.key]}`);
-        const when = values.when ? english(values.when) : "Not specified";
+        // What Greg reads in Telegram, each fact once: the service, one line of choices
+        // in English, then only what the guest typed.
+        const value = (key: string) => (values[key] ? (isKey(values[key]) ? english(values[key]) : values[key]) : "");
+        const count = (key: string, one: string, many: string) => (values[key] ? `${values[key]} ${values[key] === "1" ? one : many}` : "");
+        const summary = [
+            value("when"),
+            value("from") || value("to") ? `${value("from") || "?"} → ${value("to") || "?"}` : "",
+            value("route"),
+            value("what"),
+            value("lang") ? `guide in ${value("lang")}` : "",
+            count("people", "person", "people"),
+            count("bags", "bag", "bags"),
+        ].filter(Boolean);
+        const source = `(${window.location.host}${window.location.pathname}, ${locale})`;
         const body = {
             name: clip(name.trim(), CONTACT_LIMITS.name),
             contact: reply,
             service: clip(`Guide · ${english(`svc.${request.service}`)}`, CONTACT_LIMITS.service),
-            dates: clip([when, ...facts.filter((line) => !line.startsWith("When:"))].join("; "), CONTACT_LIMITS.dates),
-            message: clip(
-                [`Request from the guide (guide.amalfi.day), language: ${locale}, page: ${window.location.pathname}`, ...facts, "", "Guest's message:", message].join("\n"),
-                CONTACT_LIMITS.message,
-            ),
+            dates: clip(summary.join(" · ") || "Not specified", CONTACT_LIMITS.dates),
+            message: clip([note.trim(), source].filter(Boolean).join("\n\n"), CONTACT_LIMITS.message),
             company_website: trap,
             _form_started_at: openedAt.current,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
