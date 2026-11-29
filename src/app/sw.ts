@@ -61,4 +61,17 @@ const serwist = new Serwist({
   runtimeCaching: smartOfflineCache,
 });
 
+// Mapbox requests need the browser's normal network path. Even NetworkOnly
+// through Serwist can fail once this worker controls a preview page.
+self.addEventListener("fetch", (event: FetchEvent) => {
+  const hostname = new URL(event.request.url).hostname;
+  if (
+    hostname === "api.mapbox.com" ||
+    hostname === "events.mapbox.com" ||
+    hostname.endsWith(".tiles.mapbox.com")
+  ) {
+    event.stopImmediatePropagation();
+  }
+});
+
 serwist.addEventListeners();
