@@ -85,13 +85,14 @@ export const GO_LINKS = [
     { key: "footer.bookAirportShuttle", icon: "plane", url: "https://shuttlebus.pintourbus.com" },
 ] as const;
 
+/** `icon` is one of the guide's line icons, or a brand mark (google, instagram, facebook, airbnb). */
 export const STAY_LINKS = [
-    { key: "footer.apartmentOverview", url: "https://amalfi.day/apartments" },
-    { key: "guide.stay.review", url: "https://g.page/r/CUJycpoULzh4EAE/review" },
-    { key: "footer.instagram", url: "https://www.instagram.com/amalfi.day" },
-    { key: "footer.facebook", url: "https://www.facebook.com/amalfi.day/" },
-    { key: "footer.booking", url: "https://www.booking.com/hotel/it/cristallpont-amalfi-day.html" },
-    { key: "footer.airbnb", url: "https://airbnb.com/p/atrani" },
+    { key: "footer.apartmentOverview", icon: "home", url: "https://amalfi.day/apartments" },
+    { key: "guide.stay.review", icon: "google", url: "https://g.page/r/CUJycpoULzh4EAE/review" },
+    { key: "footer.instagram", icon: "instagram", url: "https://www.instagram.com/amalfi.day" },
+    { key: "footer.facebook", icon: "facebook", url: "https://www.facebook.com/amalfi.day/" },
+    { key: "footer.booking", icon: "bed", url: "https://www.booking.com/hotel/it/cristallpont-amalfi-day.html" },
+    { key: "footer.airbnb", icon: "airbnb", url: "https://airbnb.com/p/atrani" },
 ] as const;
 
 export const LEGAL_LINKS = [

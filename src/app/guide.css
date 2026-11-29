@@ -167,7 +167,11 @@
   .g-about cite { display: block; margin-top: 8px; font: 500 13px var(--g-ui); font-style: normal; color: var(--g-ink-2); }
   .g-stay { padding: 16px; border-radius: 18px; background: var(--g-sunk); display: flex; flex-direction: column; gap: 6px; }
   .g-stay h2 { font: 700 18px/1.25 var(--g-display); }
-  .g-stay div { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .g-stay { gap: 12px; }
+  .g-stay div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .g-stay a { min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--g-surface); border: 1px solid var(--g-line); font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .g-stay a svg { flex: none; width: 20px; height: 20px; color: var(--g-sea); }
+  svg.g-bi { display: inline-block; }
   .g-foot { padding-block: 24px 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--g-ink-2); }
   .g-foot a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
   .g-foot p { flex-basis: 100%; }
@@ -452,6 +456,7 @@
     .g-today-lower > * { break-inside: avoid; }
     .g-chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
     .g-foot { padding-top: 40px; }
+    .g-stay div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     /* Places */
     .g-filters { padding-block: 12px; }

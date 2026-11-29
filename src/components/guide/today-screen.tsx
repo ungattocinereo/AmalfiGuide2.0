@@ -11,7 +11,7 @@ import { dailyQuest } from "@/lib/guide/game";
 import { planDay } from "@/lib/guide/plan";
 import { ATRANI, GUIDE_TIME_ZONE, hhmm, skyPhase, type SunTimes } from "@/lib/guide/time";
 import { useGuide } from "./guide-context";
-import { Icon } from "./icons";
+import { BrandIcon, Icon, isBrand } from "./icons";
 import { Meter, Photo, PlaceName, PlaceTile, ServiceChips, placeHref } from "./place-bits";
 import { setRootTheme, type ThemeName } from "./theme";
 
@@ -344,9 +344,9 @@ export function TodayScreen() {
                     <h2>{t("guide.stay.title")}</h2>
                     <div>
                         {STAY_LINKS.map((link) => (
-                            <a key={link.url} className="g-link-btn" href={link.url} target="_blank" rel="noopener noreferrer">
+                            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
+                                {isBrand(link.icon) ? <BrandIcon name={link.icon} /> : <Icon name={link.icon} />}
                                 {t(link.key)}
-                                <Icon name="out" />
                             </a>
                         ))}
                     </div>

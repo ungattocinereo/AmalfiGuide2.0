@@ -1,3 +1,4 @@
+import { faAirbnb, faFacebook, faGoogle, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import type { ReactNode } from "react";
 
 /** The guide's own line icons, drawn on a 24px grid. */
@@ -35,6 +36,8 @@ const SYMBOLS = {
     clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
     copy: <><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M5.5 15.5h-1v-11h11v1" /></>,
     send: <path d="M12 19V6M6.5 11.5 12 6l5.500 5.500" />,
+    home: <path d="M4 11.5 12 4.5l8 7M6 10v9.5h12V10M10 19.5v-5h4v5" />,
+    bed: <><path d="M3.5 6.5v12M3.5 15h17M20.5 18.5V13a3 3 0 0 0-3-3H11v5" /><circle cx="7.2" cy="11.6" r="1.6" /></>,
     parking: <><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" /><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3" /></>,
     moto: <><circle cx="6" cy="16.5" r="2.5" /><circle cx="18" cy="16.5" r="2.5" /><path d="M8.5 16.5h7L14 9.5h-2.5M14 9.5l2.5-2M6 14l4-1 2 3.5" /></>,
     umbrella: <path d="M3.5 12a8.5 8.5 0 0 1 17 0zM12 12v7a2 2 0 0 1-4 0M12 3.5v-1" />,
@@ -64,6 +67,22 @@ export function Icon({ name, className, label }: { name: IconName; className?: s
             aria-hidden={label ? undefined : true}
         >
             <use href={`#g-${name}`} />
+        </svg>
+    );
+}
+
+const BRANDS = { google: faGoogle, instagram: faInstagram, facebook: faFacebook, airbnb: faAirbnb };
+
+export type BrandName = keyof typeof BRANDS;
+
+export const isBrand = (name: string): name is BrandName => name in BRANDS;
+
+/** A brand's own mark, drawn in the current text colour. Always decorative: the link text names the brand. */
+export function BrandIcon({ name }: { name: BrandName }) {
+    const [width, height, , , path] = BRANDS[name].icon;
+    return (
+        <svg className="g-bi" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+            <path d={path as string} fill="currentColor" />
         </svg>
     );
 }
