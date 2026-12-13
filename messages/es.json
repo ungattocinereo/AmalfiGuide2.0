@@ -450,6 +450,12 @@
         "ingredients": "1 pescado entero de 600-800 g, dorada o lubina, limpio|12 tomates cherry|2 dientes de ajo|Un vaso de agua|Aceite de oliva, perejil, guindilla, sal|Pan para mojar",
         "steps": "Calienta el ajo y la guindilla en aceite en una sartén ancha.|Añade los tomates por la mitad y cocina 3 minutos.|Pon el pescado, echa agua hasta la mitad de su altura y sala.|Tapa y cuece a fuego lento 15-20 minutos, regando el pescado con el caldo.|Perejil y a la mesa con pan. El caldo es lo mejor."
       }
+    },
+    "follow": {
+      "title": "Sigue a Greg",
+      "sub": "Sigue las páginas de Greg y gana {n} limones por cada una.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   }
 }

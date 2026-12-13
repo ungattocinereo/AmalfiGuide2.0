@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { BOOKING_LEMONS, GREG_SAYS_LEMONS, PLANS } from "@/data/guide-meta";
+import { BOOKING_LEMONS, FOLLOW_LEMONS, GREG_SAYS_LEMONS, PLANS } from "@/data/guide-meta";
 import { bestFriend, dailyQuest, planComplete } from "@/lib/guide/game";
 import { guideStore, useGuideState, useRomeNow, type GuideState } from "@/lib/guide/store";
 import { isColdSea, sunTimes, type RomeNow, type SunTimes } from "@/lib/guide/time";
@@ -31,6 +31,8 @@ type GuideContextValue = {
     toggleSays: (id: string) => void;
     /** A request reached Greg: the first one for a service may earn its lemons. */
     booked: (service: ServiceKey) => void;
+    /** The guest opened one of Greg's social pages to follow it: lemons the first time. */
+    followed: (id: string) => void;
     request: GuideRequest | null;
     openRequest: (service: ServiceKey, plan?: string) => void;
     closeRequest: () => void;
@@ -126,12 +128,19 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
         [now, t, toast],
     );
 
+    const followed = useCallback(
+        (id: string) => {
+            if (guideStore.setFollow(id)) toast(t("guide.game.plus", { n: FOLLOW_LEMONS }));
+        },
+        [t, toast],
+    );
+
     const openRequest = useCallback((service: ServiceKey, plan?: string) => setRequest({ service, plan }), []);
     const closeRequest = useCallback(() => setRequest(null), []);
 
     const value = useMemo<GuideContextValue>(
-        () => ({ sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, request, openRequest, closeRequest }),
-        [sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, request, openRequest, closeRequest],
+        () => ({ sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, followed, request, openRequest, closeRequest }),
+        [sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, followed, request, openRequest, closeRequest],
     );
 
     return (

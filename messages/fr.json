@@ -450,6 +450,12 @@
         "ingredients": "1 poisson entier de 600-800 g, daurade ou bar, vidé|12 tomates cerises|2 gousses d'ail|Un verre d'eau|Huile d'olive, persil, piment, sel|Du pain pour la sauce",
         "steps": "Chauffez l'ail et le piment dans l'huile dans une grande poêle.|Ajoutez les tomates coupées en deux et cuisez 3 minutes.|Posez le poisson, versez de l'eau jusqu'à mi-hauteur et salez.|Couvrez et laissez frémir 15-20 minutes en arrosant le poisson de bouillon.|Persil, et à table avec du pain. Le bouillon est le meilleur."
       }
+    },
+    "follow": {
+      "title": "Suivez Greg",
+      "sub": "Suivez les pages de Greg et gagnez {n} citrons pour chacune.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   }
 }

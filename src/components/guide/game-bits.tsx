@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { GREG_SAYS, GREG_SAYS_LEMONS, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
+import { FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
 import { bestFriend, lemonCount } from "@/lib/guide/game";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
-import { Icon } from "./icons";
+import { BrandIcon, Icon } from "./icons";
 import { Tick } from "./place-bits";
 
 /** "Grisha says": small things to do in Atrani, ticked off on the guest's word. */
@@ -34,6 +34,28 @@ export function GregSays() {
                     );
                 })}
             </ul>
+        </section>
+    );
+}
+
+/** Greg's social pages: a tap opens one and earns its lemons the first time. */
+export function Follow() {
+    const { state, t, followed } = useGuide();
+    return (
+        <section className="g-block">
+            <div>
+                <h2 className="g-h-sec">{t("guide.follow.title")}</h2>
+                <p className="g-small g-muted g-gap-top">{t("guide.follow.sub", { n: FOLLOW_LEMONS })}</p>
+            </div>
+            <div className="g-bonus">
+                {FOLLOW.map(({ id, url }) => (
+                    <a key={id} className="g-btn g-btn-line g-btn-sm" data-done={state.follow.has(id)} href={url} target="_blank" rel="noopener noreferrer" onClick={() => followed(id)}>
+                        <BrandIcon name={id} />
+                        {t(`guide.follow.${id}`)}
+                        {state.follow.has(id) ? <Icon name="check" /> : null}
+                    </a>
+                ))}
+            </div>
         </section>
     );
 }

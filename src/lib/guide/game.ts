@@ -1,4 +1,4 @@
-import { BOOKING_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, RANKS, type DayPlan } from "@/data/guide-meta";
+import { BOOKING_LEMONS, FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, RANKS, type DayPlan } from "@/data/guide-meta";
 import type { GuidePlace, ServiceKey } from "./types";
 
 export type LemonState = {
@@ -6,17 +6,20 @@ export type LemonState = {
     bonus: Record<string, string>;
     says: ReadonlySet<string>;
     booked: Record<string, string>;
+    follow: ReadonlySet<string>;
 };
 
 /**
  * One lemon per visited place, one more for each finished daily challenge,
- * GREG_SAYS_LEMONS for each thing Grisha said, and the bonus for each booking with him.
+ * GREG_SAYS_LEMONS for each thing Grisha said, the bonus for each booking with him
+ * and FOLLOW_LEMONS for each of his pages followed.
  */
-export const lemonCount = ({ done, bonus, says, booked }: LemonState): number =>
+export const lemonCount = ({ done, bonus, says, booked, follow }: LemonState): number =>
     done.size +
     Object.values(bonus).filter((id) => done.has(id)).length +
     GREG_SAYS.filter((id) => says.has(id)).length * GREG_SAYS_LEMONS +
-    Object.keys(booked).reduce((sum, service) => sum + (BOOKING_LEMONS[service as ServiceKey] ?? 0), 0);
+    Object.keys(booked).reduce((sum, service) => sum + (BOOKING_LEMONS[service as ServiceKey] ?? 0), 0) +
+    FOLLOW.filter(({ id }) => follow.has(id)).length * FOLLOW_LEMONS;
 
 /** Grisha's best friend: did everything he said. Earns the golden lemon. */
 export const bestFriend = (says: ReadonlySet<string>): boolean => GREG_SAYS.every((id) => says.has(id));

@@ -450,6 +450,12 @@
         "ingredients": "1 ganzer Fisch von 600-800 g, Dorade oder Wolfsbarsch, ausgenommen|12 Kirschtomaten|2 Knoblauchzehen|Ein Glas Wasser|Olivenöl, Petersilie, Chili, Salz|Brot für die Soße",
         "steps": "Knoblauch und Chili in einer breiten Pfanne im Öl erwärmen.|Halbierte Tomaten dazugeben und 3 Minuten kochen.|Den Fisch hineinlegen, Wasser bis zur halben Höhe angießen und salzen.|Zugedeckt 15-20 Minuten sanft garen, den Fisch dabei mit Sud übergießen.|Petersilie darüber und mit Brot auf den Tisch. Der Sud ist das Beste."
       }
+    },
+    "follow": {
+      "title": "Folge Greg",
+      "sub": "Folge Gregs Seiten und bekomm je {n} Zitronen.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   }
 }

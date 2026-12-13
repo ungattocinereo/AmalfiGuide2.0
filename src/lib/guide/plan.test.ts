@@ -94,15 +94,18 @@ describe("planDay", () => {
 });
 
 describe("game", () => {
-    const none = { says: new Set<string>(), booked: {} };
+    const none = { says: new Set<string>(), booked: {}, follow: new Set<string>() };
     it("counts a bonus lemon only while the place stays visited", () => {
         expect(lemonCount({ ...none, done: new Set(["a", "b"]), bonus: { "2026-11-29": "a" } })).toBe(3);
         expect(lemonCount({ ...none, done: new Set(["b"]), bonus: { "2026-11-29": "a" } })).toBe(1);
     });
     it("counts what Grisha said and bookings with him", () => {
-        const base = { done: new Set<string>(), bonus: {} };
+        const base = { done: new Set<string>(), bonus: {}, follow: new Set<string>() };
         expect(lemonCount({ ...base, says: new Set(["cat", "steps", "unknown"]), booked: {} })).toBe(4);
         expect(lemonCount({ ...base, says: new Set(), booked: { photo: "2026-12-13", walk: "2026-12-13" } })).toBe(15);
+    });
+    it("counts each followed page once", () => {
+        expect(lemonCount({ ...none, done: new Set(), bonus: {}, follow: new Set(["instagram", "facebook", "myspace"]) })).toBe(6);
     });
     it("makes a best friend only of one who did everything Grisha said", () => {
         expect(bestFriend(new Set(["cat"]))).toBe(false);

@@ -450,6 +450,12 @@
         "ingredients": "1 whole fish of 600-800 g, sea bream or sea bass, cleaned|12 cherry tomatoes|2 cloves of garlic|A glass of water|Olive oil, parsley, chilli, salt|Bread for the sauce",
         "steps": "Warm the garlic and chilli in oil in a wide pan.|Add the halved tomatoes and cook for 3 minutes.|Lay the fish in, pour water to half its height and salt it.|Cover and simmer for 15-20 minutes, spooning the broth over the fish.|Add parsley and bring it to the table with bread. The broth is the best part."
       }
+    },
+    "follow": {
+      "title": "Follow Greg",
+      "sub": "Follow Greg's pages and get {n} lemons for each.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   }
 }

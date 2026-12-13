@@ -450,6 +450,12 @@
         "ingredients": "1 pesce intero da 600-800 g, orata o spigola, pulito|12 pomodorini|2 spicchi d'aglio|Un bicchiere d'acqua|Olio d'oliva, prezzemolo, peperoncino, sale|Pane per la scarpetta",
         "steps": "Scalda aglio e peperoncino nell'olio in una padella larga.|Aggiungi i pomodorini a metà e cuoci 3 minuti.|Adagia il pesce, versa acqua fino a metà altezza e sala.|Copri e cuoci piano 15-20 minuti, bagnando il pesce con il brodo.|Prezzemolo e in tavola con il pane. Il brodo è la parte migliore."
       }
+    },
+    "follow": {
+      "title": "Segui Greg",
+      "sub": "Segui le pagine di Greg e ricevi {n} limoni per ciascuna.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   }
 }

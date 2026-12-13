@@ -18,6 +18,8 @@ export type GuideState = {
     says: ReadonlySet<string>;
     /** service -> date (YYYY-MM-DD) of the first request sent for it */
     booked: Record<string, string>;
+    /** social pages of Greg the guest followed */
+    follow: ReadonlySet<string>;
 };
 
 const KEY = {
@@ -28,9 +30,10 @@ const KEY = {
     pack: "amalfi.pack",
     says: "amalfi.says",
     booked: "amalfi.booked",
+    follow: "amalfi.follow",
 } as const;
 
-const EMPTY: GuideState = { saved: new Set(), done: new Set(), bonus: {}, days: [], pack: { date: "", items: [] }, says: new Set(), booked: {} };
+const EMPTY: GuideState = { saved: new Set(), done: new Set(), bonus: {}, days: [], pack: { date: "", items: [] }, says: new Set(), booked: {}, follow: new Set() };
 
 function load<T>(key: string, fallback: T): T {
     try {
@@ -62,6 +65,7 @@ function current(): GuideState {
             pack: load(KEY.pack, EMPTY.pack),
             says: new Set(load<string[]>(KEY.says, [])),
             booked: load<Record<string, string>>(KEY.booked, {}),
+            follow: new Set(load<string[]>(KEY.follow, [])),
         };
     }
     return state;
@@ -76,6 +80,7 @@ function update(patch: Partial<GuideState>) {
     if (patch.pack) save(KEY.pack, patch.pack);
     if (patch.says) save(KEY.says, [...patch.says]);
     if (patch.booked) save(KEY.booked, patch.booked);
+    if (patch.follow) save(KEY.follow, [...patch.follow]);
     for (const listener of listeners) listener();
 }
 
@@ -136,6 +141,12 @@ export const guideStore = {
     setBooked(service: string, date: string): boolean {
         if (current().booked[service]) return false;
         update({ booked: { ...current().booked, [service]: date } });
+        return true;
+    },
+    /** Returns true the first time a page is followed. */
+    setFollow(id: string): boolean {
+        if (current().follow.has(id)) return false;
+        update({ follow: new Set([...current().follow, id]) });
         return true;
     },
     togglePack(date: string, item: string) {

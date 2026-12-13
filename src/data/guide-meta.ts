@@ -95,6 +95,16 @@ export const GREG_SAYS_LEMONS = 2;
 /** Lemons for booking with Greg through the guide, once each. */
 export const BOOKING_LEMONS: Partial<Record<ServiceKey, number>> = { photo: 10, walk: 5 };
 
+/**
+ * Greg's social pages. Following one earns FOLLOW_LEMONS once, on the guest's word:
+ * the tap that opens the page counts. Ids are stored in the browser, never rename one.
+ */
+export const FOLLOW = [
+    { id: "instagram", url: "https://www.instagram.com/amalfi.day" },
+    { id: "facebook", url: "https://www.facebook.com/amalfi.day/" },
+] as const;
+export const FOLLOW_LEMONS = 3;
+
 /** Greg's series of phone and desktop wallpapers. Empty until he sends the link. */
 export const WALLPAPERS_URL = "";
 
