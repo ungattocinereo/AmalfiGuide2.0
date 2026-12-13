@@ -185,7 +185,7 @@ function IntroWelcomeBlock({ t }: { t: (key: string) => string }) {
                         <div className="w-36 h-36 md:w-44 md:h-44 rounded-full p-[5px] bg-gradient-to-br from-orange-400 via-orange-500 to-amber-500 dark:from-orange-500 dark:via-orange-600 dark:to-amber-600 shadow-lg shadow-orange-200/40 dark:shadow-orange-900/30">
                             <div className="relative w-full h-full rounded-full overflow-hidden ring-2 ring-white dark:ring-gray-900">
                                 <Image
-                                    src="/gregs-avatar-new.png"
+                                    src="/gregs-avatar-new.webp"
                                     alt="Gregory Day"
                                     width={176}
                                     height={176}

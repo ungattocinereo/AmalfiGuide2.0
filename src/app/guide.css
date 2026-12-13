@@ -18,6 +18,8 @@
   --g-sun: #F6B93B;
   --g-sky: #FBEEDC;
   --g-sky-ink: #6A5244;
+  --g-sky-cloud: #FFFFFF;
+  --g-sky-low: #F6D3B2;
   --g-t-eat: #C23A00; --g-t-see: #96660A; --g-t-hike: #3F7A3A; --g-t-swim: #0B6B6E; --g-t-shop: #8A3B6B;
   --g-display: var(--font-merriweather), Georgia, "Times New Roman", serif;
   --g-ui: var(--font-golos), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -28,7 +30,7 @@
 .dark {
   --g-ground: #1A0A00; --g-surface: #27130A; --g-sunk: #120600; --g-ink: #FDF6F0; --g-ink-2: #C9B2A3;
   --g-line: #43261A; --g-accent: #F43600; --g-accent-ink: #FF8E63;
-  --g-sea: #72D1C8; --g-sea-wash: #12322F; --g-sun: #FFC857; --g-sky: #2B150B; --g-sky-ink: #C9B2A3;
+  --g-sea: #72D1C8; --g-sea-wash: #12322F; --g-sun: #FFC857; --g-sky: #2B150B; --g-sky-ink: #C9B2A3; --g-sky-cloud: #7A5544; --g-sky-low: #5A2C16;
   --g-t-eat: #FF8E63; --g-t-see: #FFC857; --g-t-hike: #8FD08A; --g-t-swim: #72D1C8; --g-t-shop: #E79AC6;
 }
 
@@ -84,9 +86,17 @@
   .g-today-sub b { color: var(--g-ink); font-weight: 700; }
   .g-sky { position: relative; margin-top: 19%; border-radius: 22px; background: var(--g-sky); color: var(--g-sky-ink); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transition: background-color .6s ease, color .6s ease; }
   .g-sky:active { cursor: grabbing; }
-  .g-sky[data-phase="golden"] { --g-sky: #FAD3B0; --g-sky-ink: #6B3A1C; }
-  .g-sky[data-phase="night"] { --g-sky: #141A33; --g-sky-ink: #C9D0EA; }
-  .g-sky svg { display: block; width: 100%; height: auto; border-radius: inherit; }
+  .g-sky[data-phase="golden"] { --g-sky: #FAD3B0; --g-sky-ink: #6B3A1C; --g-sky-cloud: #FFEBD6; --g-sky-low: #F2A679; }
+  .g-sky[data-phase="night"] { --g-sky: #141A33; --g-sky-ink: #C9D0EA; --g-sky-cloud: #5A6796; --g-sky-low: #2A3561; }
+  /* Depth: a glow along the horizon, then watercolour paper with an uneven wash. Both sit under the drawing. */
+  .g-sky::before, .g-sky::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .g-sky::before { background: linear-gradient(to top, transparent 16.7%, color-mix(in srgb, var(--g-sky-low) 60%, transparent) 16.7%, transparent 72%); }
+  .g-sky::after { background: url("/guide-v2/sky-grain.webp") center / cover; mix-blend-mode: soft-light; opacity: .7; }
+  .g-sky[data-phase="night"]::after, .dark .g-sky[data-phase="day"]::after { opacity: .3; }
+  .g-sky .g-clouds { opacity: .85; transition: opacity .6s; }
+  .g-sky[data-phase="night"] .g-clouds { opacity: .35; }
+  .g-sky .g-halo { transition: opacity .3s; }
+  .g-sky svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: inherit; }
   .g-sky .g-arc-base { fill: none; stroke: currentColor; stroke-opacity: .28; stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
   .g-sky .g-arc-done { fill: none; stroke: var(--g-accent); stroke-width: 2.5; stroke-linecap: round; transition: opacity .3s; }
   .g-sky .g-horizon { stroke: currentColor; stroke-opacity: .28; stroke-width: 1; }
@@ -97,7 +107,7 @@
   .g-sky text { font: 600 11px var(--g-ui); fill: currentColor; }
   .g-sky .g-t-big { font: 700 13px var(--g-ui); }
   /* The town is taller than the card: it stands on the horizon line and its bell tower rises above the frame. */
-  .g-sky-art { position: absolute; left: 50%; bottom: 16.7%; width: 68%; aspect-ratio: 900 / 908; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+  .g-sky-art { position: absolute; z-index: 1; left: 50%; bottom: 16.7%; width: 68%; aspect-ratio: 900 / 908; transform: translateX(-50%); pointer-events: none; }
   .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: translateY(18px) scale(.95); transform-origin: 50% 100%; transition: opacity .7s ease, transform .9s cubic-bezier(.2, .8, .2, 1), filter .7s ease; }
   .g-sky-art img[data-in] { transform: none; }
   .g-sky:not([data-phase="night"]) .g-sky-art .g-day[data-in] { opacity: 1; }
@@ -269,6 +279,7 @@
   .g-round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--g-surface); color: var(--g-ink); box-shadow: 0 1px 0 var(--g-line); flex: none; }
   .g-round[aria-pressed="true"] { color: var(--g-accent); }
   .g-round[aria-pressed="true"] svg { fill: currentColor; }
+  .g-d-close { display: none; }
   .g-round-main { width: 48px; height: 48px; background: var(--g-accent); color: var(--g-on-accent); box-shadow: none; }
 
   /* Sheets: place detail, request to Greg */
@@ -488,8 +499,16 @@
 
     /* Places */
     .g-filters { padding-block: 12px; }
-    .g-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; }
-    .g-row .g-ph { width: 124px; }
+    /* Same card as on toDAY: three in a row, a 4:3 picture on top, the text under it */
+    .g-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; padding-top: 24px; }
+    .g-rows .g-row { border-bottom: 0; }
+    .g-rows .g-row-link { flex-direction: column; gap: 10px; padding-block: 0; }
+    .g-rows .g-row .g-ph { width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; }
+    .g-rows .g-row-body { gap: 6px; padding-top: 0; }
+    .g-rows .g-row-body .g-name { padding-right: 0; }
+    .g-rows .g-row-body .g-meta { margin-top: 0; padding-top: 0; }
+    .g-rows .g-save { top: 12px; right: 12px; border-radius: 50%; background: var(--g-surface); }
+    .g-more-rows .g-ph { width: 124px; }
     .g-sec-head { padding-top: 38px; }
 
     /* Practical and Greg */
@@ -512,10 +531,12 @@
     .g-stop .g-ph { width: 76px; height: 76px; }
 
     /* A place: the picture stays beside the text while it scrolls */
-    .g-place { max-width: 1280px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); column-gap: 56px; padding: 32px 48px 0 40px; border-inline: 0; align-items: start; }
-    .g-place .g-d-media { position: sticky; top: 32px; aspect-ratio: 4 / 5; max-height: calc(100dvh - 64px); border-radius: 28px; }
+    .g-place { max-width: 1280px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); column-gap: 56px; padding: 32px 92px 0 40px; border-inline: 0; align-items: start; }
+    .g-place .g-d-media { grid-area: 1 / 1; position: sticky; top: 32px; aspect-ratio: 4 / 5; max-height: calc(100dvh - 64px); border-radius: 28px; }
+    /* Close sits in the margin right of the text and stays in view while it scrolls */
+    .g-place .g-d-close { display: grid; grid-area: 1 / 2; justify-self: end; position: sticky; top: 32px; z-index: 3; margin-right: -64px; border: 1px solid var(--g-line); }
     .g-place .g-d-top { top: 16px; left: 16px; right: 16px; }
-    .g-place .g-d-body { grid-column: 2; max-width: none; padding: 8px 0 48px; gap: 18px; }
+    .g-place .g-d-body { grid-area: 1 / 2; max-width: none; padding: 8px 0 48px; gap: 18px; }
     .g-place .g-d-body h1 { font-size: 44px; }
     .g-place .g-lead { font-size: 20px; }
     .g-place .g-prose { font-size: 17px; }

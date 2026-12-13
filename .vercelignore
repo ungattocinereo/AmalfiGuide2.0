@@ -8,9 +8,12 @@ node_modules/
 .claude/
 docs/plans/
 hero-concepts/
-IMG_4393.jpeg
 heroconcepts.zip
 squirrel.toml
 
 # Heavy source assets not served by the app
-img/
+originals/
+prototype/
+reports/
+research_notes/
+.superpowers/

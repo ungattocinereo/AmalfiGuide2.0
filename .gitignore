@@ -32,8 +32,14 @@
 *.pem
 .npm-cache
 
-# Large files
-img/IMG_6064.MOV
+# Full-size pictures and other source files: only web versions in public/ go to git
+/originals/
+
+# Local notes, prototypes and tool files
+/prototype/
+/reports/
+/research_notes/
+/.superpowers/
 
 # debug
 npm-debug.log*
