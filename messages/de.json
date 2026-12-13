@@ -205,7 +205,7 @@
       "rank5": "Zitronenbaron",
       "rankFriend": "Gregs bester Freund",
       "topFriend": "Atrani hat dich adoptiert.",
-      "nextReward": "Noch {n} bis {x}, dann gibt es: {r}",
+      "nextReward": "Noch {n} bis {x} ({r})",
       "howLink": "Wie bekomme ich Zitronen?",
       "plusStamp": "Zitronen +{n}. Tagesstempel: {x}"
     },
@@ -431,7 +431,7 @@
     },
     "reward": {
       "title": "Wofür die Zitronen sind",
-      "limoncello": "Gregs Limoncello mit Wodka",
+      "limoncello": "Rezept: Gregs Limoncello mit Wodka",
       "gold": "Die goldene Zitrone: Rabatt auf deinen nächsten Aufenthalt, kostenlose Gepäckaufbewahrung und ein Souvenir von Greg",
       "got": "Deins. Zeig Greg diesen Bildschirm.",
       "at": "Ab {n} Zitronen",
@@ -440,8 +440,8 @@
       "photo": "Fotoshooting: +10 Zitronen",
       "walk": "Spaziergang mit Greg: +5 Zitronen",
       "booked": "Gebucht, die Zitronen gehören dir",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Fisch in Acqua pazza",
+      "masaniello": "Rezept: Spaghetti alla Masaniello",
+      "acquapazza": "Rezept: Fisch in Acqua pazza",
       "wallpapers": "Gregs Hintergrundbilder für Handy und Computer",
       "gotRecipe": "Freigeschaltet. Tippen für das Rezept.",
       "gotLink": "Freigeschaltet. Tippen zum Herunterladen.",

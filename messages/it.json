@@ -205,7 +205,7 @@
       "rank5": "Barone dei limoni",
       "rankFriend": "Migliore amico di Greg",
       "topFriend": "Atrani ti ha adottato.",
-      "nextReward": "Ancora {n} per diventare {x} e sbloccare: {r}",
+      "nextReward": "Ancora {n} per diventare {x} ({r})",
       "howLink": "Come si prendono i limoni?",
       "plusStamp": "Limoni +{n}. Timbro del giorno: {x}"
     },
@@ -431,7 +431,7 @@
     },
     "reward": {
       "title": "A cosa servono i limoni",
-      "limoncello": "Il limoncello di Greg con la vodka",
+      "limoncello": "Ricetta: il limoncello di Greg con la vodka",
       "gold": "Il limone d'oro: uno sconto sul prossimo soggiorno, deposito bagagli gratis e un souvenir da Greg",
       "got": "Tuo. Mostra questa schermata a Greg.",
       "at": "A {n} limoni",
@@ -440,8 +440,8 @@
       "photo": "Servizio fotografico: +10 limoni",
       "walk": "Passeggiata con Greg: +5 limoni",
       "booked": "Prenotato, i limoni sono tuoi",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Pesce all'acqua pazza",
+      "masaniello": "Ricetta: spaghetti alla Masaniello",
+      "acquapazza": "Ricetta: pesce all'acqua pazza",
       "wallpapers": "Gli sfondi di Greg per telefono e computer",
       "gotRecipe": "Sbloccato. Tocca per aprire la ricetta.",
       "gotLink": "Sbloccato. Tocca per scaricare.",

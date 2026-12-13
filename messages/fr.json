@@ -205,7 +205,7 @@
       "rank5": "Baron du citron",
       "rankFriend": "Meilleur ami de Greg",
       "topFriend": "Atrani vous a adopté.",
-      "nextReward": "Encore {n} pour devenir {x} et débloquer : {r}",
+      "nextReward": "Encore {n} pour devenir {x} ({r})",
       "howLink": "Comment gagner des citrons ?",
       "plusStamp": "Citrons +{n}. Tampon du jour : {x}"
     },
@@ -431,7 +431,7 @@
     },
     "reward": {
       "title": "À quoi servent les citrons",
-      "limoncello": "Le limoncello de Greg à la vodka",
+      "limoncello": "Recette : le limoncello de Greg à la vodka",
       "gold": "Le citron d'or : une remise sur votre prochain séjour, la consigne à bagages offerte et un souvenir de Greg",
       "got": "À vous. Montrez cet écran à Greg.",
       "at": "À {n} citrons",
@@ -440,8 +440,8 @@
       "photo": "Séance photo : +10 citrons",
       "walk": "Balade avec Greg : +5 citrons",
       "booked": "Réservé, les citrons sont à vous",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Poisson à l'acqua pazza",
+      "masaniello": "Recette : spaghetti alla Masaniello",
+      "acquapazza": "Recette : poisson à l'acqua pazza",
       "wallpapers": "Les fonds d'écran de Greg pour téléphone et ordinateur",
       "gotRecipe": "Débloqué. Touchez pour ouvrir la recette.",
       "gotLink": "Débloqué. Touchez pour télécharger.",

@@ -205,7 +205,7 @@
       "rank5": "Lemon baron",
       "rankFriend": "Greg's best friend",
       "topFriend": "Atrani has adopted you.",
-      "nextReward": "{n} more to become {x} and unlock: {r}",
+      "nextReward": "{n} more to become {x} ({r})",
       "howLink": "How do I get lemons?",
       "plusStamp": "Lemons +{n}. Day stamp: {x}"
     },
@@ -431,7 +431,7 @@
     },
     "reward": {
       "title": "What lemons are for",
-      "limoncello": "Greg's limoncello on vodka",
+      "limoncello": "Recipe: Greg's limoncello on vodka",
       "gold": "The golden lemon: a discount on your next stay, free luggage storage and a souvenir from Greg",
       "got": "Yours. Show Greg this screen.",
       "at": "At {n} lemons",
@@ -440,8 +440,8 @@
       "photo": "Photo shoot: +10 lemons",
       "walk": "Walk with Greg: +5 lemons",
       "booked": "Booked, lemons are yours",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Fish in acqua pazza",
+      "masaniello": "Recipe: spaghetti alla Masaniello",
+      "acquapazza": "Recipe: fish in acqua pazza",
       "wallpapers": "Greg's wallpapers for phone and desktop",
       "gotRecipe": "Unlocked. Tap to open the recipe.",
       "gotLink": "Unlocked. Tap to download.",
