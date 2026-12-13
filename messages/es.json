@@ -418,9 +418,16 @@
       "swimHint": "También en diciembre. Hasta las rodillas cuenta.",
       "lane": "Perderse en los callejones de Atrani",
       "laneHint": "Y volver a la plaza sin mapa.",
-      "hidden": "Una nota de Greg",
-      "lookIn": "Escondida en la página de",
-      "noteFor": "Limones de Greg (+{n}) por:"
+      "lookIn": "Greg lo escondió en la página de",
+      "noteFor": "Limones de Greg (+{n}) por:",
+      "stamp": "Secreto",
+      "espressoSecret": "Una bebida secreta",
+      "buongiornoSecret": "Un saludo secreto",
+      "stepsSecret": "Una cuenta secreta",
+      "catSecret": "Un animal secreto",
+      "lemonSecret": "Un regalo secreto para Greg",
+      "swimSecret": "Un reto secreto",
+      "laneSecret": "Una ruta secreta"
     },
     "reward": {
       "title": "Para qué sirven los limones",

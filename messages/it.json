@@ -418,9 +418,16 @@
       "swimHint": "Anche a dicembre. Fino alle ginocchia vale.",
       "lane": "Perdersi nei vicoli di Atrani",
       "laneHint": "E ritrovare la piazza senza mappa.",
-      "hidden": "Un biglietto di Greg",
-      "lookIn": "Nascosta nella pagina di",
-      "noteFor": "I limoni di Greg (+{n}) per:"
+      "lookIn": "Greg l'ha nascosto nella pagina di",
+      "noteFor": "I limoni di Greg (+{n}) per:",
+      "stamp": "Top secret",
+      "espressoSecret": "Una bevanda segreta",
+      "buongiornoSecret": "Un saluto segreto",
+      "stepsSecret": "Un conto segreto",
+      "catSecret": "Un animale segreto",
+      "lemonSecret": "Un regalo segreto per Greg",
+      "swimSecret": "Una sfida segreta",
+      "laneSecret": "Un percorso segreto"
     },
     "reward": {
       "title": "A cosa servono i limoni",

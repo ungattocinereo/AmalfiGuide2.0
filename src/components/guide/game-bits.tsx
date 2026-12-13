@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
-import { BOOKING_LEMONS, DAILY_EXTRA, FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, GREG_SAYS_PLACES, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
+import { BOOKING_LEMONS, DAILY_EXTRA, FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, GREG_SAYS_PLACES, REWARDS, type GregSays, WALLPAPERS_URL } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
 import type { GuidePlace } from "@/lib/guide/types";
 import { bestFriend, lemonCount } from "@/lib/guide/game";
@@ -11,9 +11,13 @@ import { useGuide } from "./guide-context";
 import { BrandIcon, Icon } from "./icons";
 import { Tick, placeHref } from "./place-bits";
 
+/** A picture for each of GREG_SAYS, shown on its sealed note and once it is found. */
+const SAYS_ART: Record<GregSays, string> = { espresso: "☕", buongiorno: "👵", steps: "🔢", cat: "🐈", lemon: "🍋", swim: "🌊", lane: "🧭" };
+
 /**
  * "Grisha says": small things to do in Atrani. Each hides on a place page; until the
- * guest finds it there, the list only names the places to look in.
+ * guest finds it there, it shows as a sealed note that says what kind of thing it is
+ * (a secret drink, a secret animal…) and where to look.
  */
 export function GregSays() {
     const { state, t, byId, toggleSays } = useGuide();
@@ -32,11 +36,12 @@ export function GregSays() {
                     if (!state.found.has(id) && !on) {
                         const places = GREG_SAYS_PLACES[id].map((pid) => byId[pid]).filter(Boolean);
                         return (
-                            <li key={id} className="g-ck g-say g-say-hidden">
-                                <span className="g-say-q" aria-hidden="true">?</span>
-                                <span>
-                                    <strong>{t("guide.says.hidden")}</strong>
-                                    <span className="g-small g-muted">
+                            <li key={id} className="g-secret">
+                                <span className="g-secret-art" aria-hidden="true">{SAYS_ART[id]}</span>
+                                <span className="g-secret-body">
+                                    <span className="g-secret-stamp">{t("guide.says.stamp")}</span>
+                                    <strong>{t(`guide.says.${id}Secret`)}</strong>
+                                    <span className="g-small">
                                         {t("guide.says.lookIn")}{" "}
                                         {places.map((place, i) => (
                                             <span key={place.id}>
@@ -52,6 +57,7 @@ export function GregSays() {
                     return (
                         <li key={id} className="g-ck g-say" data-done={on}>
                             <Tick on={on} label={t(`guide.says.${id}`)} onToggle={() => toggleSays(id)} />
+                            <span className="g-say-art" aria-hidden="true">{SAYS_ART[id]}</span>
                             <span>
                                 <strong>{t(`guide.says.${id}`)}</strong>
                                 <span className="g-small g-muted">{t(`guide.says.${id}Hint`)}</span>

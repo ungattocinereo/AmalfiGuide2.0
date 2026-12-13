@@ -418,9 +418,16 @@
       "swimHint": "En décembre aussi. Jusqu'aux genoux, ça compte.",
       "lane": "Se perdre dans les ruelles d'Atrani",
       "laneHint": "Et retrouver la piazza sans carte.",
-      "hidden": "Un mot de Greg",
-      "lookIn": "Cachée sur la page de",
-      "noteFor": "Les citrons de Greg (+{n}) pour :"
+      "lookIn": "Greg l'a caché sur la page de",
+      "noteFor": "Les citrons de Greg (+{n}) pour :",
+      "stamp": "Top secret",
+      "espressoSecret": "Une boisson secrète",
+      "buongiornoSecret": "Un salut secret",
+      "stepsSecret": "Un comptage secret",
+      "catSecret": "Un animal secret",
+      "lemonSecret": "Un cadeau secret pour Greg",
+      "swimSecret": "Un défi secret",
+      "laneSecret": "Un itinéraire secret"
     },
     "reward": {
       "title": "À quoi servent les citrons",

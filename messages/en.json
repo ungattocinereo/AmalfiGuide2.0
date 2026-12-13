@@ -418,9 +418,16 @@
       "swimHint": "In December too. Up to the knees counts.",
       "lane": "Get lost in the lanes of Atrani",
       "laneHint": "And find the piazza again without a map.",
-      "hidden": "A note from Greg",
-      "lookIn": "Hidden on the page of",
-      "noteFor": "Get Greg's lemons (+{n}) for:"
+      "lookIn": "Greg hid it on the page of",
+      "noteFor": "Get Greg's lemons (+{n}) for:",
+      "stamp": "Top secret",
+      "espressoSecret": "A secret drink",
+      "buongiornoSecret": "A secret greeting",
+      "stepsSecret": "A secret count",
+      "catSecret": "A secret animal",
+      "lemonSecret": "A secret gift for Greg",
+      "swimSecret": "A secret challenge",
+      "laneSecret": "A secret route"
     },
     "reward": {
       "title": "What lemons are for",

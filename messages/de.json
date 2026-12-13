@@ -418,9 +418,16 @@
       "swimHint": "Auch im Dezember. Bis zu den Knien zählt.",
       "lane": "Sich in den Gassen von Atrani verlaufen",
       "laneHint": "Und die Piazza ohne Karte wiederfinden.",
-      "hidden": "Eine Notiz von Greg",
-      "lookIn": "Versteckt auf der Seite von",
-      "noteFor": "Gregs Zitronen (+{n}) für:"
+      "lookIn": "Greg hat es versteckt auf der Seite von",
+      "noteFor": "Gregs Zitronen (+{n}) für:",
+      "stamp": "Streng geheim",
+      "espressoSecret": "Ein geheimes Getränk",
+      "buongiornoSecret": "Ein geheimer Gruß",
+      "stepsSecret": "Eine geheime Zählung",
+      "catSecret": "Ein geheimes Tier",
+      "lemonSecret": "Ein geheimes Geschenk für Greg",
+      "swimSecret": "Eine geheime Mutprobe",
+      "laneSecret": "Ein geheimer Weg"
     },
     "reward": {
       "title": "Wofür die Zitronen sind",
