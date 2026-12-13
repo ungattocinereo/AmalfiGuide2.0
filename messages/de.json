@@ -184,13 +184,13 @@
     },
     "game": {
       "lemons": "Zitronen: {n}",
-      "how": "Eine Zitrone für jeden abgehakten Ort. Für jeden fertigen Tag gibt es einen Stempel.",
-      "rank0": "Gast",
-      "rank1": "Nachbar",
-      "rank2": "Stammgast",
-      "rank3": "Einheimischer",
+      "how": "Eine Zitrone für jeden abgehakten Ort, mehr für das, was Greg sagt, und fürs Buchen bei ihm.",
+      "rank0": "Tourist mit Rollkoffer",
+      "rank1": "Gast",
+      "rank2": "Nachbar",
+      "rank3": "Einer von uns",
       "next": "Noch {n} bis {x}",
-      "top": "Sie kennen die Küste wie ein Einheimischer.",
+      "top": "Jetzt tu alles, was Greg sagt.",
       "quest": "Aufgabe des Tages",
       "questSub": "Heute abhaken und eine Bonuszitrone bekommen.",
       "questDone": "Erledigt. Die Bonuszitrone gehört Ihnen.",
@@ -198,9 +198,13 @@
       "stamp": "Tagesstempel: {x}",
       "day": "Tag {n} an der Küste",
       "stamps": "Tagesstempel",
-      "goldTitle": "Die goldene Zitrone gehört Ihnen",
-      "goldSub": "Alle vier Tage sind geschafft.",
-      "goldClose": "Weiter"
+      "goldTitle": "Du bist Gregs bester Freund",
+      "goldSub": "Du hast alles getan, was er gesagt hat. Zeig ihm diesen Bildschirm und hol dir die goldene Zitrone.",
+      "goldClose": "Weiter",
+      "rank4": "Einheimischer",
+      "rank5": "Zitronenbaron",
+      "rankFriend": "Gregs bester Freund",
+      "topFriend": "Atrani hat dich adoptiert."
     },
     "act": {
       "visit": "Als besucht markieren",
@@ -267,7 +271,8 @@
       "ferry": "Fähre und Bus",
       "tickets": "Tickets und Reservierungen",
       "porter": "Gepäckträger",
-      "exp": "Ein Erlebnis"
+      "exp": "Ein Erlebnis",
+      "photo": "Ein Fotoshooting mit Greg"
     },
     "svcDesc": {
       "walk": "Greg zeigt Ihnen seine Orte persönlich.",
@@ -276,7 +281,8 @@
       "ferry": "Fahrpläne und Hilfe bei der Routenwahl.",
       "tickets": "Ein Tisch, ein Konzert, ein Villenbesuch.",
       "porter": "Koffer über die Treppen bis zur Tür getragen.",
-      "exp": "Boot, Kochkurs, Zitronenhain."
+      "exp": "Boot, Kochkurs, Zitronenhain.",
+      "photo": "Greg fotografiert dich in Atrani. +10 Zitronen."
     },
     "req": {
       "when": "Wann",
@@ -305,7 +311,8 @@
       "sentSub": "Greg antwortet an {x}.",
       "error": "Senden fehlgeschlagen. Nachricht kopieren und später erneut versuchen.",
       "privacy": "Ihr Kontakt geht nur an Greg, um diese Anfrage zu beantworten.",
-      "done": "Fertig"
+      "done": "Fertig",
+      "where": "Wo"
     },
     "opt": {
       "other": "Anderes",
@@ -324,7 +331,10 @@
       "villa": "Eine Villa oder ein Museum",
       "history": "Geschichte und Orte",
       "hike": "Eine Wanderung",
-      "food": "Essen und Wein"
+      "food": "Essen und Wein",
+      "beach": "Strand von Atrani",
+      "lanes": "Gassen von Atrani",
+      "terrace": "Auf einer Terrasse"
     },
     "ask": {
       "title": "Schnelle Antwort aus dem Guide",
@@ -387,6 +397,37 @@
       "shuttlePaused": "Fährt derzeit nicht: Laut Betreiber kommen die Fahrten bald zurück. Geprüft am {d}.",
       "shuttleWinter": "Winterfahrplan, weniger Fahrten. Geprüft am {d}.",
       "shuttleRunning": "Fährt täglich. Geprüft am {d}."
+    },
+    "says": {
+      "title": "Greg sagt",
+      "sub": "Alles in Atrani, abhaken auf Ehrenwort. Je {n} Zitronen.",
+      "espresso": "Einen Espresso im Stehen an der Bar trinken",
+      "espressoHint": "Hinsetzen verboten. Zahlen, trinken, gehen, wie alle.",
+      "buongiorno": "Drei Nonnas \"Buongiorno\" sagen",
+      "buongiornoHint": "Vor 10 Uhr, auf der Piazza.",
+      "steps": "Die Stufen von der Wohnung zum Strand zählen",
+      "stepsHint": "Schick Greg die Zahl. Er kennt sie nicht, tut aber so.",
+      "cat": "Eine Katze in Atrani finden und fotografieren",
+      "catHint": "Sie schläft irgendwo. Sie schläft immer.",
+      "lemon": "Greg eine Zitrone bringen",
+      "lemonHint": "Irgendeine. Eine von hier bringt mehr Respekt.",
+      "swim": "Am Strand von Atrani ins Meer gehen",
+      "swimHint": "Auch im Dezember. Bis zu den Knien zählt.",
+      "lane": "Sich in den Gassen von Atrani verlaufen",
+      "laneHint": "Und die Piazza ohne Karte wiederfinden."
+    },
+    "reward": {
+      "title": "Wofür die Zitronen sind",
+      "limoncello": "Ein Glas von Gregs Limoncello",
+      "magnet": "Ein Atrani-Magnet von Greg",
+      "gold": "Die goldene Zitrone, später Check-out und Rabatt auf den nächsten Aufenthalt",
+      "got": "Deins. Zeig Greg diesen Bildschirm.",
+      "at": "Ab {n} Zitronen",
+      "atGold": "Für Gregs besten Freund",
+      "how": "Buch über den Guide bei Greg und hol dir einen großen Bonus.",
+      "photo": "Fotoshooting: +10 Zitronen",
+      "walk": "Spaziergang mit Greg: +5 Zitronen",
+      "booked": "Gebucht, die Zitronen gehören dir"
     }
   }
 }

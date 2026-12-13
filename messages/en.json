@@ -184,13 +184,13 @@
     },
     "game": {
       "lemons": "Lemons: {n}",
-      "how": "One lemon for every place you tick off. Finish a day plan to earn its stamp.",
-      "rank0": "Guest",
-      "rank1": "Neighbour",
-      "rank2": "Regular",
-      "rank3": "Local",
+      "how": "A lemon for every place you tick off, more for what Greg says and for booking with him.",
+      "rank0": "Tourist with a wheelie suitcase",
+      "rank1": "Guest",
+      "rank2": "Neighbour",
+      "rank3": "One of us",
       "next": "{n} more to become {x}",
-      "top": "You know the coast like a local.",
+      "top": "Now do everything Greg says.",
       "quest": "Today's challenge",
       "questSub": "Tick it off today for a bonus lemon.",
       "questDone": "Done. The bonus lemon is yours.",
@@ -198,9 +198,13 @@
       "stamp": "Day stamp earned: {x}",
       "day": "Day {n} on the coast",
       "stamps": "Day stamps",
-      "goldTitle": "The golden lemon is yours",
-      "goldSub": "All four ready days are done.",
-      "goldClose": "Continue"
+      "goldTitle": "You are Greg's best friend",
+      "goldSub": "You did everything he said. Show him this screen and collect the golden lemon.",
+      "goldClose": "Continue",
+      "rank4": "Local",
+      "rank5": "Lemon baron",
+      "rankFriend": "Greg's best friend",
+      "topFriend": "Atrani has adopted you."
     },
     "act": {
       "visit": "Mark visited",
@@ -267,7 +271,8 @@
       "ferry": "Ferry and bus",
       "tickets": "Tickets and bookings",
       "porter": "Luggage porters",
-      "exp": "An experience"
+      "exp": "An experience",
+      "photo": "A photo shoot with Greg"
     },
     "svcDesc": {
       "walk": "Greg shows you his places in person.",
@@ -276,7 +281,8 @@
       "ferry": "Timetables and help choosing a route.",
       "tickets": "A table, a concert, a villa visit.",
       "porter": "Bags carried up the stairs to your door.",
-      "exp": "Boat, cooking class, lemon grove."
+      "exp": "Boat, cooking class, lemon grove.",
+      "photo": "Photos of you in Atrani, by Greg. +10 lemons."
     },
     "req": {
       "when": "When",
@@ -305,7 +311,8 @@
       "sentSub": "Greg will reply to {x}.",
       "error": "Could not send. Copy the message and try again later.",
       "privacy": "Your contact goes only to Greg, to answer this request.",
-      "done": "Done"
+      "done": "Done",
+      "where": "Where"
     },
     "opt": {
       "other": "Other",
@@ -324,7 +331,10 @@
       "villa": "A villa or museum",
       "history": "History and towns",
       "hike": "A hike",
-      "food": "Food and wine"
+      "food": "Food and wine",
+      "beach": "Atrani beach",
+      "lanes": "Atrani lanes",
+      "terrace": "On a terrace"
     },
     "ask": {
       "title": "A quick answer from the guide",
@@ -387,6 +397,37 @@
       "shuttlePaused": "Not running now: the operator says rides will be back soon. Checked {d}.",
       "shuttleWinter": "Winter timetable, fewer runs. Checked {d}.",
       "shuttleRunning": "Running daily. Checked {d}."
+    },
+    "says": {
+      "title": "Greg says",
+      "sub": "Do it in Atrani, tick it off on your word of honour. {n} lemons each.",
+      "espresso": "Drink an espresso standing at the bar",
+      "espressoHint": "No sitting down. Pay, drink, leave, like everyone else.",
+      "buongiorno": "Say \"Buongiorno\" to three nonnas",
+      "buongiornoHint": "Before 10 in the morning, on the piazza.",
+      "steps": "Count the steps from the apartment to the beach",
+      "stepsHint": "Text Greg the number. He has no right answer, but he will pretend.",
+      "cat": "Find an Atrani cat and photograph it",
+      "catHint": "It is asleep somewhere. It always is.",
+      "lemon": "Bring Greg a lemon",
+      "lemonHint": "Any lemon. A local one earns more respect.",
+      "swim": "Walk into the sea at Atrani beach",
+      "swimHint": "In December too. Up to the knees counts.",
+      "lane": "Get lost in the lanes of Atrani",
+      "laneHint": "And find the piazza again without a map."
+    },
+    "reward": {
+      "title": "What lemons are for",
+      "limoncello": "A glass of Greg's limoncello",
+      "magnet": "An Atrani magnet from Greg",
+      "gold": "The golden lemon, a late check-out and a discount on your next stay",
+      "got": "Yours. Show Greg this screen.",
+      "at": "At {n} lemons",
+      "atGold": "For Greg's best friend",
+      "how": "Book with Greg through the guide for a big bonus.",
+      "photo": "Photo shoot: +10 lemons",
+      "walk": "Walk with Greg: +5 lemons",
+      "booked": "Booked, lemons are yours"
     }
   }
 }

@@ -138,6 +138,16 @@
   .g-quest .g-ph { flex: none; width: 96px; aspect-ratio: 4 / 5; border-radius: 14px; }
   .g-quest-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .g-quest-body h2 { font: 700 13px var(--g-ui); color: var(--g-ink-2); }
+  .g-say > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-block: 10px; }
+  .g-say strong { font-size: 15.5px; font-weight: 600; }
+  .g-say[data-done="true"] strong { text-decoration: line-through; text-decoration-color: var(--g-accent); }
+  .g-rewards { display: flex; flex-direction: column; }
+  .g-rewards li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--g-line); opacity: .6; }
+  .g-rewards li[data-got="true"] { opacity: 1; }
+  .g-rewards li > span { display: flex; flex-direction: column; gap: 2px; }
+  .g-rewards strong { font-size: 15.5px; font-weight: 600; }
+  .g-bonus { display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-bonus .g-btn:disabled { opacity: .55; }
   .g-stamps { display: flex; gap: 10px; flex-wrap: wrap; }
   .g-stamp { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 2px dashed var(--g-ink-2); color: var(--g-ink-2); opacity: .55; display: grid; place-items: center; align-content: center; font: 900 9px/1 var(--g-display); letter-spacing: .08em; }
   .g-stamp b { font: 900 19px/1 var(--g-display); letter-spacing: 0; }

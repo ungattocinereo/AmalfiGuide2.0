@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { guideStore } from "@/lib/guide/store";
 import type { GuidePlace } from "@/lib/guide/types";
 import { useGuide } from "./guide-context";
+import { GregSays, Rewards } from "./game-bits";
 import { Icon } from "./icons";
 import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick, placeHref } from "./place-bits";
 
@@ -53,6 +54,9 @@ export function ChecklistScreen() {
             </div>
 
             <div>
+            <GregSays />
+            <Rewards />
+
             <section className="g-block">
                 <h2 className="g-h-sec">{t("guide.list.mine")}</h2>
                 {mine.length ? (

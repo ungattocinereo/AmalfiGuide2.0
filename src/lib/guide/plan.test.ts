@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dailyQuest, lemonCount, rankOf } from "./game";
+import { bestFriend, dailyQuest, lemonCount, rankOf } from "./game";
 import { hoursInfo } from "./hours";
 import { planDay } from "./plan";
 import { dayParts, hhmm, isColdSea, skyPhase } from "./time";
@@ -94,12 +94,22 @@ describe("planDay", () => {
 });
 
 describe("game", () => {
+    const none = { says: new Set<string>(), booked: {} };
     it("counts a bonus lemon only while the place stays visited", () => {
-        expect(lemonCount(new Set(["a", "b"]), { "2026-11-29": "a" })).toBe(3);
-        expect(lemonCount(new Set(["b"]), { "2026-11-29": "a" })).toBe(1);
+        expect(lemonCount({ ...none, done: new Set(["a", "b"]), bonus: { "2026-11-29": "a" } })).toBe(3);
+        expect(lemonCount({ ...none, done: new Set(["b"]), bonus: { "2026-11-29": "a" } })).toBe(1);
+    });
+    it("counts what Grisha said and bookings with him", () => {
+        const base = { done: new Set<string>(), bonus: {} };
+        expect(lemonCount({ ...base, says: new Set(["cat", "steps", "unknown"]), booked: {} })).toBe(4);
+        expect(lemonCount({ ...base, says: new Set(), booked: { photo: "2026-12-13", walk: "2026-12-13" } })).toBe(15);
+    });
+    it("makes a best friend only of one who did everything Grisha said", () => {
+        expect(bestFriend(new Set(["cat"]))).toBe(false);
+        expect(bestFriend(new Set(["espresso", "buongiorno", "steps", "cat", "lemon", "swim", "lane"]))).toBe(true);
     });
     it("ranks by lemons", () => {
-        expect([0, 4, 5, 12, 25].map(rankOf)).toEqual([0, 0, 1, 2, 3]);
+        expect([0, 2, 3, 6, 10, 15, 21, 22, 40].map(rankOf)).toEqual([0, 0, 1, 2, 3, 4, 4, 5, 5]);
     });
     it("keeps the same challenge all day and marks it done", () => {
         const places = [place({ id: "a", type: "see" }), place({ id: "b", type: "eat" }), place({ id: "c", type: "shop" })];

@@ -49,4 +49,4 @@ export type GuideSection = {
     items: GuidePlace[];
 };
 
-export type ServiceKey = "walk" | "guide" | "taxi" | "ferry" | "tickets" | "porter" | "exp";
+export type ServiceKey = "walk" | "photo" | "guide" | "taxi" | "ferry" | "tickets" | "porter" | "exp";

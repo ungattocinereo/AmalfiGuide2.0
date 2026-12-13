@@ -2,8 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { PLANS } from "@/data/guide-meta";
-import { dailyQuest, planComplete } from "@/lib/guide/game";
+import { BOOKING_LEMONS, GREG_SAYS_LEMONS, PLANS } from "@/data/guide-meta";
+import { bestFriend, dailyQuest, planComplete } from "@/lib/guide/game";
 import { guideStore, useGuideState, useRomeNow, type GuideState } from "@/lib/guide/store";
 import { isColdSea, sunTimes, type RomeNow, type SunTimes } from "@/lib/guide/time";
 import type { GuidePlace, GuideSection, ServiceKey } from "@/lib/guide/types";
@@ -27,6 +27,10 @@ type GuideContextValue = {
     /** Marks a place visited or not, and hands out lemons and day stamps. */
     visit: (id: string) => void;
     toggleSave: (id: string) => void;
+    /** Ticks one of GREG_SAYS on or off. The last one earns the golden lemon. */
+    toggleSays: (id: string) => void;
+    /** A request reached Greg: the first one for a service may earn its lemons. */
+    booked: (service: ServiceKey) => void;
     request: GuideRequest | null;
     openRequest: (service: ServiceKey, plan?: string) => void;
     closeRequest: () => void;
@@ -92,9 +96,7 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
             }
             const done = guideStore.get().done;
             const stamp = PLANS.find((plan, i) => !wasComplete[i] && planComplete(plan, done));
-            // The last day stamp earns the golden lemon, which gets its own moment instead of a toast.
-            if (stamp && PLANS.every((plan) => planComplete(plan, done))) setGolden(true);
-            else toast(stamp ? t("guide.game.stamp", { x: t(`guide.plan.${stamp.key}`) }) : t("guide.game.plus", { n: lemons }));
+            toast(stamp ? t("guide.game.stamp", { x: t(`guide.plan.${stamp.key}`) }) : t("guide.game.plus", { n: lemons }));
         },
         [all, now, t, toast],
     );
@@ -106,12 +108,30 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
         [t, toast],
     );
 
+    const toggleSays = useCallback(
+        (id: string) => {
+            if (!guideStore.toggleSays(id)) return;
+            // Everything Grisha said is done: the golden lemon gets its own moment instead of a toast.
+            if (bestFriend(guideStore.get().says)) setGolden(true);
+            else toast(t("guide.game.plus", { n: GREG_SAYS_LEMONS }));
+        },
+        [t, toast],
+    );
+
+    const booked = useCallback(
+        (service: ServiceKey) => {
+            const lemons = BOOKING_LEMONS[service];
+            if (lemons && now && guideStore.setBooked(service, now.date)) toast(t("guide.game.plus", { n: lemons }));
+        },
+        [now, t, toast],
+    );
+
     const openRequest = useCallback((service: ServiceKey, plan?: string) => setRequest({ service, plan }), []);
     const closeRequest = useCallback(() => setRequest(null), []);
 
     const value = useMemo<GuideContextValue>(
-        () => ({ sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, request, openRequest, closeRequest }),
-        [sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, request, openRequest, closeRequest],
+        () => ({ sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, request, openRequest, closeRequest }),
+        [sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, request, openRequest, closeRequest],
     );
 
     return (

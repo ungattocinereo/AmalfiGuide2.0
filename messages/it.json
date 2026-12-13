@@ -184,13 +184,13 @@
     },
     "game": {
       "lemons": "Limoni: {n}",
-      "how": "Un limone per ogni luogo spuntato. Completa una giornata per avere il timbro.",
-      "rank0": "Ospite",
-      "rank1": "Vicino",
-      "rank2": "Di casa",
-      "rank3": "Del posto",
+      "how": "Un limone per ogni luogo spuntato, di più per quello che dice Greg e per le prenotazioni con lui.",
+      "rank0": "Turista col trolley",
+      "rank1": "Ospite",
+      "rank2": "Vicino di casa",
+      "rank3": "Uno di noi",
       "next": "Ancora {n} per diventare {x}",
-      "top": "Conosci la costiera come uno del posto.",
+      "top": "Ora fai tutto quello che dice Greg.",
       "quest": "Sfida di oggi",
       "questSub": "Spuntalo oggi per un limone in più.",
       "questDone": "Fatto. Il limone bonus è tuo.",
@@ -198,9 +198,13 @@
       "stamp": "Timbro del giorno: {x}",
       "day": "Giorno {n} in costiera",
       "stamps": "Timbri dei giorni",
-      "goldTitle": "Il limone d'oro è tuo",
-      "goldSub": "Tutte e quattro le giornate sono completate.",
-      "goldClose": "Continua"
+      "goldTitle": "Sei il migliore amico di Greg",
+      "goldSub": "Hai fatto tutto quello che ha detto. Mostragli questa schermata e ritira il limone d'oro.",
+      "goldClose": "Avanti",
+      "rank4": "Atranese",
+      "rank5": "Barone dei limoni",
+      "rankFriend": "Migliore amico di Greg",
+      "topFriend": "Atrani ti ha adottato."
     },
     "act": {
       "visit": "Segna visitato",
@@ -267,7 +271,8 @@
       "ferry": "Traghetto e autobus",
       "tickets": "Biglietti e prenotazioni",
       "porter": "Facchini per i bagagli",
-      "exp": "Un'esperienza"
+      "exp": "Un'esperienza",
+      "photo": "Un servizio fotografico con Greg"
     },
     "svcDesc": {
       "walk": "Greg ti mostra i suoi luoghi di persona.",
@@ -276,7 +281,8 @@
       "ferry": "Orari e aiuto per scegliere il percorso.",
       "tickets": "Un tavolo, un concerto, la visita a una villa.",
       "porter": "Le valigie portate su per le scale fino alla porta.",
-      "exp": "Barca, corso di cucina, limoneto."
+      "exp": "Barca, corso di cucina, limoneto.",
+      "photo": "Greg ti fotografa ad Atrani. +10 limoni."
     },
     "req": {
       "when": "Quando",
@@ -305,7 +311,8 @@
       "sentSub": "Greg risponderà a {x}.",
       "error": "Invio non riuscito. Copia il messaggio e riprova più tardi.",
       "privacy": "Il tuo contatto arriva solo a Greg, per rispondere a questa richiesta.",
-      "done": "Fatto"
+      "done": "Fatto",
+      "where": "Dove"
     },
     "opt": {
       "other": "Altro",
@@ -324,7 +331,10 @@
       "villa": "Una villa o un museo",
       "history": "Storia e paesi",
       "hike": "Un'escursione",
-      "food": "Cibo e vino"
+      "food": "Cibo e vino",
+      "beach": "Spiaggia di Atrani",
+      "lanes": "Vicoli di Atrani",
+      "terrace": "Su una terrazza"
     },
     "ask": {
       "title": "Una risposta veloce dalla guida",
@@ -387,6 +397,37 @@
       "shuttlePaused": "Ora non è attivo: il vettore annuncia che le corse torneranno presto. Verificato il {d}.",
       "shuttleWinter": "Orario invernale, meno corse. Verificato il {d}.",
       "shuttleRunning": "Attivo ogni giorno. Verificato il {d}."
+    },
+    "says": {
+      "title": "Greg dice",
+      "sub": "Tutto ad Atrani, spunta sulla parola d'onore. {n} limoni ciascuno.",
+      "espresso": "Bere un espresso in piedi al bancone",
+      "espressoHint": "Vietato sedersi. Paghi, bevi, esci, come tutti.",
+      "buongiorno": "Dire \"Buongiorno\" a tre nonne",
+      "buongiornoHint": "Prima delle 10, in piazza.",
+      "steps": "Contare i gradini dall'appartamento alla spiaggia",
+      "stepsHint": "Scrivi il numero a Greg. Non ha la risposta giusta, ma farà finta.",
+      "cat": "Trovare un gatto di Atrani e fotografarlo",
+      "catHint": "Dorme da qualche parte. Dorme sempre.",
+      "lemon": "Portare un limone a Greg",
+      "lemonHint": "Uno qualsiasi. Uno locale vale più rispetto.",
+      "swim": "Entrare in mare alla spiaggia di Atrani",
+      "swimHint": "Anche a dicembre. Fino alle ginocchia vale.",
+      "lane": "Perdersi nei vicoli di Atrani",
+      "laneHint": "E ritrovare la piazza senza mappa."
+    },
+    "reward": {
+      "title": "A cosa servono i limoni",
+      "limoncello": "Un bicchierino di limoncello di Greg",
+      "magnet": "Una calamita di Atrani da Greg",
+      "gold": "Il limone d'oro, check-out tardivo e uno sconto sul prossimo soggiorno",
+      "got": "Tuo. Mostra questa schermata a Greg.",
+      "at": "A {n} limoni",
+      "atGold": "Per il migliore amico di Greg",
+      "how": "Prenota con Greg dalla guida per un grande bonus.",
+      "photo": "Servizio fotografico: +10 limoni",
+      "walk": "Passeggiata con Greg: +5 limoni",
+      "booked": "Prenotato, i limoni sono tuoi"
     }
   }
 }

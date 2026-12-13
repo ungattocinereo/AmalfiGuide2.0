@@ -184,13 +184,13 @@
     },
     "game": {
       "lemons": "Citrons : {n}",
-      "how": "Un citron pour chaque lieu coché. Terminez une journée pour gagner son tampon.",
-      "rank0": "Invité",
-      "rank1": "Voisin",
-      "rank2": "Habitué",
-      "rank3": "Du coin",
+      "how": "Un citron par lieu coché, davantage pour ce que dit Greg et pour réserver avec lui.",
+      "rank0": "Touriste à valise à roulettes",
+      "rank1": "Invité",
+      "rank2": "Voisin",
+      "rank3": "Des nôtres",
       "next": "Encore {n} pour devenir {x}",
-      "top": "Vous connaissez la côte comme quelqu'un du coin.",
+      "top": "Maintenant, faites tout ce que dit Greg.",
       "quest": "Défi du jour",
       "questSub": "Cochez-le aujourd'hui pour un citron bonus.",
       "questDone": "Fait. Le citron bonus est à vous.",
@@ -198,9 +198,13 @@
       "stamp": "Tampon du jour : {x}",
       "day": "Jour {n} sur la côte",
       "stamps": "Tampons des journées",
-      "goldTitle": "Le citron d'or est à vous",
-      "goldSub": "Les quatre journées sont terminées.",
-      "goldClose": "Continuer"
+      "goldTitle": "Vous êtes le meilleur ami de Greg",
+      "goldSub": "Vous avez fait tout ce qu'il a dit. Montrez-lui cet écran et récupérez le citron d'or.",
+      "goldClose": "Continuer",
+      "rank4": "Local",
+      "rank5": "Baron du citron",
+      "rankFriend": "Meilleur ami de Greg",
+      "topFriend": "Atrani vous a adopté."
     },
     "act": {
       "visit": "Marquer visité",
@@ -267,7 +271,8 @@
       "ferry": "Ferry et bus",
       "tickets": "Billets et réservations",
       "porter": "Porteurs de bagages",
-      "exp": "Une expérience"
+      "exp": "Une expérience",
+      "photo": "Une séance photo avec Greg"
     },
     "svcDesc": {
       "walk": "Greg vous montre ses lieux en personne.",
@@ -276,7 +281,8 @@
       "ferry": "Horaires et aide pour choisir le trajet.",
       "tickets": "Une table, un concert, la visite d'une villa.",
       "porter": "Vos valises montées par les escaliers jusqu'à la porte.",
-      "exp": "Bateau, cours de cuisine, citronneraie."
+      "exp": "Bateau, cours de cuisine, citronneraie.",
+      "photo": "Greg vous photographie à Atrani. +10 citrons."
     },
     "req": {
       "when": "Quand",
@@ -305,7 +311,8 @@
       "sentSub": "Greg répondra à {x}.",
       "error": "Envoi impossible. Copiez le message et réessayez plus tard.",
       "privacy": "Votre contact n'est transmis qu'à Greg, pour répondre à cette demande.",
-      "done": "Terminé"
+      "done": "Terminé",
+      "where": "Où"
     },
     "opt": {
       "other": "Autre",
@@ -324,7 +331,10 @@
       "villa": "Une villa ou un musée",
       "history": "Histoire et villages",
       "hike": "Une randonnée",
-      "food": "Cuisine et vin"
+      "food": "Cuisine et vin",
+      "beach": "Plage d'Atrani",
+      "lanes": "Ruelles d'Atrani",
+      "terrace": "Sur une terrasse"
     },
     "ask": {
       "title": "Une réponse rapide du guide",
@@ -387,6 +397,37 @@
       "shuttlePaused": "Ne circule pas en ce moment : le transporteur annonce un retour prochain. Vérifié le {d}.",
       "shuttleWinter": "Horaires d'hiver, moins de départs. Vérifié le {d}.",
       "shuttleRunning": "Circule tous les jours. Vérifié le {d}."
+    },
+    "says": {
+      "title": "Greg a dit",
+      "sub": "Tout à Atrani, à cocher sur l'honneur. {n} citrons chacun.",
+      "espresso": "Boire un espresso debout au comptoir",
+      "espressoHint": "Interdit de s'asseoir. On paie, on boit, on part, comme tout le monde.",
+      "buongiorno": "Dire « Buongiorno » à trois grands-mères",
+      "buongiornoHint": "Avant 10 h, sur la piazza.",
+      "steps": "Compter les marches de l'appartement à la plage",
+      "stepsHint": "Envoyez le nombre à Greg. Il n'a pas la réponse, mais il fera semblant.",
+      "cat": "Trouver un chat d'Atrani et le photographier",
+      "catHint": "Il dort quelque part. Il dort toujours.",
+      "lemon": "Apporter un citron à Greg",
+      "lemonHint": "N'importe lequel. Un citron local vaut plus de respect.",
+      "swim": "Entrer dans la mer à la plage d'Atrani",
+      "swimHint": "En décembre aussi. Jusqu'aux genoux, ça compte.",
+      "lane": "Se perdre dans les ruelles d'Atrani",
+      "laneHint": "Et retrouver la piazza sans carte."
+    },
+    "reward": {
+      "title": "À quoi servent les citrons",
+      "limoncello": "Un verre du limoncello de Greg",
+      "magnet": "Un aimant d'Atrani offert par Greg",
+      "gold": "Le citron d'or, un départ tardif et une remise sur votre prochain séjour",
+      "got": "À vous. Montrez cet écran à Greg.",
+      "at": "À {n} citrons",
+      "atGold": "Pour le meilleur ami de Greg",
+      "how": "Réservez avec Greg depuis le guide pour un gros bonus.",
+      "photo": "Séance photo : +10 citrons",
+      "walk": "Balade avec Greg : +5 citrons",
+      "booked": "Réservé, les citrons sont à vous"
     }
   }
 }

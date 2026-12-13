@@ -6,8 +6,8 @@ import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/language-context";
 import { Link, usePathname } from "@/i18n/navigation";
-import { PLANS } from "@/data/guide-meta";
-import { planComplete } from "@/lib/guide/game";
+import { GREG_SAYS } from "@/data/guide-meta";
+import { bestFriend } from "@/lib/guide/game";
 import { LANGUAGES, type Language } from "@/lib/i18n/types";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
@@ -131,26 +131,26 @@ export function TabBar() {
 }
 
 /**
- * The lemon that floats above the tab bar and leads to the ready days, with a
- * mark of how many day stamps are earned. With all of them it is the same lemon in gold.
+ * The lemon that floats above the tab bar and leads to the lemons, with a mark
+ * of how many of Grisha's instructions are done. With all of them it is the same lemon in gold.
  */
 export function LemonButton() {
     const { state, t } = useGuide();
     const pathname = usePathname();
-    if (pathname === "/days") return null;
-    const earned = PLANS.filter((plan) => planComplete(plan, state.done)).length;
-    const gold = earned === PLANS.length;
+    if (pathname === "/list") return null;
+    const earned = GREG_SAYS.filter((id) => state.says.has(id)).length;
+    const gold = bestFriend(state.says);
     return (
         <Link
             className="g-lemon"
-            href="/days"
+            href="/list"
             data-gold={gold}
-            aria-label={`${t("guide.days.title")}: ${t("guide.days.progress", { n: earned, m: PLANS.length })}`}
+            aria-label={`${t("guide.says.title")}: ${t("guide.days.progress", { n: earned, m: GREG_SAYS.length })}`}
         >
             <Image key={gold ? "gold" : "plain"} src={gold ? GOLD_LEMON_IMAGE : LEMON_IMAGE} alt="" width={76} height={76} />
             <span className="g-lemon-mark">
                 <Icon name="check" />
-                {earned}/{PLANS.length}
+                {earned}/{GREG_SAYS.length}
             </span>
         </Link>
     );
