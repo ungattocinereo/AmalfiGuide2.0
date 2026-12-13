@@ -417,8 +417,7 @@
       "laneHint": "Et retrouver la piazza sans carte.",
       "hidden": "Une consigne secrète de Greg",
       "lookIn": "Cachée sur la page de",
-      "note": "Greg a dit quelque chose sur cet endroit…",
-      "noteLemons": "{n} citrons une fois cochée."
+      "noteFor": "Les citrons de Greg (+{n}) pour :"
     },
     "reward": {
       "title": "À quoi servent les citrons",

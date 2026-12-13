@@ -417,8 +417,7 @@
       "laneHint": "Und die Piazza ohne Karte wiederfinden.",
       "hidden": "Eine geheime Anweisung von Greg",
       "lookIn": "Versteckt auf der Seite von",
-      "note": "Greg hat etwas über diesen Ort gesagt…",
-      "noteLemons": "{n} Zitronen, wenn du sie abhakst."
+      "noteFor": "Gregs Zitronen (+{n}) für:"
     },
     "reward": {
       "title": "Wofür die Zitronen sind",

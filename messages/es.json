@@ -417,8 +417,7 @@
       "laneHint": "Y volver a la plaza sin mapa.",
       "hidden": "Una instrucción secreta de Greg",
       "lookIn": "Escondida en la página de",
-      "note": "Greg dijo algo sobre este lugar…",
-      "noteLemons": "{n} limones al marcarla."
+      "noteFor": "Limones de Greg (+{n}) por:"
     },
     "reward": {
       "title": "Para qué sirven los limones",

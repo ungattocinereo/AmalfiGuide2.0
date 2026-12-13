@@ -417,8 +417,7 @@
       "laneHint": "E ritrovare la piazza senza mappa.",
       "hidden": "Un'istruzione segreta di Greg",
       "lookIn": "Nascosta nella pagina di",
-      "note": "Greg ha detto qualcosa su questo posto…",
-      "noteLemons": "{n} limoni quando la spunti."
+      "noteFor": "I limoni di Greg (+{n}) per:"
     },
     "reward": {
       "title": "A cosa servono i limoni",

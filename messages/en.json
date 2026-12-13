@@ -417,8 +417,7 @@
       "laneHint": "And find the piazza again without a map.",
       "hidden": "A secret instruction from Greg",
       "lookIn": "Hidden on the page of",
-      "note": "Greg said something about this place…",
-      "noteLemons": "{n} lemons once you tick it."
+      "noteFor": "Get Greg's lemons (+{n}) for:"
     },
     "reward": {
       "title": "What lemons are for",

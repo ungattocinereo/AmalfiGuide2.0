@@ -154,11 +154,13 @@
   .g-ck > .g-say-q { flex: none; width: 28px; height: 28px; margin: 0 8px; border-radius: 8px; border: 2px dashed var(--g-ink-2); display: grid; place-items: center; font: 900 15px var(--g-display); color: var(--g-ink-2); }
   .g-say-hidden a { color: var(--g-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
   .g-notes { display: flex; flex-direction: column; gap: 10px; margin-block: 14px; }
-  .g-note { border-radius: 16px; background: var(--g-sunk); border: 1px dashed var(--g-accent); }
-  .g-note summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px; cursor: pointer; list-style: none; font: italic 600 15px var(--g-display); }
-  .g-note summary::-webkit-details-marker { display: none; }
-  .g-note .g-say { display: flex; align-items: flex-start; gap: 8px; padding: 0 14px 10px 6px; }
-  .g-note .g-say > span { flex: 1; display: flex; flex-direction: column; gap: 3px; padding-top: 8px; }
+  .g-note { display: flex; align-items: flex-start; gap: 14px; padding: 16px 12px 16px 16px; border-radius: 20px; background: var(--g-sunk); }
+  .g-note > img { flex: none; margin-top: 2px; }
+  .g-note > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .g-note h2 { font: 700 13px var(--g-ui); color: var(--g-accent-ink); }
+  .g-note p { font: 400 18px/1.35 var(--g-display); }
+  .g-note small { font-size: 13.5px; color: var(--g-ink-2); }
+  .g-note[data-done="true"] p { text-decoration: line-through; text-decoration-color: var(--g-accent); }
   .g-rewards { display: flex; flex-direction: column; }
   .g-rewards > li { border-bottom: 1px solid var(--g-line); opacity: .6; }
   .g-rewards > li[data-got="true"] { opacity: 1; }

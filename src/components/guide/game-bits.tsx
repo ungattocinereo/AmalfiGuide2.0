@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect } from "react";
 import { FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, GREG_SAYS_PLACES, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
 import type { GuidePlace } from "@/lib/guide/types";
@@ -63,30 +64,32 @@ export function GregSays() {
     );
 }
 
-/** The folded notes from Grisha hidden on a place page. Opening one finds it. */
+/**
+ * Grisha's instructions hidden on a place page, shown open under his tip.
+ * Seeing one finds it; the tick earns its lemons.
+ */
 export function GregNotes({ place }: { place: GuidePlace }) {
     const { state, t, toggleSays, found } = useGuide();
     const ids = GREG_SAYS.filter((id) => GREG_SAYS_PLACES[id].includes(place.id));
+    const key = ids.join(",");
+    useEffect(() => {
+        for (const id of key ? key.split(",") : []) found(id);
+    }, [key, found]);
     if (!ids.length) return null;
     return (
         <div className="g-notes">
             {ids.map((id) => {
                 const on = state.says.has(id);
                 return (
-                    <details key={id} className="g-note" open={on || undefined} onToggle={(event) => event.currentTarget.open && found(id)}>
-                        <summary>
-                            <Image src={LEMON_IMAGE} alt="" width={28} height={28} />
-                            {t("guide.says.note")}
-                        </summary>
-                        <div className="g-say" data-done={on}>
-                            <Tick on={on} label={t(`guide.says.${id}`)} onToggle={() => toggleSays(id)} />
-                            <span>
-                                <strong>{t(`guide.says.${id}`)}</strong>
-                                <span className="g-small g-muted">{t(`guide.says.${id}Hint`)}</span>
-                                <span className="g-small g-muted">{t("guide.says.noteLemons", { n: GREG_SAYS_LEMONS })}</span>
-                            </span>
+                    <aside key={id} className="g-note" data-done={on}>
+                        <Image src={on ? GOLD_LEMON_IMAGE : LEMON_IMAGE} alt="" width={40} height={40} />
+                        <div>
+                            <h2>{t("guide.says.noteFor", { n: GREG_SAYS_LEMONS })}</h2>
+                            <p>{t(`guide.says.${id}`)}</p>
+                            <small>{t(`guide.says.${id}Hint`)}</small>
                         </div>
-                    </details>
+                        <Tick on={on} label={t(`guide.says.${id}`)} onToggle={() => toggleSays(id)} />
+                    </aside>
                 );
             })}
         </div>

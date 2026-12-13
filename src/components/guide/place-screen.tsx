@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AREA_NAME } from "@/data/guide-meta";
 import { useRouter } from "@/i18n/navigation";
 import type { PlaceLink } from "@/lib/guide/data";
@@ -47,10 +47,23 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
     const long = paragraphs.length > 3;
     const route = place.route ? routeAssets.find((r) => r.slug === place.route) : undefined;
 
-    const back = () => {
+    const back = useCallback(() => {
         if (window.history.length > 1) router.back();
         else router.push("/places");
-    };
+    }, [router]);
+
+    // Escape closes the page like the close button, unless a dialog on top of it takes the key
+    // or the guest is typing.
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key !== "Escape" || event.defaultPrevented) return;
+            if (document.querySelector('[aria-modal="true"]:not([aria-hidden="true"])')) return;
+            if ((event.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]")) return;
+            back();
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [back]);
     const share = () => {
         const done = () => toast(t("placeDetails.linkCopied"));
         if (navigator.share) navigator.share({ title: place.name, url: window.location.href }).catch(() => {});
