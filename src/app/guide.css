@@ -151,7 +151,7 @@
   .g-say > span:not(.g-say-q) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-block: 10px; }
   .g-say strong { font-size: 15.5px; font-weight: 600; }
   .g-say[data-done="true"] strong { text-decoration: line-through; text-decoration-color: var(--g-accent); }
-  .g-say-q { flex: none; width: 28px; height: 28px; margin: 0 8px; border-radius: 8px; border: 2px dashed var(--g-ink-2); display: grid; place-items: center; font: 900 15px var(--g-display); color: var(--g-ink-2); }
+  .g-ck > .g-say-q { flex: none; width: 28px; height: 28px; margin: 0 8px; border-radius: 8px; border: 2px dashed var(--g-ink-2); display: grid; place-items: center; font: 900 15px var(--g-display); color: var(--g-ink-2); }
   .g-say-hidden a { color: var(--g-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
   .g-notes { display: flex; flex-direction: column; gap: 10px; margin-block: 14px; }
   .g-note { border-radius: 16px; background: var(--g-sunk); border: 1px dashed var(--g-accent); }
