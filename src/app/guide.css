@@ -141,7 +141,12 @@
   .g-meter-top { display: flex; align-items: center; gap: 10px; }
   .g-meter-top svg { width: 30px; height: 30px; color: var(--g-accent); fill: var(--g-sun); stroke-width: 1.5; }
   .g-meter-top strong { font: 900 22px/1 var(--g-display); }
-  .g-meter-top span { margin-left: auto; font-weight: 700; font-size: 14px; }
+  .g-meter-top span { margin-left: auto; font-weight: 700; font-size: 14px; text-align: right; }
+  .g-meter p a { color: var(--g-accent-ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .g-meter-friend { display: block; font-style: normal; font-size: 12px; color: var(--g-accent-ink); }
+  .g-how { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+  .g-how li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .g-how b { flex: none; font-variant-numeric: tabular-nums; }
   .g-bar { height: 6px; border-radius: 3px; background: var(--g-line); overflow: hidden; }
   .g-bar i { display: block; height: 100%; border-radius: 3px; background: var(--g-accent); transition: width .4s ease; }
   .g-quest { display: flex; gap: 14px; align-items: flex-start; }

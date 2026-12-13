@@ -184,16 +184,16 @@
     },
     "game": {
       "lemons": "Citrons : {n}",
-      "how": "Un citron par lieu coché, davantage pour ce que dit Greg et pour réserver avec lui.",
+      "how": "1 citron par lieu, 2 pour le lieu du jour et pour chaque chose que dit Greg.",
       "rank0": "Touriste à valise à roulettes",
       "rank1": "Invité",
       "rank2": "Voisin",
       "rank3": "Des nôtres",
       "next": "Encore {n} pour devenir {x}",
-      "top": "Maintenant, faites tout ce que dit Greg.",
-      "quest": "Défi du jour",
-      "questSub": "Cochez-le aujourd'hui pour un citron bonus.",
-      "questDone": "Fait. Le citron bonus est à vous.",
+      "top": "Rang suprême. Maintenant, faites tout ce que dit Greg.",
+      "quest": "Lieu du jour",
+      "questSub": "Cochez-le aujourd'hui : 2 citrons au lieu d'un.",
+      "questDone": "Fait, 2 citrons pour vous.",
       "plus": "Citrons +{n}",
       "stamp": "Tampon du jour : {x}",
       "day": "Jour {n} sur la côte",
@@ -204,7 +204,10 @@
       "rank4": "Local",
       "rank5": "Baron du citron",
       "rankFriend": "Meilleur ami de Greg",
-      "topFriend": "Atrani vous a adopté."
+      "topFriend": "Atrani vous a adopté.",
+      "nextReward": "Encore {n} pour devenir {x} et débloquer : {r}",
+      "howLink": "Comment gagner des citrons ?",
+      "plusStamp": "Citrons +{n}. Tampon du jour : {x}"
     },
     "act": {
       "visit": "Marquer visité",
@@ -415,14 +418,14 @@
       "swimHint": "En décembre aussi. Jusqu'aux genoux, ça compte.",
       "lane": "Se perdre dans les ruelles d'Atrani",
       "laneHint": "Et retrouver la piazza sans carte.",
-      "hidden": "Une consigne secrète de Greg",
+      "hidden": "Un mot de Greg",
       "lookIn": "Cachée sur la page de",
       "noteFor": "Les citrons de Greg (+{n}) pour :"
     },
     "reward": {
       "title": "À quoi servent les citrons",
       "limoncello": "Le limoncello de Greg à la vodka",
-      "gold": "Le citron d'or, un départ tardif et une remise sur votre prochain séjour",
+      "gold": "Le citron d'or : une remise sur votre prochain séjour, la consigne à bagages offerte et un souvenir de Greg",
       "got": "À vous. Montrez cet écran à Greg.",
       "at": "À {n} citrons",
       "atGold": "Pour le meilleur ami de Greg",
@@ -464,6 +467,17 @@
       "title": "Citrons",
       "sub": "Le jeu de Greg pour ses hôtes. Récoltez des citrons, débloquez ses recettes, devenez son meilleur ami.",
       "open": "Jeu des citrons"
+    },
+    "how": {
+      "title": "Comment gagner des citrons",
+      "place": "Cocher un lieu visité",
+      "daily": "Lieu du jour",
+      "says": "Faire ce que dit Greg",
+      "follow": "Suivre une page de Greg",
+      "walk": "Demander une balade avec Greg",
+      "photo": "Demander une séance photo",
+      "gold": "Les mots de Greg sont sur les pages des lieux d'Atrani. Faites les {n} pour le citron d'or.",
+      "honour": "Tout sur parole d'honneur. Les citrons débloquent les rangs et les cadeaux de Greg."
     }
   }
 }

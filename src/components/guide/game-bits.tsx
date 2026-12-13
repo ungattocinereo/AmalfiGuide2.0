@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
-import { FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, GREG_SAYS_PLACES, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
+import { BOOKING_LEMONS, DAILY_EXTRA, FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, GREG_SAYS_PLACES, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
 import type { GuidePlace } from "@/lib/guide/types";
 import { bestFriend, lemonCount } from "@/lib/guide/game";
@@ -92,6 +92,34 @@ export function GregNotes({ place }: { place: GuidePlace }) {
                     </aside>
                 );
             })}
+        </div>
+    );
+}
+
+/** How to get lemons: the whole price list in one place. */
+export function HowLemons() {
+    const { t } = useGuide();
+    const rows: [string, number | string][] = [
+        ["place", 1],
+        ["daily", 1 + DAILY_EXTRA],
+        ["says", GREG_SAYS_LEMONS],
+        ["follow", FOLLOW_LEMONS],
+        ["walk", BOOKING_LEMONS.walk ?? 0],
+        ["photo", BOOKING_LEMONS.photo ?? 0],
+    ];
+    return (
+        <div>
+            <h2 className="g-h-sec">{t("guide.how.title")}</h2>
+            <ul className="g-how g-gap-top">
+                {rows.map(([key, n]) => (
+                    <li key={key}>
+                        <span>{t(`guide.how.${key}`)}</span>
+                        <b>+{n}</b>
+                    </li>
+                ))}
+            </ul>
+            <p className="g-small g-muted g-gap-top">{t("guide.how.gold", { n: GREG_SAYS.length })}</p>
+            <p className="g-small g-muted">{t("guide.how.honour")}</p>
         </div>
     );
 }

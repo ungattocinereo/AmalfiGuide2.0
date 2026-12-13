@@ -184,16 +184,16 @@
     },
     "game": {
       "lemons": "Limones: {n}",
-      "how": "Un limón por cada lugar marcado, más por lo que dice Greg y por reservar con él.",
+      "how": "1 limón por lugar, 2 por el lugar del día y por cada cosa que dice Greg.",
       "rank0": "Turista con maleta de ruedas",
       "rank1": "Huésped",
       "rank2": "Vecino",
       "rank3": "Uno de los nuestros",
       "next": "{n} más para ser {x}",
-      "top": "Ahora haz todo lo que dice Greg.",
-      "quest": "Reto de hoy",
-      "questSub": "Márcalo hoy y gana un limón extra.",
-      "questDone": "Hecho. El limón extra es tuyo.",
+      "top": "Rango máximo. Ahora haz todo lo que dice Greg.",
+      "quest": "Lugar del día",
+      "questSub": "Márcalo hoy: 2 limones en vez de uno.",
+      "questDone": "Hecho, 2 limones son tuyos.",
       "plus": "Limones +{n}",
       "stamp": "Sello del día: {x}",
       "day": "Día {n} en la costa",
@@ -204,7 +204,10 @@
       "rank4": "Local",
       "rank5": "Barón del limón",
       "rankFriend": "Mejor amigo de Greg",
-      "topFriend": "Atrani te ha adoptado."
+      "topFriend": "Atrani te ha adoptado.",
+      "nextReward": "{n} más para ser {x} y desbloquear: {r}",
+      "howLink": "¿Cómo consigo limones?",
+      "plusStamp": "Limones +{n}. Sello del día: {x}"
     },
     "act": {
       "visit": "Marcar visitado",
@@ -415,14 +418,14 @@
       "swimHint": "También en diciembre. Hasta las rodillas cuenta.",
       "lane": "Perderse en los callejones de Atrani",
       "laneHint": "Y volver a la plaza sin mapa.",
-      "hidden": "Una instrucción secreta de Greg",
+      "hidden": "Una nota de Greg",
       "lookIn": "Escondida en la página de",
       "noteFor": "Limones de Greg (+{n}) por:"
     },
     "reward": {
       "title": "Para qué sirven los limones",
       "limoncello": "El limoncello de Greg con vodka",
-      "gold": "El limón de oro, salida tardía y un descuento en tu próxima estancia",
+      "gold": "El limón de oro: descuento en tu próxima estancia, consigna de equipaje gratis y un recuerdo de Greg",
       "got": "Tuyo. Enséñale esta pantalla a Greg.",
       "at": "Con {n} limones",
       "atGold": "Para el mejor amigo de Greg",
@@ -464,6 +467,17 @@
       "title": "Limones",
       "sub": "El juego de Greg para sus huéspedes. Junta limones, desbloquea sus recetas, hazte su mejor amigo.",
       "open": "Juego de los limones"
+    },
+    "how": {
+      "title": "Cómo conseguir limones",
+      "place": "Marca un lugar que visitaste",
+      "daily": "Lugar del día",
+      "says": "Haz lo que dice Greg",
+      "follow": "Sigue una página de Greg",
+      "walk": "Pide un paseo con Greg",
+      "photo": "Pide una sesión de fotos",
+      "gold": "Las notas de Greg están en las páginas de lugares de Atrani. Haz las {n} para el limón de oro.",
+      "honour": "Todo bajo palabra de honor. Los limones desbloquean rangos y regalos de Greg."
     }
   }
 }

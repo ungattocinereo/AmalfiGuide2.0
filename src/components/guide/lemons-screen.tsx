@@ -1,10 +1,10 @@
 "use client";
 
-import { Follow, GregSays, Rewards } from "./game-bits";
+import { Follow, GregSays, HowLemons, Rewards } from "./game-bits";
 import { useGuide } from "./guide-context";
 import { Meter } from "./place-bits";
 
-/** The lemons game on its own: the meter, what Grisha said, following him and the rewards. */
+/** The lemons game on its own: the meter, how lemons are earned, what Grisha said, following him and the rewards. */
 export function LemonsScreen() {
     const { t } = useGuide();
     return (
@@ -16,7 +16,7 @@ export function LemonsScreen() {
             <div className="g-list-grid">
                 <div className="g-card">
                     <Meter />
-                    <p className="g-small g-muted">{t("guide.game.how")}</p>
+                    <HowLemons />
                 </div>
                 <div>
                     <GregSays />

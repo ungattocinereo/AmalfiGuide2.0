@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bestFriend, dailyQuest, lemonCount, rankOf } from "./game";
+import { RANKS, REWARDS } from "@/data/guide-meta";
+import { bestFriend, dailyQuest, lemonCount, rankOf, rankReward } from "./game";
 import { hoursInfo } from "./hours";
 import { planDay } from "./plan";
 import { dayParts, hhmm, isColdSea, skyPhase } from "./time";
@@ -105,7 +106,7 @@ describe("game", () => {
         expect(lemonCount({ ...base, says: new Set(), booked: { photo: "2026-12-13", walk: "2026-12-13" } })).toBe(15);
     });
     it("counts each followed page once", () => {
-        expect(lemonCount({ ...none, done: new Set(), bonus: {}, follow: new Set(["instagram", "facebook", "myspace"]) })).toBe(6);
+        expect(lemonCount({ ...none, done: new Set(), bonus: {}, follow: new Set(["instagram", "facebook", "myspace"]) })).toBe(4);
     });
     it("makes a best friend only of one who did everything Grisha said", () => {
         expect(bestFriend(new Set(["cat"]))).toBe(false);
@@ -113,6 +114,15 @@ describe("game", () => {
     });
     it("ranks by lemons", () => {
         expect([0, 2, 3, 6, 10, 15, 21, 22, 40].map(rankOf)).toEqual([0, 0, 1, 2, 3, 4, 4, 5, 5]);
+    });
+    it("opens every reward with a rank, so the meter has one goal", () => {
+        for (const { at } of REWARDS) if (at !== "gold") expect(RANKS).toContain(at);
+        expect(rankReward(2)).toBe("limoncello");
+        expect(rankReward(1)).toBeUndefined();
+    });
+    it("picks the place of the day only within walking distance", () => {
+        const places = [place({ id: "far", type: "see", area: "ravello" }), place({ id: "near", type: "see", area: "amalfi" })];
+        for (const day of ["2026-11-29", "2026-11-30"]) expect(dailyQuest(places, new Set(), {}, day, false)?.place.id).toBe("near");
     });
     it("keeps the same challenge all day and marks it done", () => {
         const places = [place({ id: "a", type: "see" }), place({ id: "b", type: "eat" }), place({ id: "c", type: "shop" })];
