@@ -141,6 +141,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                     </>
                 ) : null}
             </div>
+            <button type="button" className="g-round g-d-close" aria-label={t("placeDetails.close")} title={t("placeDetails.close")} onClick={back}><Icon name="close" /></button>
             <div className="g-d-bar">
                 {place.maps ? (
                     <a className="g-btn g-btn-main" href={place.maps} target="_blank" rel="noopener noreferrer">

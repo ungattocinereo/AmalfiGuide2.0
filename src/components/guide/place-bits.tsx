@@ -133,12 +133,15 @@ export function VisitTick({ place }: { place: GuidePlace }) {
     return <Tick on={on} label={`${t(on ? "guide.act.visited" : "guide.act.visit")}: ${place.name}`} onToggle={() => visit(place.id)} />;
 }
 
-/** A place in a list: a tall photo, the name with its icon, three lines, one line of facts. */
-export function PlaceRow({ place }: { place: GuidePlace }) {
+/**
+ * A place in a list: a tall photo, the name with its icon, three lines, one line of facts.
+ * `large` is for lists that turn into big cards on desktop, so the photo is loaded at that size.
+ */
+export function PlaceRow({ place, large }: { place: GuidePlace; large?: boolean }) {
     return (
         <article className="g-row">
             <Link className="g-row-link" href={placeHref(place)}>
-                <Photo place={place} sizes="108px" />
+                <Photo place={place} sizes={large ? "(min-width: 1100px) 400px, 108px" : "124px"} />
                 <span className="g-row-body">
                     <strong className="g-name"><PlaceName place={place} /></strong>
                     <span className="g-blurb">{place.blurb}</span>
