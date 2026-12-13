@@ -137,13 +137,13 @@ export function TabBar() {
 export function LemonButton() {
     const { state, t } = useGuide();
     const pathname = usePathname();
-    if (pathname === "/list") return null;
+    if (pathname === "/lemons") return null;
     const earned = GREG_SAYS.filter((id) => state.says.has(id)).length;
     const gold = bestFriend(state.says);
     return (
         <Link
             className="g-lemon"
-            href="/list"
+            href="/lemons"
             data-gold={gold}
             aria-label={`${t("guide.says.title")}: ${t("guide.days.progress", { n: earned, m: GREG_SAYS.length })}`}
         >

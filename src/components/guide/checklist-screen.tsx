@@ -5,7 +5,6 @@ import { Link } from "@/i18n/navigation";
 import { guideStore } from "@/lib/guide/store";
 import type { GuidePlace } from "@/lib/guide/types";
 import { useGuide } from "./guide-context";
-import { Follow, GregSays, Rewards } from "./game-bits";
 import { Icon } from "./icons";
 import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick, placeHref } from "./place-bits";
 
@@ -47,6 +46,10 @@ export function ChecklistScreen() {
                 <p className="g-small g-muted">
                     {t("guide.game.how")} {t("guide.tab.places")}: {t("guide.days.progress", { n: state.done.size, m: all.length })}.
                 </p>
+                <Link className="g-btn g-btn-main g-btn-sm" href="/lemons">
+                    <Icon name="lemon" />
+                    {t("guide.lemons.open")}
+                </Link>
                 <Link className="g-link-btn" href="/days">
                     {t("guide.days.title")}
                     <Icon name="next" />
@@ -54,9 +57,6 @@ export function ChecklistScreen() {
             </div>
 
             <div>
-            <GregSays />
-            <Follow />
-            <Rewards />
 
             <section className="g-block">
                 <h2 className="g-h-sec">{t("guide.list.mine")}</h2>

@@ -10,6 +10,7 @@ import { hoursInfo } from "@/lib/guide/hours";
 import { hhmm } from "@/lib/guide/time";
 import type { GuidePlace } from "@/lib/guide/types";
 import { routeAssets } from "@/lib/place-routes";
+import { GregNotes } from "./game-bits";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
 import { PlaceName, PlaceRow, SaveButton } from "./place-bits";
@@ -109,6 +110,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                         </div>
                     </aside>
                 ) : null}
+                <GregNotes place={place} />
                 <div className="g-prose">
                     {(long && !expanded ? paragraphs.slice(0, 2) : paragraphs).map((html, i) => (
                         <p key={i} dangerouslySetInnerHTML={{ __html: html }} />

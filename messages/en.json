@@ -400,21 +400,25 @@
     },
     "says": {
       "title": "Greg says",
-      "sub": "Do it in Atrani, tick it off on your word of honour. {n} lemons each.",
+      "sub": "Each one hides on a place page in Atrani. Tick it off on your word of honour, {n} lemons each.",
       "espresso": "Drink an espresso standing at the bar",
       "espressoHint": "No sitting down. Pay, drink, leave, like everyone else.",
       "buongiorno": "Say \"Buongiorno\" to three nonnas",
       "buongiornoHint": "Before 10 in the morning, on the piazza.",
-      "steps": "Count the steps from the apartment to the beach",
+      "steps": "Count the steps down to the beach",
       "stepsHint": "Text Greg the number. He has no right answer, but he will pretend.",
       "cat": "Find an Atrani cat and photograph it",
       "catHint": "It is asleep somewhere. It always is.",
       "lemon": "Bring Greg a lemon",
       "lemonHint": "Any lemon. A local one earns more respect.",
-      "swim": "Walk into the sea at Atrani beach",
+      "swim": "Walk into the sea",
       "swimHint": "In December too. Up to the knees counts.",
       "lane": "Get lost in the lanes of Atrani",
-      "laneHint": "And find the piazza again without a map."
+      "laneHint": "And find the piazza again without a map.",
+      "hidden": "A secret instruction from Greg",
+      "lookIn": "Hidden on the page of",
+      "note": "Greg said something about this place…",
+      "noteLemons": "{n} lemons once you tick it."
     },
     "reward": {
       "title": "What lemons are for",
@@ -456,6 +460,11 @@
       "sub": "Follow Greg's pages and get {n} lemons for each.",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "lemons": {
+      "title": "Lemons",
+      "sub": "Greg's game for his guests. Collect lemons, unlock his recipes, become his best friend.",
+      "open": "Lemons game"
     }
   }
 }

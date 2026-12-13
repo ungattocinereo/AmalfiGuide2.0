@@ -400,21 +400,25 @@
     },
     "says": {
       "title": "Greg a dit",
-      "sub": "Tout à Atrani, à cocher sur l'honneur. {n} citrons chacun.",
+      "sub": "Chacune se cache sur la page d'un lieu d'Atrani. Cochez sur l'honneur, {n} citrons chacune.",
       "espresso": "Boire un espresso debout au comptoir",
       "espressoHint": "Interdit de s'asseoir. On paie, on boit, on part, comme tout le monde.",
       "buongiorno": "Dire « Buongiorno » à trois grands-mères",
       "buongiornoHint": "Avant 10 h, sur la piazza.",
-      "steps": "Compter les marches de l'appartement à la plage",
+      "steps": "Compter les marches jusqu'à la plage",
       "stepsHint": "Envoyez le nombre à Greg. Il n'a pas la réponse, mais il fera semblant.",
       "cat": "Trouver un chat d'Atrani et le photographier",
       "catHint": "Il dort quelque part. Il dort toujours.",
       "lemon": "Apporter un citron à Greg",
       "lemonHint": "N'importe lequel. Un citron local vaut plus de respect.",
-      "swim": "Entrer dans la mer à la plage d'Atrani",
+      "swim": "Entrer dans la mer",
       "swimHint": "En décembre aussi. Jusqu'aux genoux, ça compte.",
       "lane": "Se perdre dans les ruelles d'Atrani",
-      "laneHint": "Et retrouver la piazza sans carte."
+      "laneHint": "Et retrouver la piazza sans carte.",
+      "hidden": "Une consigne secrète de Greg",
+      "lookIn": "Cachée sur la page de",
+      "note": "Greg a dit quelque chose sur cet endroit…",
+      "noteLemons": "{n} citrons une fois cochée."
     },
     "reward": {
       "title": "À quoi servent les citrons",
@@ -456,6 +460,11 @@
       "sub": "Suivez les pages de Greg et gagnez {n} citrons pour chacune.",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "lemons": {
+      "title": "Citrons",
+      "sub": "Le jeu de Greg pour ses hôtes. Récoltez des citrons, débloquez ses recettes, devenez son meilleur ami.",
+      "open": "Jeu des citrons"
     }
   }
 }

@@ -400,21 +400,25 @@
     },
     "says": {
       "title": "Greg dice",
-      "sub": "Todo en Atrani, márcalo bajo palabra de honor. {n} limones cada uno.",
+      "sub": "Cada una se esconde en la página de un lugar de Atrani. Márcala bajo palabra de honor, {n} limones cada una.",
       "espresso": "Tomar un espresso de pie en la barra",
       "espressoHint": "Prohibido sentarse. Pagas, bebes y te vas, como todos.",
       "buongiorno": "Decir \"Buongiorno\" a tres abuelas",
       "buongiornoHint": "Antes de las 10, en la plaza.",
-      "steps": "Contar los escalones del apartamento a la playa",
+      "steps": "Contar los escalones hasta la playa",
       "stepsHint": "Escríbele el número a Greg. No tiene la respuesta, pero fingirá.",
       "cat": "Encontrar un gato de Atrani y fotografiarlo",
       "catHint": "Duerme en algún sitio. Siempre duerme.",
       "lemon": "Llevarle un limón a Greg",
       "lemonHint": "Cualquiera. Uno local da más respeto.",
-      "swim": "Entrar al mar en la playa de Atrani",
+      "swim": "Entrar al mar",
       "swimHint": "También en diciembre. Hasta las rodillas cuenta.",
       "lane": "Perderse en los callejones de Atrani",
-      "laneHint": "Y volver a la plaza sin mapa."
+      "laneHint": "Y volver a la plaza sin mapa.",
+      "hidden": "Una instrucción secreta de Greg",
+      "lookIn": "Escondida en la página de",
+      "note": "Greg dijo algo sobre este lugar…",
+      "noteLemons": "{n} limones al marcarla."
     },
     "reward": {
       "title": "Para qué sirven los limones",
@@ -456,6 +460,11 @@
       "sub": "Sigue las páginas de Greg y gana {n} limones por cada una.",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "lemons": {
+      "title": "Limones",
+      "sub": "El juego de Greg para sus huéspedes. Junta limones, desbloquea sus recetas, hazte su mejor amigo.",
+      "open": "Juego de los limones"
     }
   }
 }

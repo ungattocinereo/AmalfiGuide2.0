@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
+import { FOLLOW, FOLLOW_LEMONS, GREG_SAYS, GREG_SAYS_LEMONS, GREG_SAYS_PLACES, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
+import { Link } from "@/i18n/navigation";
+import type { GuidePlace } from "@/lib/guide/types";
 import { bestFriend, lemonCount } from "@/lib/guide/game";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
 import { BrandIcon, Icon } from "./icons";
-import { Tick } from "./place-bits";
+import { Tick, placeHref } from "./place-bits";
 
-/** "Grisha says": small things to do in Atrani, ticked off on the guest's word. */
+/**
+ * "Grisha says": small things to do in Atrani. Each hides on a place page; until the
+ * guest finds it there, the list only names the places to look in.
+ */
 export function GregSays() {
-    const { state, t, toggleSays } = useGuide();
+    const { state, t, byId, toggleSays } = useGuide();
     const done = GREG_SAYS.filter((id) => state.says.has(id)).length;
     return (
         <section className="g-block">
@@ -23,6 +28,26 @@ export function GregSays() {
             <ul className="g-cks">
                 {GREG_SAYS.map((id) => {
                     const on = state.says.has(id);
+                    if (!state.found.has(id) && !on) {
+                        const places = GREG_SAYS_PLACES[id].map((pid) => byId[pid]).filter(Boolean);
+                        return (
+                            <li key={id} className="g-ck g-say g-say-hidden">
+                                <span className="g-say-q" aria-hidden="true">?</span>
+                                <span>
+                                    <strong>{t("guide.says.hidden")}</strong>
+                                    <span className="g-small g-muted">
+                                        {t("guide.says.lookIn")}{" "}
+                                        {places.map((place, i) => (
+                                            <span key={place.id}>
+                                                {i ? ", " : null}
+                                                <Link href={placeHref(place)}>{place.name}</Link>
+                                            </span>
+                                        ))}
+                                    </span>
+                                </span>
+                            </li>
+                        );
+                    }
                     return (
                         <li key={id} className="g-ck g-say" data-done={on}>
                             <Tick on={on} label={t(`guide.says.${id}`)} onToggle={() => toggleSays(id)} />
@@ -35,6 +60,36 @@ export function GregSays() {
                 })}
             </ul>
         </section>
+    );
+}
+
+/** The folded notes from Grisha hidden on a place page. Opening one finds it. */
+export function GregNotes({ place }: { place: GuidePlace }) {
+    const { state, t, toggleSays, found } = useGuide();
+    const ids = GREG_SAYS.filter((id) => GREG_SAYS_PLACES[id].includes(place.id));
+    if (!ids.length) return null;
+    return (
+        <div className="g-notes">
+            {ids.map((id) => {
+                const on = state.says.has(id);
+                return (
+                    <details key={id} className="g-note" open={on || undefined} onToggle={(event) => event.currentTarget.open && found(id)}>
+                        <summary>
+                            <Image src={LEMON_IMAGE} alt="" width={28} height={28} />
+                            {t("guide.says.note")}
+                        </summary>
+                        <div className="g-say" data-done={on}>
+                            <Tick on={on} label={t(`guide.says.${id}`)} onToggle={() => toggleSays(id)} />
+                            <span>
+                                <strong>{t(`guide.says.${id}`)}</strong>
+                                <span className="g-small g-muted">{t(`guide.says.${id}Hint`)}</span>
+                                <span className="g-small g-muted">{t("guide.says.noteLemons", { n: GREG_SAYS_LEMONS })}</span>
+                            </span>
+                        </div>
+                    </details>
+                );
+            })}
+        </div>
     );
 }
 

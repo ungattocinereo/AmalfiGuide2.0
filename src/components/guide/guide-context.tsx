@@ -29,6 +29,8 @@ type GuideContextValue = {
     toggleSave: (id: string) => void;
     /** Ticks one of GREG_SAYS on or off. The last one earns the golden lemon. */
     toggleSays: (id: string) => void;
+    /** A note from Grisha was opened on a place page. */
+    found: (id: string) => void;
     /** A request reached Greg: the first one for a service may earn its lemons. */
     booked: (service: ServiceKey) => void;
     /** The guest opened one of Greg's social pages to follow it: lemons the first time. */
@@ -112,6 +114,7 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
 
     const toggleSays = useCallback(
         (id: string) => {
+            guideStore.setFound(id);
             if (!guideStore.toggleSays(id)) return;
             // Everything Grisha said is done: the golden lemon gets its own moment instead of a toast.
             if (bestFriend(guideStore.get().says)) setGolden(true);
@@ -119,6 +122,10 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
         },
         [t, toast],
     );
+
+    const found = useCallback((id: string) => {
+        guideStore.setFound(id);
+    }, []);
 
     const booked = useCallback(
         (service: ServiceKey) => {
@@ -139,8 +146,8 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
     const closeRequest = useCallback(() => setRequest(null), []);
 
     const value = useMemo<GuideContextValue>(
-        () => ({ sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, followed, request, openRequest, closeRequest }),
-        [sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, booked, followed, request, openRequest, closeRequest],
+        () => ({ sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, found, booked, followed, request, openRequest, closeRequest }),
+        [sections, all, byId, state, now, sun, coldSea, t, toast, visit, toggleSave, toggleSays, found, booked, followed, request, openRequest, closeRequest],
     );
 
     return (

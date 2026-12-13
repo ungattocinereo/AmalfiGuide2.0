@@ -89,6 +89,20 @@ export const RANKS = [0, 3, 6, 10, 15, 22];
  */
 export const GREG_SAYS = ["espresso", "buongiorno", "steps", "cat", "lemon", "swim", "lane"] as const;
 export type GregSays = (typeof GREG_SAYS)[number];
+
+/**
+ * Where each of GREG_SAYS hides: a folded note on these place pages. The guest finds
+ * it there first; until then the lemons screen only says where to look.
+ */
+export const GREG_SAYS_PLACES: Record<GregSays, string[]> = {
+    espresso: ["palme", "arcate", "birecto", "paranza"],
+    buongiorno: ["magdalene"],
+    steps: ["castiglione"],
+    cat: ["bando"],
+    lemon: ["mimi"],
+    swim: ["castiglione"],
+    lane: ["atrani-waterfall"],
+};
 /** Lemons for each of GREG_SAYS. */
 export const GREG_SAYS_LEMONS = 2;
 

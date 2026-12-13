@@ -400,21 +400,25 @@
     },
     "says": {
       "title": "Greg sagt",
-      "sub": "Alles in Atrani, abhaken auf Ehrenwort. Je {n} Zitronen.",
+      "sub": "Jede steckt auf der Seite eines Ortes in Atrani. Abhaken auf Ehrenwort, je {n} Zitronen.",
       "espresso": "Einen Espresso im Stehen an der Bar trinken",
       "espressoHint": "Hinsetzen verboten. Zahlen, trinken, gehen, wie alle.",
       "buongiorno": "Drei Nonnas \"Buongiorno\" sagen",
       "buongiornoHint": "Vor 10 Uhr, auf der Piazza.",
-      "steps": "Die Stufen von der Wohnung zum Strand zählen",
+      "steps": "Die Stufen bis zum Strand zählen",
       "stepsHint": "Schick Greg die Zahl. Er kennt sie nicht, tut aber so.",
       "cat": "Eine Katze in Atrani finden und fotografieren",
       "catHint": "Sie schläft irgendwo. Sie schläft immer.",
       "lemon": "Greg eine Zitrone bringen",
       "lemonHint": "Irgendeine. Eine von hier bringt mehr Respekt.",
-      "swim": "Am Strand von Atrani ins Meer gehen",
+      "swim": "Ins Meer gehen",
       "swimHint": "Auch im Dezember. Bis zu den Knien zählt.",
       "lane": "Sich in den Gassen von Atrani verlaufen",
-      "laneHint": "Und die Piazza ohne Karte wiederfinden."
+      "laneHint": "Und die Piazza ohne Karte wiederfinden.",
+      "hidden": "Eine geheime Anweisung von Greg",
+      "lookIn": "Versteckt auf der Seite von",
+      "note": "Greg hat etwas über diesen Ort gesagt…",
+      "noteLemons": "{n} Zitronen, wenn du sie abhakst."
     },
     "reward": {
       "title": "Wofür die Zitronen sind",
@@ -456,6 +460,11 @@
       "sub": "Folge Gregs Seiten und bekomm je {n} Zitronen.",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "lemons": {
+      "title": "Zitronen",
+      "sub": "Gregs Spiel für seine Gäste. Sammle Zitronen, schalte seine Rezepte frei, werde sein bester Freund.",
+      "open": "Zitronenspiel"
     }
   }
 }
