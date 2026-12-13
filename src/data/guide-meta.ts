@@ -95,14 +95,20 @@ export const GREG_SAYS_LEMONS = 2;
 /** Lemons for booking with Greg through the guide, once each. */
 export const BOOKING_LEMONS: Partial<Record<ServiceKey, number>> = { photo: 10, walk: 5 };
 
+/** Greg's series of phone and desktop wallpapers. Empty until he sends the link. */
+export const WALLPAPERS_URL = "";
+
 /**
- * Real rewards, picked up from Greg in person: the guest shows him the lemons screen.
- * `at` is a number of lemons, or "gold" for the golden lemon. Draft, Greg to confirm.
+ * What lemons are for. `at` is a number of lemons, or "gold" for the golden lemon.
+ * A recipe opens in the guide; its text is under guide.recipe.{key} (Greg to review).
+ * The golden lemon is collected from Greg in person: the guest shows him the screen.
  */
-export const REWARDS: { key: string; at: number | "gold" }[] = [
-    { key: "limoncello", at: 10 },
-    { key: "magnet", at: 15 },
-    { key: "gold", at: "gold" },
+export const REWARDS: { key: string; at: number | "gold"; kind: "recipe" | "link" | "gold" }[] = [
+    { key: "limoncello", at: 6, kind: "recipe" },
+    { key: "masaniello", at: 10, kind: "recipe" },
+    { key: "acquapazza", at: 14, kind: "recipe" },
+    { key: "wallpapers", at: 22, kind: "link" },
+    { key: "gold", at: "gold", kind: "gold" },
 ];
 
 export const GO_LINKS = [

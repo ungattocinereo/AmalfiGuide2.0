@@ -418,8 +418,7 @@
     },
     "reward": {
       "title": "À quoi servent les citrons",
-      "limoncello": "Un verre du limoncello de Greg",
-      "magnet": "Un aimant d'Atrani offert par Greg",
+      "limoncello": "Le limoncello de Greg à la vodka",
       "gold": "Le citron d'or, un départ tardif et une remise sur votre prochain séjour",
       "got": "À vous. Montrez cet écran à Greg.",
       "at": "À {n} citrons",
@@ -427,7 +426,30 @@
       "how": "Réservez avec Greg depuis le guide pour un gros bonus.",
       "photo": "Séance photo : +10 citrons",
       "walk": "Balade avec Greg : +5 citrons",
-      "booked": "Réservé, les citrons sont à vous"
+      "booked": "Réservé, les citrons sont à vous",
+      "masaniello": "Spaghetti alla Masaniello",
+      "acquapazza": "Poisson à l'acqua pazza",
+      "wallpapers": "Les fonds d'écran de Greg pour téléphone et ordinateur",
+      "gotRecipe": "Débloqué. Touchez pour ouvrir la recette.",
+      "gotLink": "Débloqué. Touchez pour télécharger.",
+      "gotSoon": "Débloqué. Le lien arrive bientôt."
+    },
+    "recipe": {
+      "limoncello": {
+        "serves": "Environ 1,5 litre. Deux semaines, surtout d'attente.",
+        "ingredients": "8 citrons non traités, d'Amalfi si possible|1 l de vodka|500 g de sucre|500 ml d'eau",
+        "steps": "Prélevez seulement le zeste jaune, sans le blanc : il rend amer.|Mettez les zestes dans un bocal avec la vodka, fermez et laissez 7 jours à l'obscurité. Secouez une fois par jour.|Faites bouillir l'eau avec le sucre jusqu'à dissolution, puis laissez refroidir le sirop.|Filtrez la vodka et mélangez-la au sirop.|Mettez en bouteille, laissez reposer une semaine de plus, gardez au congélateur et servez glacé."
+      },
+      "masaniello": {
+        "serves": "Pour 2. 20 minutes.",
+        "ingredients": "200 g de spaghetti|4 filets d'anchois à l'huile|10 olives noires, de Gaeta si possible|1 c. à soupe de câpres rincées|10 tomates cerises|1 gousse d'ail|Huile d'olive, persil, un peu de piment",
+        "steps": "Salez peu l'eau des pâtes : anchois et câpres sont déjà salés.|Chauffez l'ail dans l'huile, ajoutez les anchois et laissez-les fondre.|Ajoutez olives, câpres et tomates coupées en deux. Cuisez 5 minutes.|Égouttez les spaghetti al dente et faites-les sauter dans la poêle avec un peu de leur eau.|Finissez avec du persil et un filet d'huile crue."
+      },
+      "acquapazza": {
+        "serves": "Pour 2. 30 minutes.",
+        "ingredients": "1 poisson entier de 600-800 g, daurade ou bar, vidé|12 tomates cerises|2 gousses d'ail|Un verre d'eau|Huile d'olive, persil, piment, sel|Du pain pour la sauce",
+        "steps": "Chauffez l'ail et le piment dans l'huile dans une grande poêle.|Ajoutez les tomates coupées en deux et cuisez 3 minutes.|Posez le poisson, versez de l'eau jusqu'à mi-hauteur et salez.|Couvrez et laissez frémir 15-20 minutes en arrosant le poisson de bouillon.|Persil, et à table avec du pain. Le bouillon est le meilleur."
+      }
     }
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { GREG_SAYS, GREG_SAYS_LEMONS, REWARDS } from "@/data/guide-meta";
+import { GREG_SAYS, GREG_SAYS_LEMONS, REWARDS, WALLPAPERS_URL } from "@/data/guide-meta";
 import { bestFriend, lemonCount } from "@/lib/guide/game";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
@@ -38,7 +38,28 @@ export function GregSays() {
     );
 }
 
-/** What lemons are for: rewards from Greg in person, and the two big bonuses. */
+/** A recipe: its ingredients, then the steps. Lines in the message are split by "|". */
+function Recipe({ id }: { id: string }) {
+    const { t } = useGuide();
+    const lines = (key: string) => t(`guide.recipe.${id}.${key}`).split("|");
+    return (
+        <div className="g-recipe">
+            <p className="g-small g-muted">{t(`guide.recipe.${id}.serves`)}</p>
+            <ul>
+                {lines("ingredients").map((line) => (
+                    <li key={line}>{line}</li>
+                ))}
+            </ul>
+            <ol>
+                {lines("steps").map((line) => (
+                    <li key={line}>{line}</li>
+                ))}
+            </ol>
+        </div>
+    );
+}
+
+/** What lemons are for: Greg's recipes, his wallpapers, the golden lemon, and the two big bonuses. */
 export function Rewards() {
     const { state, t, openRequest } = useGuide();
     const lemons = lemonCount(state);
@@ -47,17 +68,36 @@ export function Rewards() {
         <section className="g-block">
             <h2 className="g-h-sec">{t("guide.reward.title")}</h2>
             <ul className="g-rewards">
-                {REWARDS.map(({ key, at }) => {
+                {REWARDS.map(({ key, at, kind }) => {
                     const got = at === "gold" ? friend : lemons >= at;
-                    return (
-                        <li key={key} data-got={got}>
+                    const head = (
+                        <>
                             <Image src={at === "gold" ? GOLD_LEMON_IMAGE : LEMON_IMAGE} alt="" width={40} height={40} />
                             <span>
                                 <strong>{t(`guide.reward.${key}`)}</strong>
                                 <span className="g-small g-muted">
-                                    {got ? t("guide.reward.got") : at === "gold" ? t("guide.reward.atGold") : t("guide.reward.at", { n: at })}
+                                    {!got
+                                        ? at === "gold" ? t("guide.reward.atGold") : t("guide.reward.at", { n: at })
+                                        : t(`guide.reward.got${kind === "recipe" ? "Recipe" : kind === "link" ? (WALLPAPERS_URL ? "Link" : "Soon") : ""}`)}
                                 </span>
                             </span>
+                        </>
+                    );
+                    return (
+                        <li key={key} data-got={got}>
+                            {got && kind === "recipe" ? (
+                                <details>
+                                    <summary>{head}</summary>
+                                    <Recipe id={key} />
+                                </details>
+                            ) : got && kind === "link" && WALLPAPERS_URL ? (
+                                <a href={WALLPAPERS_URL} target="_blank" rel="noopener noreferrer">
+                                    {head}
+                                    <Icon name="out" />
+                                </a>
+                            ) : (
+                                <div>{head}</div>
+                            )}
                         </li>
                     );
                 })}

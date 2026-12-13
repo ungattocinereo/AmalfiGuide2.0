@@ -418,8 +418,7 @@
     },
     "reward": {
       "title": "Wofür die Zitronen sind",
-      "limoncello": "Ein Glas von Gregs Limoncello",
-      "magnet": "Ein Atrani-Magnet von Greg",
+      "limoncello": "Gregs Limoncello mit Wodka",
       "gold": "Die goldene Zitrone, später Check-out und Rabatt auf den nächsten Aufenthalt",
       "got": "Deins. Zeig Greg diesen Bildschirm.",
       "at": "Ab {n} Zitronen",
@@ -427,7 +426,30 @@
       "how": "Buch über den Guide bei Greg und hol dir einen großen Bonus.",
       "photo": "Fotoshooting: +10 Zitronen",
       "walk": "Spaziergang mit Greg: +5 Zitronen",
-      "booked": "Gebucht, die Zitronen gehören dir"
+      "booked": "Gebucht, die Zitronen gehören dir",
+      "masaniello": "Spaghetti alla Masaniello",
+      "acquapazza": "Fisch in Acqua pazza",
+      "wallpapers": "Gregs Hintergrundbilder für Handy und Computer",
+      "gotRecipe": "Freigeschaltet. Tippen für das Rezept.",
+      "gotLink": "Freigeschaltet. Tippen zum Herunterladen.",
+      "gotSoon": "Freigeschaltet. Der Link kommt bald."
+    },
+    "recipe": {
+      "limoncello": {
+        "serves": "Etwa 1,5 Liter. Zwei Wochen, meist Warten.",
+        "ingredients": "8 unbehandelte Zitronen, am besten aus Amalfi|1 l Wodka|500 g Zucker|500 ml Wasser",
+        "steps": "Nur die gelbe Schale abschälen, ohne das Weiße: es macht bitter.|Die Schalen mit dem Wodka in ein Glas geben, verschließen und 7 Tage dunkel stellen. Einmal am Tag schütteln.|Wasser mit Zucker aufkochen, bis er sich löst, und den Sirup ganz abkühlen lassen.|Den Wodka abseihen und mit dem Sirup mischen.|In Flaschen füllen, noch eine Woche ruhen lassen, im Gefrierfach aufbewahren und eiskalt servieren."
+      },
+      "masaniello": {
+        "serves": "Für 2. 20 Minuten.",
+        "ingredients": "200 g Spaghetti|4 Sardellenfilets in Öl|10 schwarze Oliven, am besten aus Gaeta|1 EL Kapern, abgespült|10 Kirschtomaten|1 Knoblauchzehe|Olivenöl, Petersilie, etwas Chili",
+        "steps": "Das Nudelwasser nur leicht salzen: Sardellen und Kapern sind salzig genug.|Knoblauch im Öl erwärmen, die Sardellen dazugeben und schmelzen lassen.|Oliven, Kapern und halbierte Tomaten dazugeben. 5 Minuten kochen.|Spaghetti al dente abgießen und mit etwas Nudelwasser in der Pfanne schwenken.|Mit Petersilie und einem Faden rohem Öl fertigstellen."
+      },
+      "acquapazza": {
+        "serves": "Für 2. 30 Minuten.",
+        "ingredients": "1 ganzer Fisch von 600-800 g, Dorade oder Wolfsbarsch, ausgenommen|12 Kirschtomaten|2 Knoblauchzehen|Ein Glas Wasser|Olivenöl, Petersilie, Chili, Salz|Brot für die Soße",
+        "steps": "Knoblauch und Chili in einer breiten Pfanne im Öl erwärmen.|Halbierte Tomaten dazugeben und 3 Minuten kochen.|Den Fisch hineinlegen, Wasser bis zur halben Höhe angießen und salzen.|Zugedeckt 15-20 Minuten sanft garen, den Fisch dabei mit Sud übergießen.|Petersilie darüber und mit Brot auf den Tisch. Der Sud ist das Beste."
+      }
     }
   }
 }

@@ -418,8 +418,7 @@
     },
     "reward": {
       "title": "A cosa servono i limoni",
-      "limoncello": "Un bicchierino di limoncello di Greg",
-      "magnet": "Una calamita di Atrani da Greg",
+      "limoncello": "Il limoncello di Greg con la vodka",
       "gold": "Il limone d'oro, check-out tardivo e uno sconto sul prossimo soggiorno",
       "got": "Tuo. Mostra questa schermata a Greg.",
       "at": "A {n} limoni",
@@ -427,7 +426,30 @@
       "how": "Prenota con Greg dalla guida per un grande bonus.",
       "photo": "Servizio fotografico: +10 limoni",
       "walk": "Passeggiata con Greg: +5 limoni",
-      "booked": "Prenotato, i limoni sono tuoi"
+      "booked": "Prenotato, i limoni sono tuoi",
+      "masaniello": "Spaghetti alla Masaniello",
+      "acquapazza": "Pesce all'acqua pazza",
+      "wallpapers": "Gli sfondi di Greg per telefono e computer",
+      "gotRecipe": "Sbloccato. Tocca per aprire la ricetta.",
+      "gotLink": "Sbloccato. Tocca per scaricare.",
+      "gotSoon": "Sbloccato. Il link arriva presto."
+    },
+    "recipe": {
+      "limoncello": {
+        "serves": "Circa 1,5 litri. Due settimane, quasi tutte di attesa.",
+        "ingredients": "8 limoni non trattati, meglio se di Amalfi|1 l di vodka|500 g di zucchero|500 ml di acqua",
+        "steps": "Pela solo la buccia gialla, senza la parte bianca: rende amaro.|Metti le bucce in un barattolo con la vodka, chiudi e lascia al buio per 7 giorni. Agita una volta al giorno.|Fai bollire l'acqua con lo zucchero finché si scioglie e lascia raffreddare lo sciroppo.|Filtra la vodka e uniscila allo sciroppo.|Imbottiglia, lascia riposare un'altra settimana, tieni in freezer e servi ghiacciato."
+      },
+      "masaniello": {
+        "serves": "Per 2. 20 minuti.",
+        "ingredients": "200 g di spaghetti|4 filetti di acciuga sott'olio|10 olive nere, meglio di Gaeta|1 cucchiaio di capperi dissalati|10 pomodorini|1 spicchio d'aglio|Olio d'oliva, prezzemolo, un po' di peperoncino",
+        "steps": "Sala poco l'acqua della pasta: acciughe e capperi sono già salati.|Scalda l'aglio nell'olio, aggiungi le acciughe e falle sciogliere.|Aggiungi olive, capperi e pomodorini tagliati a metà. Cuoci 5 minuti.|Scola gli spaghetti al dente e saltali in padella con un po' della loro acqua.|Finisci con prezzemolo e un filo d'olio a crudo."
+      },
+      "acquapazza": {
+        "serves": "Per 2. 30 minuti.",
+        "ingredients": "1 pesce intero da 600-800 g, orata o spigola, pulito|12 pomodorini|2 spicchi d'aglio|Un bicchiere d'acqua|Olio d'oliva, prezzemolo, peperoncino, sale|Pane per la scarpetta",
+        "steps": "Scalda aglio e peperoncino nell'olio in una padella larga.|Aggiungi i pomodorini a metà e cuoci 3 minuti.|Adagia il pesce, versa acqua fino a metà altezza e sala.|Copri e cuoci piano 15-20 minuti, bagnando il pesce con il brodo.|Prezzemolo e in tavola con il pane. Il brodo è la parte migliore."
+      }
     }
   }
 }

@@ -142,9 +142,17 @@
   .g-say strong { font-size: 15.5px; font-weight: 600; }
   .g-say[data-done="true"] strong { text-decoration: line-through; text-decoration-color: var(--g-accent); }
   .g-rewards { display: flex; flex-direction: column; }
-  .g-rewards li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--g-line); opacity: .6; }
-  .g-rewards li[data-got="true"] { opacity: 1; }
-  .g-rewards li > span { display: flex; flex-direction: column; gap: 2px; }
+  .g-rewards > li { border-bottom: 1px solid var(--g-line); opacity: .6; }
+  .g-rewards > li[data-got="true"] { opacity: 1; }
+  .g-rewards li > div, .g-rewards li > a, .g-rewards summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding-block: 6px; }
+  .g-rewards summary { cursor: pointer; list-style: none; }
+  .g-rewards summary::-webkit-details-marker { display: none; }
+  .g-rewards li > a svg { width: 18px; height: 18px; margin-left: auto; flex: none; }
+  .g-rewards span span { display: block; }
+  .g-rewards li span:has(> strong) { display: flex; flex-direction: column; gap: 2px; }
+  .g-recipe { padding: 0 0 14px 52px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.45; }
+  .g-recipe ul { list-style: disc; padding-left: 18px; }
+  .g-recipe ol { list-style: decimal; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
   .g-rewards strong { font-size: 15.5px; font-weight: 600; }
   .g-bonus { display: flex; flex-wrap: wrap; gap: 8px; }
   .g-bonus .g-btn:disabled { opacity: .55; }
