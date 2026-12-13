@@ -184,16 +184,16 @@
     },
     "game": {
       "lemons": "Lemons: {n}",
-      "how": "A lemon for every place you tick off, more for what Greg says and for booking with him.",
+      "how": "1 lemon per place, 2 for the place of the day and for each thing Greg says.",
       "rank0": "Tourist with a wheelie suitcase",
       "rank1": "Guest",
       "rank2": "Neighbour",
       "rank3": "One of us",
       "next": "{n} more to become {x}",
-      "top": "Now do everything Greg says.",
-      "quest": "Today's challenge",
-      "questSub": "Tick it off today for a bonus lemon.",
-      "questDone": "Done. The bonus lemon is yours.",
+      "top": "Top rank. Now do everything Greg says.",
+      "quest": "Place of the day",
+      "questSub": "Tick it off today: 2 lemons instead of one.",
+      "questDone": "Done, 2 lemons are yours.",
       "plus": "Lemons +{n}",
       "stamp": "Day stamp earned: {x}",
       "day": "Day {n} on the coast",
@@ -204,7 +204,10 @@
       "rank4": "Local",
       "rank5": "Lemon baron",
       "rankFriend": "Greg's best friend",
-      "topFriend": "Atrani has adopted you."
+      "topFriend": "Atrani has adopted you.",
+      "nextReward": "{n} more to become {x} ({r})",
+      "howLink": "How do I get lemons?",
+      "plusStamp": "Lemons +{n}. Day stamp: {x}"
     },
     "act": {
       "visit": "Mark visited",
@@ -415,14 +418,21 @@
       "swimHint": "In December too. Up to the knees counts.",
       "lane": "Get lost in the lanes of Atrani",
       "laneHint": "And find the piazza again without a map.",
-      "hidden": "A secret instruction from Greg",
-      "lookIn": "Hidden on the page of",
-      "noteFor": "Get Greg's lemons (+{n}) for:"
+      "lookIn": "Greg hid it on the page of",
+      "noteFor": "Get Greg's lemons (+{n}) for:",
+      "stamp": "Top secret",
+      "espressoSecret": "A secret drink",
+      "buongiornoSecret": "A secret greeting",
+      "stepsSecret": "A secret count",
+      "catSecret": "A secret animal",
+      "lemonSecret": "A secret gift for Greg",
+      "swimSecret": "A secret challenge",
+      "laneSecret": "A secret route"
     },
     "reward": {
       "title": "What lemons are for",
-      "limoncello": "Greg's limoncello on vodka",
-      "gold": "The golden lemon, a late check-out and a discount on your next stay",
+      "limoncello": "Recipe: Greg's limoncello on vodka",
+      "gold": "The golden lemon: a discount on your next stay, free luggage storage and a souvenir from Greg",
       "got": "Yours. Show Greg this screen.",
       "at": "At {n} lemons",
       "atGold": "For Greg's best friend",
@@ -430,8 +440,8 @@
       "photo": "Photo shoot: +10 lemons",
       "walk": "Walk with Greg: +5 lemons",
       "booked": "Booked, lemons are yours",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Fish in acqua pazza",
+      "masaniello": "Recipe: spaghetti alla Masaniello",
+      "acquapazza": "Recipe: fish in acqua pazza",
       "wallpapers": "Greg's wallpapers for phone and desktop",
       "gotRecipe": "Unlocked. Tap to open the recipe.",
       "gotLink": "Unlocked. Tap to download.",
@@ -464,6 +474,17 @@
       "title": "Lemons",
       "sub": "Greg's game for his guests. Collect lemons, unlock his recipes, become his best friend.",
       "open": "Lemons game"
+    },
+    "how": {
+      "title": "How to get lemons",
+      "place": "Tick off a place you visited",
+      "daily": "Place of the day",
+      "says": "Do what Greg says",
+      "follow": "Follow one of Greg's pages",
+      "walk": "Ask for a walk with Greg",
+      "photo": "Ask for a photo shoot",
+      "gold": "Greg's notes are on the pages of places in Atrani. Do all {n} for the golden lemon.",
+      "honour": "All on your word of honour. Lemons unlock ranks and Greg's gifts."
     }
   }
 }

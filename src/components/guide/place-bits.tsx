@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AREA_NAME, PLANS, RANKS, SERVICES, type DayPlan } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
-import { bestFriend, lemonCount, planComplete, planProgress, rankOf } from "@/lib/guide/game";
+import { bestFriend, lemonCount, planComplete, planProgress, rankOf, rankReward } from "@/lib/guide/game";
 import { hoursInfo, type HoursInfo } from "@/lib/guide/hours";
 import { hhmm } from "@/lib/guide/time";
 import type { GuidePlace, PlaceType, ServiceKey } from "@/lib/guide/types";
@@ -184,26 +184,43 @@ export function PlacePill({ place }: { place: GuidePlace }) {
     );
 }
 
-/** Lemons, the current rank and how far the next one is. */
-export function Meter() {
+/**
+ * Lemons, the current rank and how far the next one is, with the reward that rank opens.
+ * Grisha's best friend shows as a badge next to the rank. `how` adds the link to the lemons screen.
+ */
+export function Meter({ how }: { how?: boolean }) {
     const { state, t } = useGuide();
     const lemons = lemonCount(state);
     const rank = rankOf(lemons);
     const next = RANKS[rank + 1];
     const percent = next ? ((lemons - RANKS[rank]) / (next - RANKS[rank])) * 100 : 100;
     const friend = bestFriend(state.says);
+    const reward = next ? rankReward(rank + 1) : undefined;
     return (
         <div className="g-meter">
             <div className="g-meter-top">
                 <Icon name="lemon" />
                 <strong>{t("guide.game.lemons", { n: lemons })}</strong>
-                <span>{t(friend ? "guide.game.rankFriend" : `guide.game.rank${rank}`)}</span>
+                <span>
+                    {t(`guide.game.rank${rank}`)}
+                    {friend ? <em className="g-meter-friend">{t("guide.game.rankFriend")}</em> : null}
+                </span>
             </div>
             <div className="g-bar" role="img" aria-label={t("guide.game.lemons", { n: lemons })}>
                 <i style={{ width: `${percent}%` }} />
             </div>
             <p className="g-small g-muted">
-                {next ? t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) }) : t(friend ? "guide.game.topFriend" : "guide.game.top")}
+                {next
+                    ? reward
+                        ? t("guide.game.nextReward", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`), r: t(`guide.reward.${reward}`) })
+                        : t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) })
+                    : t(friend ? "guide.game.topFriend" : "guide.game.top")}
+                {how ? (
+                    <>
+                        {" "}
+                        <Link href="/lemons">{t("guide.game.howLink")}</Link>
+                    </>
+                ) : null}
             </p>
         </div>
     );

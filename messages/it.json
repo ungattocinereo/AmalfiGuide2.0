@@ -184,16 +184,16 @@
     },
     "game": {
       "lemons": "Limoni: {n}",
-      "how": "Un limone per ogni luogo spuntato, di più per quello che dice Greg e per le prenotazioni con lui.",
+      "how": "1 limone per ogni posto, 2 per il posto del giorno e per ogni cosa che dice Greg.",
       "rank0": "Turista col trolley",
       "rank1": "Ospite",
       "rank2": "Vicino di casa",
       "rank3": "Uno di noi",
       "next": "Ancora {n} per diventare {x}",
-      "top": "Ora fai tutto quello che dice Greg.",
-      "quest": "Sfida di oggi",
-      "questSub": "Spuntalo oggi per un limone in più.",
-      "questDone": "Fatto. Il limone bonus è tuo.",
+      "top": "Grado massimo. Ora fai tutto quello che dice Greg.",
+      "quest": "Posto del giorno",
+      "questSub": "Segnalo oggi: 2 limoni invece di uno.",
+      "questDone": "Fatto, 2 limoni sono tuoi.",
       "plus": "Limoni +{n}",
       "stamp": "Timbro del giorno: {x}",
       "day": "Giorno {n} in costiera",
@@ -204,7 +204,10 @@
       "rank4": "Atranese",
       "rank5": "Barone dei limoni",
       "rankFriend": "Migliore amico di Greg",
-      "topFriend": "Atrani ti ha adottato."
+      "topFriend": "Atrani ti ha adottato.",
+      "nextReward": "Ancora {n} per diventare {x} ({r})",
+      "howLink": "Come si prendono i limoni?",
+      "plusStamp": "Limoni +{n}. Timbro del giorno: {x}"
     },
     "act": {
       "visit": "Segna visitato",
@@ -415,14 +418,21 @@
       "swimHint": "Anche a dicembre. Fino alle ginocchia vale.",
       "lane": "Perdersi nei vicoli di Atrani",
       "laneHint": "E ritrovare la piazza senza mappa.",
-      "hidden": "Un'istruzione segreta di Greg",
-      "lookIn": "Nascosta nella pagina di",
-      "noteFor": "I limoni di Greg (+{n}) per:"
+      "lookIn": "Greg l'ha nascosto nella pagina di",
+      "noteFor": "I limoni di Greg (+{n}) per:",
+      "stamp": "Top secret",
+      "espressoSecret": "Una bevanda segreta",
+      "buongiornoSecret": "Un saluto segreto",
+      "stepsSecret": "Un conto segreto",
+      "catSecret": "Un animale segreto",
+      "lemonSecret": "Un regalo segreto per Greg",
+      "swimSecret": "Una sfida segreta",
+      "laneSecret": "Un percorso segreto"
     },
     "reward": {
       "title": "A cosa servono i limoni",
-      "limoncello": "Il limoncello di Greg con la vodka",
-      "gold": "Il limone d'oro, check-out tardivo e uno sconto sul prossimo soggiorno",
+      "limoncello": "Ricetta: il limoncello di Greg con la vodka",
+      "gold": "Il limone d'oro: uno sconto sul prossimo soggiorno, deposito bagagli gratis e un souvenir da Greg",
       "got": "Tuo. Mostra questa schermata a Greg.",
       "at": "A {n} limoni",
       "atGold": "Per il migliore amico di Greg",
@@ -430,8 +440,8 @@
       "photo": "Servizio fotografico: +10 limoni",
       "walk": "Passeggiata con Greg: +5 limoni",
       "booked": "Prenotato, i limoni sono tuoi",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Pesce all'acqua pazza",
+      "masaniello": "Ricetta: spaghetti alla Masaniello",
+      "acquapazza": "Ricetta: pesce all'acqua pazza",
       "wallpapers": "Gli sfondi di Greg per telefono e computer",
       "gotRecipe": "Sbloccato. Tocca per aprire la ricetta.",
       "gotLink": "Sbloccato. Tocca per scaricare.",
@@ -464,6 +474,17 @@
       "title": "Limoni",
       "sub": "Il gioco di Greg per i suoi ospiti. Raccogli limoni, sblocca le sue ricette, diventa il suo migliore amico.",
       "open": "Gioco dei limoni"
+    },
+    "how": {
+      "title": "Come prendere i limoni",
+      "place": "Segna un posto che hai visitato",
+      "daily": "Posto del giorno",
+      "says": "Fai quello che dice Greg",
+      "follow": "Segui una pagina di Greg",
+      "walk": "Chiedi una passeggiata con Greg",
+      "photo": "Chiedi un servizio fotografico",
+      "gold": "I biglietti di Greg sono nelle pagine dei posti di Atrani. Falli tutti e {n} per il limone d'oro.",
+      "honour": "Tutto sulla parola d'onore. I limoni sbloccano gradi e regali di Greg."
     }
   }
 }

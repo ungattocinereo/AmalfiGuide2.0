@@ -184,16 +184,16 @@
     },
     "game": {
       "lemons": "Zitronen: {n}",
-      "how": "Eine Zitrone für jeden abgehakten Ort, mehr für das, was Greg sagt, und fürs Buchen bei ihm.",
+      "how": "1 Zitrone pro Ort, 2 für den Ort des Tages und für jede Sache, die Greg sagt.",
       "rank0": "Tourist mit Rollkoffer",
       "rank1": "Gast",
       "rank2": "Nachbar",
       "rank3": "Einer von uns",
       "next": "Noch {n} bis {x}",
-      "top": "Jetzt tu alles, was Greg sagt.",
-      "quest": "Aufgabe des Tages",
-      "questSub": "Heute abhaken und eine Bonuszitrone bekommen.",
-      "questDone": "Erledigt. Die Bonuszitrone gehört Ihnen.",
+      "top": "Höchster Rang. Jetzt tu alles, was Greg sagt.",
+      "quest": "Ort des Tages",
+      "questSub": "Heute abhaken: 2 Zitronen statt einer.",
+      "questDone": "Erledigt, 2 Zitronen gehören dir.",
       "plus": "Zitronen +{n}",
       "stamp": "Tagesstempel: {x}",
       "day": "Tag {n} an der Küste",
@@ -204,7 +204,10 @@
       "rank4": "Einheimischer",
       "rank5": "Zitronenbaron",
       "rankFriend": "Gregs bester Freund",
-      "topFriend": "Atrani hat dich adoptiert."
+      "topFriend": "Atrani hat dich adoptiert.",
+      "nextReward": "Noch {n} bis {x} ({r})",
+      "howLink": "Wie bekomme ich Zitronen?",
+      "plusStamp": "Zitronen +{n}. Tagesstempel: {x}"
     },
     "act": {
       "visit": "Als besucht markieren",
@@ -415,14 +418,21 @@
       "swimHint": "Auch im Dezember. Bis zu den Knien zählt.",
       "lane": "Sich in den Gassen von Atrani verlaufen",
       "laneHint": "Und die Piazza ohne Karte wiederfinden.",
-      "hidden": "Eine geheime Anweisung von Greg",
-      "lookIn": "Versteckt auf der Seite von",
-      "noteFor": "Gregs Zitronen (+{n}) für:"
+      "lookIn": "Greg hat es versteckt auf der Seite von",
+      "noteFor": "Gregs Zitronen (+{n}) für:",
+      "stamp": "Streng geheim",
+      "espressoSecret": "Ein geheimes Getränk",
+      "buongiornoSecret": "Ein geheimer Gruß",
+      "stepsSecret": "Eine geheime Zählung",
+      "catSecret": "Ein geheimes Tier",
+      "lemonSecret": "Ein geheimes Geschenk für Greg",
+      "swimSecret": "Eine geheime Mutprobe",
+      "laneSecret": "Ein geheimer Weg"
     },
     "reward": {
       "title": "Wofür die Zitronen sind",
-      "limoncello": "Gregs Limoncello mit Wodka",
-      "gold": "Die goldene Zitrone, später Check-out und Rabatt auf den nächsten Aufenthalt",
+      "limoncello": "Rezept: Gregs Limoncello mit Wodka",
+      "gold": "Die goldene Zitrone: Rabatt auf deinen nächsten Aufenthalt, kostenlose Gepäckaufbewahrung und ein Souvenir von Greg",
       "got": "Deins. Zeig Greg diesen Bildschirm.",
       "at": "Ab {n} Zitronen",
       "atGold": "Für Gregs besten Freund",
@@ -430,8 +440,8 @@
       "photo": "Fotoshooting: +10 Zitronen",
       "walk": "Spaziergang mit Greg: +5 Zitronen",
       "booked": "Gebucht, die Zitronen gehören dir",
-      "masaniello": "Spaghetti alla Masaniello",
-      "acquapazza": "Fisch in Acqua pazza",
+      "masaniello": "Rezept: Spaghetti alla Masaniello",
+      "acquapazza": "Rezept: Fisch in Acqua pazza",
       "wallpapers": "Gregs Hintergrundbilder für Handy und Computer",
       "gotRecipe": "Freigeschaltet. Tippen für das Rezept.",
       "gotLink": "Freigeschaltet. Tippen zum Herunterladen.",
@@ -464,6 +474,17 @@
       "title": "Zitronen",
       "sub": "Gregs Spiel für seine Gäste. Sammle Zitronen, schalte seine Rezepte frei, werde sein bester Freund.",
       "open": "Zitronenspiel"
+    },
+    "how": {
+      "title": "So bekommst du Zitronen",
+      "place": "Einen besuchten Ort abhaken",
+      "daily": "Ort des Tages",
+      "says": "Tun, was Greg sagt",
+      "follow": "Einer Seite von Greg folgen",
+      "walk": "Einen Spaziergang mit Greg anfragen",
+      "photo": "Ein Fotoshooting anfragen",
+      "gold": "Gregs Notizen stehen auf den Seiten der Orte in Atrani. Erledige alle {n} für die goldene Zitrone.",
+      "honour": "Alles auf Ehrenwort. Zitronen schalten Ränge und Gregs Geschenke frei."
     }
   }
 }

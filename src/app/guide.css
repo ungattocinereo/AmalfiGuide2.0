@@ -141,7 +141,12 @@
   .g-meter-top { display: flex; align-items: center; gap: 10px; }
   .g-meter-top svg { width: 30px; height: 30px; color: var(--g-accent); fill: var(--g-sun); stroke-width: 1.5; }
   .g-meter-top strong { font: 900 22px/1 var(--g-display); }
-  .g-meter-top span { margin-left: auto; font-weight: 700; font-size: 14px; }
+  .g-meter-top span { margin-left: auto; font-weight: 700; font-size: 14px; text-align: right; }
+  .g-meter p a { color: var(--g-accent-ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .g-meter-friend { display: block; font-style: normal; font-size: 12px; color: var(--g-accent-ink); }
+  .g-how { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+  .g-how li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .g-how b { flex: none; font-variant-numeric: tabular-nums; }
   .g-bar { height: 6px; border-radius: 3px; background: var(--g-line); overflow: hidden; }
   .g-bar i { display: block; height: 100%; border-radius: 3px; background: var(--g-accent); transition: width .4s ease; }
   .g-quest { display: flex; gap: 14px; align-items: flex-start; }
@@ -152,6 +157,16 @@
   .g-say strong { font-size: 15.5px; font-weight: 600; }
   .g-say[data-done="true"] strong { text-decoration: line-through; text-decoration-color: var(--g-accent); }
   .g-ck > .g-say-q { flex: none; width: 28px; height: 28px; margin: 0 8px; border-radius: 8px; border: 2px dashed var(--g-ink-2); display: grid; place-items: center; font: 900 15px var(--g-display); color: var(--g-ink-2); }
+  .g-say-art { flex: none; font-size: 22px; line-height: 1; }
+  /* A task not found yet: a sealed note, slightly askew, with a SECRET stamp. */
+  .g-secret { position: relative; display: flex; align-items: center; gap: 14px; margin-block: 12px; padding: 14px 16px; border-radius: 16px; border: 2px dashed var(--g-accent); background: var(--g-sunk); transform: rotate(-0.8deg); }
+  .g-secret:nth-child(even) { transform: rotate(0.8deg); }
+  .g-secret-art { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--g-ground); box-shadow: inset 0 0 0 2px var(--g-line); filter: blur(1.5px) grayscale(.4); }
+  .g-secret-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .g-secret-body strong { font: 700 17px/1.25 var(--g-display); }
+  .g-secret-stamp { align-self: flex-start; padding: 2px 7px; border: 2px solid var(--g-accent-ink); border-radius: 4px; color: var(--g-accent-ink); font: 900 10.5px/1.2 var(--g-ui); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-4deg); }
+  .g-secret a { color: var(--g-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .g-cks:has(> .g-secret) { border-top: 0; }
   .g-say-hidden a { color: var(--g-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
   .g-notes { display: flex; flex-direction: column; gap: 10px; margin-block: 14px; }
   .g-note { display: flex; align-items: flex-start; gap: 14px; padding: 16px 12px 16px 16px; border-radius: 20px; background: var(--g-sunk); }

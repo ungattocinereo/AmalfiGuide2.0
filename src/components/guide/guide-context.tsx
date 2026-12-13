@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { BOOKING_LEMONS, FOLLOW_LEMONS, GREG_SAYS_LEMONS, PLANS } from "@/data/guide-meta";
+import { BOOKING_LEMONS, DAILY_EXTRA, FOLLOW_LEMONS, GREG_SAYS_LEMONS, PLANS } from "@/data/guide-meta";
 import { bestFriend, dailyQuest, planComplete } from "@/lib/guide/game";
 import { guideStore, useGuideState, useRomeNow, type GuideState } from "@/lib/guide/store";
 import { isColdSea, sunTimes, type RomeNow, type SunTimes } from "@/lib/guide/time";
@@ -96,11 +96,11 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
             let lemons = 1;
             if (quest && !quest.done && quest.place.id === id) {
                 guideStore.setBonus(now.date, id);
-                lemons = 2;
+                lemons += DAILY_EXTRA;
             }
             const done = guideStore.get().done;
             const stamp = PLANS.find((plan, i) => !wasComplete[i] && planComplete(plan, done));
-            toast(stamp ? t("guide.game.stamp", { x: t(`guide.plan.${stamp.key}`) }) : t("guide.game.plus", { n: lemons }));
+            toast(stamp ? t("guide.game.plusStamp", { n: lemons, x: t(`guide.plan.${stamp.key}`) }) : t("guide.game.plus", { n: lemons }));
         },
         [all, now, t, toast],
     );

@@ -78,10 +78,21 @@ export const PACK = ["water", "cash", "shoes", "sun", "swim", "times"] as const;
 
 /**
  * Lemons needed for each rank: Tourist with a wheelie suitcase, Guest, Neighbour,
- * One of us, Local, Lemon baron. Above them all is Grisha's best friend, which
- * takes every one of GREG_SAYS, not a number of lemons.
+ * One of us, Local, Lemon baron. Ranks from Neighbour up each open one of REWARDS,
+ * so the meter has a single goal. Grisha's best friend is not a rank: it takes
+ * every one of GREG_SAYS, not a number of lemons, and shows next to the rank.
  */
 export const RANKS = [0, 3, 6, 10, 15, 22];
+
+/**
+ * The price list the guest sees, kept to 1, 2, 5 and 10:
+ * a place 1, the place of the day 2 (1 more), each of GREG_SAYS 2, each followed page 2,
+ * a walk with Greg 5, a photo shoot 10.
+ */
+export const DAILY_EXTRA = 1;
+
+/** The place of the day is picked only within walking distance. */
+export const DAILY_AREAS: Area[] = ["atrani", "amalfi"];
 
 /**
  * "Grisha says": small things to do in Atrani, ticked off on the guest's word.
@@ -117,20 +128,21 @@ export const FOLLOW = [
     { id: "instagram", url: "https://www.instagram.com/amalfi.day" },
     { id: "facebook", url: "https://www.facebook.com/amalfi.day/" },
 ] as const;
-export const FOLLOW_LEMONS = 3;
+export const FOLLOW_LEMONS = 2;
 
 /** Greg's series of phone and desktop wallpapers. Empty until he sends the link. */
 export const WALLPAPERS_URL = "";
 
 /**
- * What lemons are for. `at` is a number of lemons, or "gold" for the golden lemon.
+ * What lemons are for. `at` is a number of lemons, always one of RANKS, or "gold" for the golden lemon.
  * A recipe opens in the guide; its text is under guide.recipe.{key} (Greg to review).
  * The golden lemon is collected from Greg in person: the guest shows him the screen.
+ * It brings a discount on a future stay, free luggage storage and a souvenir from Greg.
  */
 export const REWARDS: { key: string; at: number | "gold"; kind: "recipe" | "link" | "gold" }[] = [
     { key: "limoncello", at: 6, kind: "recipe" },
     { key: "masaniello", at: 10, kind: "recipe" },
-    { key: "acquapazza", at: 14, kind: "recipe" },
+    { key: "acquapazza", at: 15, kind: "recipe" },
     { key: "wallpapers", at: 22, kind: "link" },
     { key: "gold", at: "gold", kind: "gold" },
 ];
