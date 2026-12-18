@@ -27,7 +27,7 @@ function initialValues(service: ServiceKey, plan?: string): Record<string, strin
 type Status = "idle" | "sending" | "sent" | "error";
 
 function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () => void }) {
-    const { t, toast } = useGuide();
+    const { t, toast, booked } = useGuide();
     const locale = useLocale();
     const service = SERVICES[request.service];
     const [values, setValues] = useState(() => initialValues(request.service, request.plan));
@@ -107,6 +107,7 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
                 body: JSON.stringify(body),
             });
             setStatus(response.ok ? "sent" : "error");
+            if (response.ok) booked(request.service);
         } catch {
             setStatus("error");
         }

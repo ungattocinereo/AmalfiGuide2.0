@@ -60,7 +60,7 @@ export function PlacesScreen() {
                             </div>
                             <div className="g-rows">
                                 {visible[i].map((place) => (
-                                    <PlaceRow key={place.id} place={place} />
+                                    <PlaceRow key={place.id} place={place} large />
                                 ))}
                             </div>
                         </section>

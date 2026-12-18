@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AREA_NAME } from "@/data/guide-meta";
 import { useRouter } from "@/i18n/navigation";
 import type { PlaceLink } from "@/lib/guide/data";
@@ -10,6 +10,7 @@ import { hoursInfo } from "@/lib/guide/hours";
 import { hhmm } from "@/lib/guide/time";
 import type { GuidePlace } from "@/lib/guide/types";
 import { routeAssets } from "@/lib/place-routes";
+import { GregNotes } from "./game-bits";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
 import { PlaceName, PlaceRow, SaveButton } from "./place-bits";
@@ -46,10 +47,23 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
     const long = paragraphs.length > 3;
     const route = place.route ? routeAssets.find((r) => r.slug === place.route) : undefined;
 
-    const back = () => {
+    const back = useCallback(() => {
         if (window.history.length > 1) router.back();
         else router.push("/places");
-    };
+    }, [router]);
+
+    // Escape closes the page like the close button, unless a dialog on top of it takes the key
+    // or the guest is typing.
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key !== "Escape" || event.defaultPrevented) return;
+            if (document.querySelector('[aria-modal="true"]:not([aria-hidden="true"])')) return;
+            if ((event.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]")) return;
+            back();
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [back]);
     const share = () => {
         const done = () => toast(t("placeDetails.linkCopied"));
         if (navigator.share) navigator.share({ title: place.name, url: window.location.href }).catch(() => {});
@@ -109,6 +123,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                         </div>
                     </aside>
                 ) : null}
+                <GregNotes place={place} />
                 <div className="g-prose">
                     {(long && !expanded ? paragraphs.slice(0, 2) : paragraphs).map((html, i) => (
                         <p key={i} dangerouslySetInnerHTML={{ __html: html }} />
@@ -141,6 +156,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                     </>
                 ) : null}
             </div>
+            <button type="button" className="g-round g-d-close" aria-label={t("placeDetails.close")} title={t("placeDetails.close")} onClick={back}><Icon name="close" /></button>
             <div className="g-d-bar">
                 {place.maps ? (
                     <a className="g-btn g-btn-main" href={place.maps} target="_blank" rel="noopener noreferrer">

@@ -2,14 +2,15 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
+// The site serves only the small og card. Full-size art and the cards for posting live in originals/, outside git.
 const imageDir = path.join(root, "public", "images", "social");
-const sourceDir = path.join(root, "assets", "social");
+const sourceDir = path.join(root, "originals", "social");
 const logoPath = path.join(root, "public", "images", "guide-logo.svg");
 
 const cards = [
   {
     source: "amalfi-social-og-art-v2.png",
-    output: "amalfi-social-og-v2.png",
+    output: "amalfi-social-og-v2.jpg",
     width: 1200,
     height: 630,
     logo: { left: 62, top: 44, width: 142 },
@@ -73,13 +74,17 @@ for (const card of cards) {
     .png()
     .toBuffer();
 
-  await sharp(path.join(sourceDir, card.source))
+  const picture = sharp(path.join(sourceDir, card.source))
     .resize(card.width, card.height, { fit: "cover", position: "centre" })
     .composite([
       { input: logo, left: card.logo.left, top: card.logo.top },
       { input: overlaySvg(card), left: 0, top: 0 },
     ])
-    .flatten({ background: "#1A0A00" })
-    .png({ compressionLevel: 9, adaptiveFiltering: true })
-    .toFile(path.join(imageDir, card.output));
+    .flatten({ background: "#1A0A00" });
+
+  if (card.output.endsWith(".jpg")) {
+    await picture.jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(imageDir, card.output));
+  } else {
+    await picture.png({ compressionLevel: 9, adaptiveFiltering: true }).toFile(path.join(sourceDir, card.output));
+  }
 }

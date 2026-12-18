@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AREA_NAME, PLANS, RANKS, SERVICES, type DayPlan } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
-import { lemonCount, planComplete, planProgress, rankOf } from "@/lib/guide/game";
+import { bestFriend, lemonCount, planComplete, planProgress, rankOf } from "@/lib/guide/game";
 import { hoursInfo, type HoursInfo } from "@/lib/guide/hours";
 import { hhmm } from "@/lib/guide/time";
 import type { GuidePlace, PlaceType, ServiceKey } from "@/lib/guide/types";
@@ -133,12 +133,15 @@ export function VisitTick({ place }: { place: GuidePlace }) {
     return <Tick on={on} label={`${t(on ? "guide.act.visited" : "guide.act.visit")}: ${place.name}`} onToggle={() => visit(place.id)} />;
 }
 
-/** A place in a list: a tall photo, the name with its icon, three lines, one line of facts. */
-export function PlaceRow({ place }: { place: GuidePlace }) {
+/**
+ * A place in a list: a tall photo, the name with its icon, three lines, one line of facts.
+ * `large` is for lists that turn into big cards on desktop, so the photo is loaded at that size.
+ */
+export function PlaceRow({ place, large }: { place: GuidePlace; large?: boolean }) {
     return (
         <article className="g-row">
             <Link className="g-row-link" href={placeHref(place)}>
-                <Photo place={place} sizes="108px" />
+                <Photo place={place} sizes={large ? "(min-width: 1100px) 400px, 108px" : "124px"} />
                 <span className="g-row-body">
                     <strong className="g-name"><PlaceName place={place} /></strong>
                     <span className="g-blurb">{place.blurb}</span>
@@ -184,22 +187,23 @@ export function PlacePill({ place }: { place: GuidePlace }) {
 /** Lemons, the current rank and how far the next one is. */
 export function Meter() {
     const { state, t } = useGuide();
-    const lemons = lemonCount(state.done, state.bonus);
+    const lemons = lemonCount(state);
     const rank = rankOf(lemons);
     const next = RANKS[rank + 1];
     const percent = next ? ((lemons - RANKS[rank]) / (next - RANKS[rank])) * 100 : 100;
+    const friend = bestFriend(state.says);
     return (
         <div className="g-meter">
             <div className="g-meter-top">
                 <Icon name="lemon" />
                 <strong>{t("guide.game.lemons", { n: lemons })}</strong>
-                <span>{t(`guide.game.rank${rank}`)}</span>
+                <span>{t(friend ? "guide.game.rankFriend" : `guide.game.rank${rank}`)}</span>
             </div>
             <div className="g-bar" role="img" aria-label={t("guide.game.lemons", { n: lemons })}>
                 <i style={{ width: `${percent}%` }} />
             </div>
             <p className="g-small g-muted">
-                {next ? t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) }) : t("guide.game.top")}
+                {next ? t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) }) : t(friend ? "guide.game.topFriend" : "guide.game.top")}
             </p>
         </div>
     );

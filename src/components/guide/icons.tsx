@@ -41,6 +41,7 @@ const SYMBOLS = {
     parking: <><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" /><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3" /></>,
     moto: <><circle cx="6" cy="16.5" r="2.5" /><circle cx="18" cy="16.5" r="2.5" /><path d="M8.5 16.5h7L14 9.5h-2.5M14 9.5l2.5-2M6 14l4-1 2 3.5" /></>,
     umbrella: <path d="M3.5 12a8.5 8.5 0 0 1 17 0zM12 12v7a2 2 0 0 1-4 0M12 3.5v-1" />,
+    camera: <><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z" /><circle cx="12" cy="12.8" r="3.3" /></>,
     book: <path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13" />,
 } satisfies Record<string, ReactNode>;
 
