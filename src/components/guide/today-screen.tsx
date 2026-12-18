@@ -182,7 +182,7 @@ function Sky({ minute, sun, entrance, onScrub }: SkyProps) {
             {/* The town stands in front of the sky and rises above the card; the sun passes behind it. */}
             <div className="g-sky-art">
                 <Image ref={markLoaded} onLoad={(event) => markLoaded(event.currentTarget)} className="g-day" src="/guide-v2/atrani.webp" alt="Atrani" fill sizes="(min-width: 900px) 400px, 70vw" priority draggable={false} />
-                <Image ref={markLoaded} onLoad={(event) => markLoaded(event.currentTarget)} className="g-night" src="/guide-v2/atrani-night.webp" alt="" fill sizes="(min-width: 900px) 400px, 70vw" draggable={false} />
+                <Image ref={markLoaded} onLoad={(event) => markLoaded(event.currentTarget)} className="g-night" src="/guide-v2/atrani-night-2.webp" alt="" fill sizes="(min-width: 900px) 400px, 70vw" draggable={false} />
             </div>
         </div>
     );
