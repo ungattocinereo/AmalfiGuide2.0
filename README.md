@@ -101,6 +101,21 @@ flowchart LR
 - Stage is **persistent** — always reflects the latest `main`
 - Production **only changes on explicit release**
 
+### Working in the cloud
+
+GitHub is the single source of truth: everything needed to build and deploy the site is in this repository, so a Claude session in the cloud (or any computer) can do the work without the Mac.
+
+1. Start from `main` and create a branch (`feature/<name>` or a `claude/...` branch from a Claude session).
+2. Push the branch. **Deploy Dev** builds it and deploys a preview to `*.vercel.app`; the URL is in the run summary and, once a pull request is open, in a comment on that PR after each push.
+3. Merge the PR into `main`. **Deploy Stage** deploys the stage preview.
+4. Publish a GitHub Release from `main` to put it on `guide.amalfi.day`.
+
+What is **not** in git, on purpose:
+
+- `originals/` — full-size pictures and source files (only web versions in `public/` are committed).
+- `prototype/`, `reports/`, `research_notes/`, `.superpowers/`, `output/` — local notes and tool output.
+- `.env*` and `.vercel/` — secrets. Builds get their variables from the Vercel project (`vercel pull` in CI), and the workflows use the `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` repository secrets.
+
 ### Creating a Release
 
 ```bash

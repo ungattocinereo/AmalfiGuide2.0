@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalfi.Day — Hero Concept V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --fire: #F43600;
+    --fire-deep: #B82800;
+    --fire-glow: #FF6B3D;
+    --cream: #FDF6F0;
+    --cream-dark: #F5E6D8;
+    --ink: #1A0A00;
+    --ink-soft: #3D2415;
+    --white: #FFFFFF;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+  }
+
+  html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { overflow-x: hidden; background: var(--cream); }
+
+  /* =============================================
+     HERO
+     ============================================= */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 640px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  /* =============================================
+     LEFT PANEL — Dark editorial
+     ============================================= */
+  .panel-left {
+    position: relative;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(2rem, 4vw, 4rem);
+    padding-top: clamp(2.5rem, 5vh, 5rem);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  /* Subtle warm gradient overlay */
+  .panel-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 100%, rgba(244, 54, 0, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 100% 0%, rgba(244, 54, 0, 0.06) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Fine grain texture */
+  .panel-left::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* --- Top: Brand cluster --- */
+  .brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(-12px);
+    animation: fadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(244, 54, 0, 0.3);
+    flex-shrink: 0;
+  }
+
+  .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+  .brand-wordmark {
+    height: 28px;
+    opacity: 0.9;
+  }
+
+  .brand-wordmark img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
+  /* --- Center: Typography --- */
+  .copy {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 2rem 0;
+  }
+
+  .copy-kicker {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  }
+
+  .copy-kicker::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--fire);
+    display: block;
+    border-radius: 1px;
+  }
+
+  .copy h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    opacity: 0;
+    animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  }
+
+  .copy h1 .line { display: block; overflow: hidden; }
+
+  .copy h1 .accent {
+    color: var(--fire);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .copy h1 .thin {
+    font-weight: 400;
+    color: rgba(253, 246, 240, 0.6);
+  }
+
+  .copy-description {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: rgba(253, 246, 240, 0.55);
+    max-width: 380px;
+    margin-top: 1.5rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+  }
+
+  /* --- Bottom: Transport + CTA --- */
+  .bottom-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
+  }
+
+  /* Transport pills */
+  .transport {
+    display: flex;
+    gap: 8px;
+  }
+
+  .transport-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    text-decoration: none;
+    color: rgba(253, 246, 240, 0.65);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .transport-pill:hover {
+    background: rgba(244, 54, 0, 0.15);
+    border-color: rgba(244, 54, 0, 0.3);
+    color: var(--fire-glow);
+    transform: translateY(-2px);
+  }
+
+  .transport-pill svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  /* Scroll CTA */
+  .scroll-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(253, 246, 240, 0.35);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .scroll-cta-line {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(253,246,240,0.3));
+    animation: scrollPulse 2.5s ease-in-out infinite;
+  }
+
+  /* =============================================
+     RIGHT PANEL — Illustration showcase
+     ============================================= */
+  .panel-right {
+    position: relative;
+    background: var(--cream);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Soft warm radial */
+  .panel-right::before {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(ellipse at 40% 50%, rgba(244, 54, 0, 0.07) 0%, transparent 65%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Decorative circle behind illustration — proportional, can overflow panel */
+  .deco-circle {
+    position: absolute;
+    z-index: 1;
+    width: 50vw;
+    min-width: 600px;
+    max-width: 740px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 54, 0, 0.1);
+    bottom: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: circleRevealBottom 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+    pointer-events: none;
+  }
+
+  .deco-circle::after {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 54, 0, 0.05);
+  }
+
+  /* The watercolor illustration — uses min-width so it never shrinks, overflows panel instead */
+  .illustration {
+    position: relative;
+    z-index: 2;
+    width: 42vw;
+    min-width: 520px;
+    max-width: 640px;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+    animation: illustrationIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+    filter: drop-shadow(0 24px 48px rgba(26, 10, 0, 0.15)) drop-shadow(0 8px 16px rgba(26, 10, 0, 0.1));
+    margin-bottom: -2px; /* flush with bottom edge */
+  }
+
+  .illustration img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Orange accent dot */
+  .accent-dot {
+    position: absolute;
+    z-index: 3;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--fire);
+    bottom: 28%;
+    left: 10%;
+    opacity: 0;
+    animation: dotPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s forwards;
+    box-shadow: 0 0 20px rgba(244, 54, 0, 0.4);
+  }
+
+  .accent-dot:nth-child(4) {
+    width: 7px;
+    height: 7px;
+    bottom: 40%;
+    left: 6%;
+    animation-delay: 1.55s;
+    box-shadow: 0 0 12px rgba(244, 54, 0, 0.3);
+  }
+
+  /* Location badge floating on right */
+  .location-badge {
+    position: absolute;
+    z-index: 5;
+    bottom: 8%;
+    right: 8%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--white);
+    border-radius: 100px;
+    box-shadow: 0 8px 32px rgba(26, 10, 0, 0.08), 0 2px 8px rgba(26, 10, 0, 0.04);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translateX(20px);
+    animation: badgeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+  }
+
+  .location-badge svg {
+    width: 14px;
+    height: 14px;
+    color: var(--fire);
+    flex-shrink: 0;
+  }
+
+  /* Vertical text on far right */
+  .vertical-text {
+    position: absolute;
+    z-index: 5;
+    right: 2.5%;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-lr;
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(26, 10, 0, 0.15);
+    opacity: 0;
+    animation: fadeIn 0.6s ease 1.6s forwards;
+  }
+
+  /* =============================================
+     DIVIDER LINE between panels
+     ============================================= */
+  .divider {
+    position: absolute;
+    z-index: 10;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent 5%, rgba(244,54,0,0.15) 30%, rgba(244,54,0,0.15) 70%, transparent 95%);
+    opacity: 0;
+    animation: fadeIn 0.8s ease 0.8s forwards;
+  }
+
+  /* =============================================
+     ANIMATIONS
+     ============================================= */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes circleReveal {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  @keyframes circleRevealBottom {
+    from { opacity: 0; transform: translateX(-50%) scale(0.85); }
+    to   { opacity: 1; transform: translateX(-50%) scale(1); }
+  }
+
+  @keyframes illustrationIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes dotPop {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes badgeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 0.8; }
+  }
+
+  /* =============================================
+     TABLET (max-width: 1024px)
+     ============================================= */
+  @media (max-width: 1024px) {
+    .panel-left { padding: clamp(1.5rem, 3vw, 2.5rem); }
+    .copy h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+    .copy-description { font-size: 0.85rem; max-width: 320px; }
+    /* illustration keeps min-width, overflows and clips on tablet */
+    .transport-pill { padding: 7px 12px; font-size: 0.65rem; }
+    .transport-pill span { display: none; }
+    .scroll-cta { display: none; }
+  }
+
+  /* =============================================
+     MOBILE — Single column, stacked
+     ============================================= */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      min-height: 100dvh;
+    }
+
+    .divider { display: none; }
+
+    /* --- Right panel goes on top (illustration) --- */
+    .panel-right {
+      order: -1;
+      height: 42vh;
+      min-height: 280px;
+    }
+
+    .illustration { width: clamp(200px, 55vw, 300px); }
+    .deco-circle { width: 260px; height: 260px; }
+
+    .location-badge {
+      bottom: 10%;
+      right: 6%;
+      padding: 8px 14px;
+      font-size: 0.68rem;
+    }
+
+    .vertical-text { display: none; }
+    .accent-dot { display: none; }
+
+    /* --- Left panel below (copy) --- */
+    .panel-left {
+      padding: 1.5rem 1.5rem 1.2rem;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .brand {
+      margin-bottom: 1rem;
+    }
+
+    .brand-icon { width: 40px; height: 40px; border-radius: 11px; }
+    .brand-wordmark { height: 22px; }
+
+    .copy {
+      padding: 0;
+      flex: 0;
+    }
+
+    .copy-kicker { margin-bottom: 0.8rem; font-size: 0.6rem; }
+    .copy-kicker::before { width: 20px; }
+
+    .copy h1 {
+      font-size: clamp(1.8rem, 8vw, 2.6rem);
+    }
+
+    .copy-description {
+      font-size: 0.82rem;
+      margin-top: 1rem;
+      max-width: none;
+    }
+
+    .bottom-row {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    .transport { gap: 6px; }
+    .transport-pill { padding: 7px 12px; font-size: 0.62rem; gap: 5px; }
+    .transport-pill svg { width: 13px; height: 13px; }
+    .transport-pill span { display: inline; }
+
+    .scroll-cta { display: none; }
+  }
+
+  /* =============================================
+     SMALL MOBILE
+     ============================================= */
+  @media (max-width: 420px) {
+    .panel-right { height: 38vh; min-height: 240px; }
+    .illustration { width: clamp(180px, 50vw, 260px); }
+    .deco-circle { width: 220px; height: 220px; }
+    .panel-left { padding: 1.2rem 1.2rem 1rem; }
+    .brand-icon { width: 36px; height: 36px; border-radius: 10px; }
+    .brand-wordmark { height: 20px; }
+    .copy-kicker { font-size: 0.55rem; margin-bottom: 0.6rem; }
+    .copy h1 { font-size: clamp(1.6rem, 7.5vw, 2.2rem); }
+    .copy-description { font-size: 0.78rem; margin-top: 0.8rem; }
+    .transport-pill { padding: 6px 10px; font-size: 0.58rem; }
+    .location-badge { padding: 7px 12px; font-size: 0.62rem; bottom: 8%; right: 4%; }
+  }
+
+  /* =============================================
+     LARGE DESKTOP
+     ============================================= */
+  @media (min-width: 1500px) {
+    .panel-left { padding: 4rem 5rem; }
+    .copy h1 { font-size: 5.2rem; }
+    .copy-description { font-size: 1rem; max-width: 440px; }
+    .illustration { width: 42vw; min-width: 580px; max-width: 720px; }
+    .deco-circle { width: 50vw; min-width: 680px; max-width: 840px; }
+    .brand-icon { width: 56px; height: 56px; border-radius: 15px; }
+    .brand-wordmark { height: 32px; }
+  }
+
+  /* =============================================
+     CONTEXT SECTION
+     ============================================= */
+  .next-section {
+    height: 40vh;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+  <!-- Thin divider -->
+  <div class="divider"></div>
+
+  <!-- ===== LEFT PANEL ===== -->
+  <div class="panel-left">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="../public/images/icon-512x512.png" alt="Amalfi.Day">
+      </div>
+      <div class="brand-wordmark">
+        <img src="../public/images/guide-logo.svg" alt="guide. AMALFI.DAY">
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="copy">
+      <div class="copy-kicker">Curated local guide</div>
+      <h1>
+        <span class="line">Your</span>
+        <span class="line"><span class="accent">Amalfi</span></span>
+        <span class="line"><span class="thin">in your</span> Pocket</span>
+      </h1>
+      <p class="copy-description">
+        Ready-to-use ideas for walks, swims, moto rides, and food stops — with clear directions, offline maps, and simplified transport timings.
+      </p>
+    </div>
+
+    <!-- Bottom: Transport + scroll -->
+    <div class="bottom-row">
+      <div class="transport">
+        <a href="https://cnr.pw/bus" target="_blank" rel="noopener noreferrer" class="transport-pill">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/>
+            <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/>
+            <circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>
+          </svg>
+          <span>Bus</span>
+        </a>
+        <a href="https://cnr.pw/ferry" target="_blank" rel="noopener noreferrer" class="transport-pill">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/>
+            <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/>
+            <path d="M12 10v4"/><path d="M12 2v3"/>
+          </svg>
+          <span>Ferry</span>
+        </a>
+        <a href="https://cnr.pw/shuttle" target="_blank" rel="noopener noreferrer" class="transport-pill">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+          <span>Airport</span>
+        </a>
+      </div>
+      <div class="scroll-cta">
+        <div class="scroll-cta-line"></div>
+        Explore
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="panel-right">
+
+    <!-- Decorative circle -->
+    <div class="deco-circle"></div>
+
+    <!-- Accent dots -->
+    <div class="accent-dot"></div>
+    <div class="accent-dot"></div>
+
+    <!-- Watercolor illustration -->
+    <div class="illustration">
+      <img src="../public/images/hero.webp" alt="Watercolor illustration of Atrani, Amalfi Coast">
+    </div>
+
+    <!-- Location badge -->
+    <div class="location-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      Atrani, Amalfi Coast
+    </div>
+
+    <!-- Vertical text -->
+    <div class="vertical-text">Amalfi Coast, Italy</div>
+
+  </div>
+
+</section>
+
+<div class="next-section">
+  <p>Content continues below&hellip;</p>
+</div>
+
+</body>
+</html>
