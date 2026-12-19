@@ -1,30 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/components/language-context";
 
+function subscribe(onChange: () => void) {
+  window.addEventListener("online", onChange);
+  window.addEventListener("offline", onChange);
+  return () => {
+    window.removeEventListener("online", onChange);
+    window.removeEventListener("offline", onChange);
+  };
+}
+
+/**
+ * The server always renders "online": Node has a global `navigator` without `onLine`,
+ * so reading it there put the offline banner into the HTML.
+ */
 export function NetworkStatus() {
   const { t } = useLanguage();
-  const [online, setOnline] = useState(() => typeof navigator === "undefined" || navigator.onLine);
+  const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
   const [showRestored, setShowRestored] = useState(false);
-  const wasOffline = useRef(false);
 
   useEffect(() => {
+    let timer: number | undefined;
     const handleOffline = () => {
-      wasOffline.current = true;
+      window.clearTimeout(timer);
       setShowRestored(false);
-      setOnline(false);
     };
     const handleOnline = () => {
-      setOnline(true);
-      if (wasOffline.current) {
-        setShowRestored(true);
-        window.setTimeout(() => setShowRestored(false), 3200);
-      }
+      setShowRestored(true);
+      timer = window.setTimeout(() => setShowRestored(false), 3200);
     };
     window.addEventListener("offline", handleOffline);
     window.addEventListener("online", handleOnline);
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener("offline", handleOffline);
       window.removeEventListener("online", handleOnline);
     };

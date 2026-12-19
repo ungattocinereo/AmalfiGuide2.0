@@ -184,13 +184,13 @@
     },
     "game": {
       "lemons": "Citrons : {n}",
-      "how": "Un citron pour chaque lieu coché. Terminez une journée pour gagner son tampon.",
-      "rank0": "Invité",
-      "rank1": "Voisin",
-      "rank2": "Habitué",
-      "rank3": "Du coin",
+      "how": "Un citron par lieu coché, davantage pour ce que dit Greg et pour réserver avec lui.",
+      "rank0": "Touriste à valise à roulettes",
+      "rank1": "Invité",
+      "rank2": "Voisin",
+      "rank3": "Des nôtres",
       "next": "Encore {n} pour devenir {x}",
-      "top": "Vous connaissez la côte comme quelqu'un du coin.",
+      "top": "Maintenant, faites tout ce que dit Greg.",
       "quest": "Défi du jour",
       "questSub": "Cochez-le aujourd'hui pour un citron bonus.",
       "questDone": "Fait. Le citron bonus est à vous.",
@@ -198,9 +198,13 @@
       "stamp": "Tampon du jour : {x}",
       "day": "Jour {n} sur la côte",
       "stamps": "Tampons des journées",
-      "goldTitle": "Le citron d'or est à vous",
-      "goldSub": "Les quatre journées sont terminées.",
-      "goldClose": "Continuer"
+      "goldTitle": "Vous êtes le meilleur ami de Greg",
+      "goldSub": "Vous avez fait tout ce qu'il a dit. Montrez-lui cet écran et récupérez le citron d'or.",
+      "goldClose": "Continuer",
+      "rank4": "Local",
+      "rank5": "Baron du citron",
+      "rankFriend": "Meilleur ami de Greg",
+      "topFriend": "Atrani vous a adopté."
     },
     "act": {
       "visit": "Marquer visité",
@@ -267,7 +271,8 @@
       "ferry": "Ferry et bus",
       "tickets": "Billets et réservations",
       "porter": "Porteurs de bagages",
-      "exp": "Une expérience"
+      "exp": "Une expérience",
+      "photo": "Une séance photo avec Greg"
     },
     "svcDesc": {
       "walk": "Greg vous montre ses lieux en personne.",
@@ -276,7 +281,8 @@
       "ferry": "Horaires et aide pour choisir le trajet.",
       "tickets": "Une table, un concert, la visite d'une villa.",
       "porter": "Vos valises montées par les escaliers jusqu'à la porte.",
-      "exp": "Bateau, cours de cuisine, citronneraie."
+      "exp": "Bateau, cours de cuisine, citronneraie.",
+      "photo": "Greg vous photographie à Atrani. +10 citrons."
     },
     "req": {
       "when": "Quand",
@@ -305,7 +311,8 @@
       "sentSub": "Greg répondra à {x}.",
       "error": "Envoi impossible. Copiez le message et réessayez plus tard.",
       "privacy": "Votre contact n'est transmis qu'à Greg, pour répondre à cette demande.",
-      "done": "Terminé"
+      "done": "Terminé",
+      "where": "Où"
     },
     "opt": {
       "other": "Autre",
@@ -324,7 +331,10 @@
       "villa": "Une villa ou un musée",
       "history": "Histoire et villages",
       "hike": "Une randonnée",
-      "food": "Cuisine et vin"
+      "food": "Cuisine et vin",
+      "beach": "Plage d'Atrani",
+      "lanes": "Ruelles d'Atrani",
+      "terrace": "Sur une terrasse"
     },
     "ask": {
       "title": "Une réponse rapide du guide",
@@ -387,6 +397,73 @@
       "shuttlePaused": "Ne circule pas en ce moment : le transporteur annonce un retour prochain. Vérifié le {d}.",
       "shuttleWinter": "Horaires d'hiver, moins de départs. Vérifié le {d}.",
       "shuttleRunning": "Circule tous les jours. Vérifié le {d}."
+    },
+    "says": {
+      "title": "Greg a dit",
+      "sub": "Chacune se cache sur la page d'un lieu d'Atrani. Cochez sur l'honneur, {n} citrons chacune.",
+      "espresso": "Boire un espresso debout au comptoir",
+      "espressoHint": "Interdit de s'asseoir. On paie, on boit, on part, comme tout le monde.",
+      "buongiorno": "Dire « Buongiorno » à trois grands-mères",
+      "buongiornoHint": "Avant 10 h, sur la piazza.",
+      "steps": "Compter les marches jusqu'à la plage",
+      "stepsHint": "Envoyez le nombre à Greg. Il n'a pas la réponse, mais il fera semblant.",
+      "cat": "Trouver un chat d'Atrani et le photographier",
+      "catHint": "Il dort quelque part. Il dort toujours.",
+      "lemon": "Apporter un citron à Greg",
+      "lemonHint": "N'importe lequel. Un citron local vaut plus de respect.",
+      "swim": "Entrer dans la mer",
+      "swimHint": "En décembre aussi. Jusqu'aux genoux, ça compte.",
+      "lane": "Se perdre dans les ruelles d'Atrani",
+      "laneHint": "Et retrouver la piazza sans carte.",
+      "hidden": "Une consigne secrète de Greg",
+      "lookIn": "Cachée sur la page de",
+      "noteFor": "Les citrons de Greg (+{n}) pour :"
+    },
+    "reward": {
+      "title": "À quoi servent les citrons",
+      "limoncello": "Le limoncello de Greg à la vodka",
+      "gold": "Le citron d'or, un départ tardif et une remise sur votre prochain séjour",
+      "got": "À vous. Montrez cet écran à Greg.",
+      "at": "À {n} citrons",
+      "atGold": "Pour le meilleur ami de Greg",
+      "how": "Réservez avec Greg depuis le guide pour un gros bonus.",
+      "photo": "Séance photo : +10 citrons",
+      "walk": "Balade avec Greg : +5 citrons",
+      "booked": "Réservé, les citrons sont à vous",
+      "masaniello": "Spaghetti alla Masaniello",
+      "acquapazza": "Poisson à l'acqua pazza",
+      "wallpapers": "Les fonds d'écran de Greg pour téléphone et ordinateur",
+      "gotRecipe": "Débloqué. Touchez pour ouvrir la recette.",
+      "gotLink": "Débloqué. Touchez pour télécharger.",
+      "gotSoon": "Débloqué. Le lien arrive bientôt."
+    },
+    "recipe": {
+      "limoncello": {
+        "serves": "Environ 1,5 litre. Deux semaines, surtout d'attente.",
+        "ingredients": "8 citrons non traités, d'Amalfi si possible|1 l de vodka|500 g de sucre|500 ml d'eau",
+        "steps": "Prélevez seulement le zeste jaune, sans le blanc : il rend amer.|Mettez les zestes dans un bocal avec la vodka, fermez et laissez 7 jours à l'obscurité. Secouez une fois par jour.|Faites bouillir l'eau avec le sucre jusqu'à dissolution, puis laissez refroidir le sirop.|Filtrez la vodka et mélangez-la au sirop.|Mettez en bouteille, laissez reposer une semaine de plus, gardez au congélateur et servez glacé."
+      },
+      "masaniello": {
+        "serves": "Pour 2. 20 minutes.",
+        "ingredients": "200 g de spaghetti|4 filets d'anchois à l'huile|10 olives noires, de Gaeta si possible|1 c. à soupe de câpres rincées|10 tomates cerises|1 gousse d'ail|Huile d'olive, persil, un peu de piment",
+        "steps": "Salez peu l'eau des pâtes : anchois et câpres sont déjà salés.|Chauffez l'ail dans l'huile, ajoutez les anchois et laissez-les fondre.|Ajoutez olives, câpres et tomates coupées en deux. Cuisez 5 minutes.|Égouttez les spaghetti al dente et faites-les sauter dans la poêle avec un peu de leur eau.|Finissez avec du persil et un filet d'huile crue."
+      },
+      "acquapazza": {
+        "serves": "Pour 2. 30 minutes.",
+        "ingredients": "1 poisson entier de 600-800 g, daurade ou bar, vidé|12 tomates cerises|2 gousses d'ail|Un verre d'eau|Huile d'olive, persil, piment, sel|Du pain pour la sauce",
+        "steps": "Chauffez l'ail et le piment dans l'huile dans une grande poêle.|Ajoutez les tomates coupées en deux et cuisez 3 minutes.|Posez le poisson, versez de l'eau jusqu'à mi-hauteur et salez.|Couvrez et laissez frémir 15-20 minutes en arrosant le poisson de bouillon.|Persil, et à table avec du pain. Le bouillon est le meilleur."
+      }
+    },
+    "follow": {
+      "title": "Suivez Greg",
+      "sub": "Suivez les pages de Greg et gagnez {n} citrons pour chacune.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    },
+    "lemons": {
+      "title": "Citrons",
+      "sub": "Le jeu de Greg pour ses hôtes. Récoltez des citrons, débloquez ses recettes, devenez son meilleur ami.",
+      "open": "Jeu des citrons"
     }
   }
 }

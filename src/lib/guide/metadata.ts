@@ -4,7 +4,7 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL, getLocaleUrl } from "@/lib/site-config";
 
 /** Paths of the guide's tab pages besides the home page. */
-export const TAB_PATHS = ["/places", "/info", "/list", "/greg", "/days"] as const;
+export const TAB_PATHS = ["/places", "/info", "/list", "/greg", "/days", "/lemons"] as const;
 
 /** Title, canonical URL and language alternates for a tab page. */
 export async function tabMetadata(locale: string, path: (typeof TAB_PATHS)[number], titleKey: string): Promise<Metadata> {

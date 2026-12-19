@@ -184,13 +184,13 @@
     },
     "game": {
       "lemons": "Limones: {n}",
-      "how": "Un limón por cada lugar marcado. Completa un día para ganar su sello.",
-      "rank0": "Huésped",
-      "rank1": "Vecino",
-      "rank2": "De casa",
-      "rank3": "Del lugar",
+      "how": "Un limón por cada lugar marcado, más por lo que dice Greg y por reservar con él.",
+      "rank0": "Turista con maleta de ruedas",
+      "rank1": "Huésped",
+      "rank2": "Vecino",
+      "rank3": "Uno de los nuestros",
       "next": "{n} más para ser {x}",
-      "top": "Conoces la costa como alguien de aquí.",
+      "top": "Ahora haz todo lo que dice Greg.",
       "quest": "Reto de hoy",
       "questSub": "Márcalo hoy y gana un limón extra.",
       "questDone": "Hecho. El limón extra es tuyo.",
@@ -198,9 +198,13 @@
       "stamp": "Sello del día: {x}",
       "day": "Día {n} en la costa",
       "stamps": "Sellos de los días",
-      "goldTitle": "El limón de oro es tuyo",
-      "goldSub": "Los cuatro días están completados.",
-      "goldClose": "Continuar"
+      "goldTitle": "Eres el mejor amigo de Greg",
+      "goldSub": "Hiciste todo lo que dijo. Enséñale esta pantalla y recoge el limón de oro.",
+      "goldClose": "Seguir",
+      "rank4": "Local",
+      "rank5": "Barón del limón",
+      "rankFriend": "Mejor amigo de Greg",
+      "topFriend": "Atrani te ha adoptado."
     },
     "act": {
       "visit": "Marcar visitado",
@@ -267,7 +271,8 @@
       "ferry": "Ferry y autobús",
       "tickets": "Entradas y reservas",
       "porter": "Porteadores de equipaje",
-      "exp": "Una experiencia"
+      "exp": "Una experiencia",
+      "photo": "Una sesión de fotos con Greg"
     },
     "svcDesc": {
       "walk": "Greg te enseña sus lugares en persona.",
@@ -276,7 +281,8 @@
       "ferry": "Horarios y ayuda para elegir la ruta.",
       "tickets": "Una mesa, un concierto, la visita a una villa.",
       "porter": "Las maletas subidas por las escaleras hasta tu puerta.",
-      "exp": "Barco, clase de cocina, limonar."
+      "exp": "Barco, clase de cocina, limonar.",
+      "photo": "Greg te fotografía en Atrani. +10 limones."
     },
     "req": {
       "when": "Cuándo",
@@ -305,7 +311,8 @@
       "sentSub": "Greg responderá a {x}.",
       "error": "No se pudo enviar. Copia el mensaje e inténtalo más tarde.",
       "privacy": "Tu contacto llega solo a Greg, para responder a esta solicitud.",
-      "done": "Hecho"
+      "done": "Hecho",
+      "where": "Dónde"
     },
     "opt": {
       "other": "Otro",
@@ -324,7 +331,10 @@
       "villa": "Una villa o un museo",
       "history": "Historia y pueblos",
       "hike": "Una ruta a pie",
-      "food": "Comida y vino"
+      "food": "Comida y vino",
+      "beach": "Playa de Atrani",
+      "lanes": "Callejones de Atrani",
+      "terrace": "En una terraza"
     },
     "ask": {
       "title": "Una respuesta rápida de la guía",
@@ -387,6 +397,73 @@
       "shuttlePaused": "Ahora no funciona: el operador anuncia que los viajes volverán pronto. Comprobado el {d}.",
       "shuttleWinter": "Horario de invierno, menos viajes. Comprobado el {d}.",
       "shuttleRunning": "Funciona a diario. Comprobado el {d}."
+    },
+    "says": {
+      "title": "Greg dice",
+      "sub": "Cada una se esconde en la página de un lugar de Atrani. Márcala bajo palabra de honor, {n} limones cada una.",
+      "espresso": "Tomar un espresso de pie en la barra",
+      "espressoHint": "Prohibido sentarse. Pagas, bebes y te vas, como todos.",
+      "buongiorno": "Decir \"Buongiorno\" a tres abuelas",
+      "buongiornoHint": "Antes de las 10, en la plaza.",
+      "steps": "Contar los escalones hasta la playa",
+      "stepsHint": "Escríbele el número a Greg. No tiene la respuesta, pero fingirá.",
+      "cat": "Encontrar un gato de Atrani y fotografiarlo",
+      "catHint": "Duerme en algún sitio. Siempre duerme.",
+      "lemon": "Llevarle un limón a Greg",
+      "lemonHint": "Cualquiera. Uno local da más respeto.",
+      "swim": "Entrar al mar",
+      "swimHint": "También en diciembre. Hasta las rodillas cuenta.",
+      "lane": "Perderse en los callejones de Atrani",
+      "laneHint": "Y volver a la plaza sin mapa.",
+      "hidden": "Una instrucción secreta de Greg",
+      "lookIn": "Escondida en la página de",
+      "noteFor": "Limones de Greg (+{n}) por:"
+    },
+    "reward": {
+      "title": "Para qué sirven los limones",
+      "limoncello": "El limoncello de Greg con vodka",
+      "gold": "El limón de oro, salida tardía y un descuento en tu próxima estancia",
+      "got": "Tuyo. Enséñale esta pantalla a Greg.",
+      "at": "Con {n} limones",
+      "atGold": "Para el mejor amigo de Greg",
+      "how": "Reserva con Greg desde la guía y gana un gran bonus.",
+      "photo": "Sesión de fotos: +10 limones",
+      "walk": "Paseo con Greg: +5 limones",
+      "booked": "Reservado, los limones son tuyos",
+      "masaniello": "Espaguetis alla Masaniello",
+      "acquapazza": "Pescado en acqua pazza",
+      "wallpapers": "Los fondos de pantalla de Greg para móvil y ordenador",
+      "gotRecipe": "Desbloqueado. Toca para abrir la receta.",
+      "gotLink": "Desbloqueado. Toca para descargar.",
+      "gotSoon": "Desbloqueado. El enlace llega pronto."
+    },
+    "recipe": {
+      "limoncello": {
+        "serves": "Unos 1,5 litros. Dos semanas, casi todo espera.",
+        "ingredients": "8 limones sin tratar, de Amalfi si puedes|1 l de vodka|500 g de azúcar|500 ml de agua",
+        "steps": "Pela solo la piel amarilla, sin la parte blanca: amarga.|Pon la piel en un tarro con el vodka, ciérralo y déjalo a oscuras 7 días. Agítalo una vez al día.|Hierve el agua con el azúcar hasta que se disuelva y deja enfriar el almíbar.|Cuela el vodka y mézclalo con el almíbar.|Embotella, deja reposar otra semana, guárdalo en el congelador y sírvelo helado."
+      },
+      "masaniello": {
+        "serves": "Para 2. 20 minutos.",
+        "ingredients": "200 g de espaguetis|4 filetes de anchoa en aceite|10 aceitunas negras, de Gaeta si puedes|1 cucharada de alcaparras enjuagadas|10 tomates cherry|1 diente de ajo|Aceite de oliva, perejil, un poco de guindilla",
+        "steps": "Sala poco el agua de la pasta: anchoas y alcaparras ya son saladas.|Calienta el ajo en aceite, añade las anchoas y deja que se deshagan.|Añade aceitunas, alcaparras y los tomates por la mitad. Cocina 5 minutos.|Escurre los espaguetis al dente y saltéalos en la sartén con un poco de su agua.|Termina con perejil y un hilo de aceite crudo."
+      },
+      "acquapazza": {
+        "serves": "Para 2. 30 minutos.",
+        "ingredients": "1 pescado entero de 600-800 g, dorada o lubina, limpio|12 tomates cherry|2 dientes de ajo|Un vaso de agua|Aceite de oliva, perejil, guindilla, sal|Pan para mojar",
+        "steps": "Calienta el ajo y la guindilla en aceite en una sartén ancha.|Añade los tomates por la mitad y cocina 3 minutos.|Pon el pescado, echa agua hasta la mitad de su altura y sala.|Tapa y cuece a fuego lento 15-20 minutos, regando el pescado con el caldo.|Perejil y a la mesa con pan. El caldo es lo mejor."
+      }
+    },
+    "follow": {
+      "title": "Sigue a Greg",
+      "sub": "Sigue las páginas de Greg y gana {n} limones por cada una.",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    },
+    "lemons": {
+      "title": "Limones",
+      "sub": "El juego de Greg para sus huéspedes. Junta limones, desbloquea sus recetas, hazte su mejor amigo.",
+      "open": "Juego de los limones"
     }
   }
 }

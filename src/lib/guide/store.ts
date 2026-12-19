@@ -14,6 +14,14 @@ export type GuideState = {
     days: string[];
     /** today's packing ticks; another date means the list has reset */
     pack: { date: string; items: string[] };
+    /** "Grisha says" ids the guest has done */
+    says: ReadonlySet<string>;
+    /** "Grisha says" ids the guest has found on a place page */
+    found: ReadonlySet<string>;
+    /** service -> date (YYYY-MM-DD) of the first request sent for it */
+    booked: Record<string, string>;
+    /** social pages of Greg the guest followed */
+    follow: ReadonlySet<string>;
 };
 
 const KEY = {
@@ -22,9 +30,13 @@ const KEY = {
     bonus: "amalfi.bonus",
     days: "amalfi.days",
     pack: "amalfi.pack",
+    says: "amalfi.says",
+    found: "amalfi.found",
+    booked: "amalfi.booked",
+    follow: "amalfi.follow",
 } as const;
 
-const EMPTY: GuideState = { saved: new Set(), done: new Set(), bonus: {}, days: [], pack: { date: "", items: [] } };
+const EMPTY: GuideState = { saved: new Set(), done: new Set(), bonus: {}, days: [], pack: { date: "", items: [] }, says: new Set(), found: new Set(), booked: {}, follow: new Set() };
 
 function load<T>(key: string, fallback: T): T {
     try {
@@ -54,6 +66,10 @@ function current(): GuideState {
             bonus: load<Record<string, string>>(KEY.bonus, {}),
             days: load<string[]>(KEY.days, []),
             pack: load(KEY.pack, EMPTY.pack),
+            says: new Set(load<string[]>(KEY.says, [])),
+            found: new Set(load<string[]>(KEY.found, [])),
+            booked: load<Record<string, string>>(KEY.booked, {}),
+            follow: new Set(load<string[]>(KEY.follow, [])),
         };
     }
     return state;
@@ -66,6 +82,10 @@ function update(patch: Partial<GuideState>) {
     if (patch.bonus) save(KEY.bonus, patch.bonus);
     if (patch.days) save(KEY.days, patch.days);
     if (patch.pack) save(KEY.pack, patch.pack);
+    if (patch.says) save(KEY.says, [...patch.says]);
+    if (patch.found) save(KEY.found, [...patch.found]);
+    if (patch.booked) save(KEY.booked, patch.booked);
+    if (patch.follow) save(KEY.follow, [...patch.follow]);
     for (const listener of listeners) listener();
 }
 
@@ -115,6 +135,30 @@ export const guideStore = {
     },
     addDay(date: string) {
         if (!current().days.includes(date)) update({ days: [...current().days, date] });
+    },
+    /** Returns true when the id is now done. */
+    toggleSays(id: string): boolean {
+        const says = toggled(current().says, id);
+        update({ says });
+        return says.has(id);
+    },
+    /** Returns true the first time a note is found. */
+    setFound(id: string): boolean {
+        if (current().found.has(id)) return false;
+        update({ found: new Set([...current().found, id]) });
+        return true;
+    },
+    /** Returns true the first time a service is booked. */
+    setBooked(service: string, date: string): boolean {
+        if (current().booked[service]) return false;
+        update({ booked: { ...current().booked, [service]: date } });
+        return true;
+    },
+    /** Returns true the first time a page is followed. */
+    setFollow(id: string): boolean {
+        if (current().follow.has(id)) return false;
+        update({ follow: new Set([...current().follow, id]) });
+        return true;
     },
     togglePack(date: string, item: string) {
         const pack = current().pack;

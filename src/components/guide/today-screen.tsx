@@ -19,27 +19,22 @@ const SCRUB_MIN = 300;
 const SCRUB_MAX = 1410;
 const DAY_END = 1380; // after 23:00 the plan is for tomorrow
 
-/* The sun's path: a quadratic curve from the left horizon to the right one.
-   Its x runs evenly with time, so a finger dragged across the sky stays over the sun. */
+/* The sun's path: half a circle whose ends hang a little above the horizon line.
+   The sun goes round it at an even pace, so the share of the day is also the share of the arc. */
 const HORIZON = 175;
-const ARC = `M24 ${HORIZON} Q180 -115 336 ${HORIZON}`;
-const arcAt = (u: number): [number, number] => [
-    24 + 312 * u,
-    (1 - u) * (1 - u) * HORIZON + 2 * (1 - u) * u * -115 + u * u * HORIZON,
+const ARC_R = 142;
+const ARC_Y = 161;
+const ARC = `M${180 - ARC_R} ${ARC_Y} A${ARC_R} ${ARC_R} 0 0 1 ${180 + ARC_R} ${ARC_Y}`;
+const arcAt = (u: number): [number, number] => [180 - ARC_R * Math.cos(Math.PI * u), ARC_Y - ARC_R * Math.sin(Math.PI * u)];
+
+/** Clouds as groups of soft puffs: [cx, cy, rx, ry]. */
+const CLOUDS: [number, number, number, number][][] = [
+    [[44, 62, 40, 9], [66, 54, 26, 10], [30, 55, 18, 7]],
+    [[306, 88, 46, 9], [286, 80, 24, 9], [324, 79, 22, 8]],
+    [[112, 24, 34, 6], [132, 19, 20, 6]],
+    [[262, 30, 38, 7], [246, 24, 20, 6]],
+    [[22, 128, 34, 6], [346, 138, 32, 6]],
 ];
-const ARC_STEPS = 200;
-const ARC_LENGTHS = (() => {
-    const lengths = [0];
-    let previous = arcAt(0);
-    for (let i = 1; i <= ARC_STEPS; i++) {
-        const point = arcAt(i / ARC_STEPS);
-        lengths.push(lengths[i - 1] + Math.hypot(point[0] - previous[0], point[1] - previous[1]));
-        previous = point;
-    }
-    return lengths;
-})();
-/** How much of the arc's length lies before the point at `u`, 0 to 1. */
-const arcShare = (u: number) => ARC_LENGTHS[Math.round(u * ARC_STEPS)] / ARC_LENGTHS[ARC_STEPS];
 
 const STARS: [number, number][] = [[40, 22], [78, 58], [112, 16], [150, 44], [205, 14], [238, 50], [262, 22], [318, 76], [334, 30], [20, 96], [64, 130], [300, 124]];
 
@@ -160,14 +155,35 @@ function Sky({ minute, sun, entrance, onScrub }: SkyProps) {
             onPointerCancel={endDrag}
         >
             <svg viewBox="0 0 360 210" role="img" aria-label={sun ? `${t("contextWidget.sunset")} ${hhmm(sun.set)}` : t("contextWidget.sunset")}>
+                <defs>
+                    <radialGradient id="g-puff">
+                        <stop offset="0" stopColor="var(--g-sky-cloud)" />
+                        <stop offset="0.45" stopColor="var(--g-sky-cloud)" stopOpacity="0.55" />
+                        <stop offset="1" stopColor="var(--g-sky-cloud)" stopOpacity="0" />
+                    </radialGradient>
+                    <radialGradient id="g-glow">
+                        <stop offset="0" stopColor="var(--g-sun)" stopOpacity="0.5" />
+                        <stop offset="1" stopColor="var(--g-sun)" stopOpacity="0" />
+                    </radialGradient>
+                </defs>
+                <circle className="g-halo" r="62" cx={x} cy={y} fill="url(#g-glow)" style={{ opacity: up ? 1 : 0 }} />
                 <g className="g-stars">
                     {STARS.map(([cx, cy], i) => (
                         <circle key={i} cx={cx} cy={cy} r={i % 3 ? 1 : 1.6} />
                     ))}
                 </g>
                 <path className="g-moon" d="M306 34a13 13 0 1 0 13 16 10.5 10.5 0 0 1-13-16z" />
+                <g className="g-clouds" fill="url(#g-puff)">
+                    {CLOUDS.map((puffs, i) => (
+                        <g key={i}>
+                            {puffs.map(([cx, cy, rx, ry]) => (
+                                <ellipse key={cx} cx={cx} cy={cy} rx={rx} ry={ry} />
+                            ))}
+                        </g>
+                    ))}
+                </g>
                 <path className="g-arc-base" d={ARC} />
-                <path className="g-arc-done" d={ARC} pathLength={100} strokeDasharray={`${arcShare(share) * 100} 100`} style={{ opacity: up ? 1 : 0.3 }} />
+                <path className="g-arc-done" d={ARC} pathLength={100} strokeDasharray={`${share * 100} 100`} style={{ opacity: up ? 1 : 0.3 }} />
                 <line className="g-horizon" x1="0" y1={HORIZON} x2="360" y2={HORIZON} />
                 {sun ? (
                     <>

@@ -76,8 +76,64 @@ export const ESSENTIALS = ["castiglione", "magdalene", "ziro", "duomo", "belvede
 /** Draft packing list, reset every morning. */
 export const PACK = ["water", "cash", "shoes", "sun", "swim", "times"] as const;
 
-/** Lemons needed for each rank: Guest, Neighbour, Regular, Local. */
-export const RANKS = [0, 5, 12, 20];
+/**
+ * Lemons needed for each rank: Tourist with a wheelie suitcase, Guest, Neighbour,
+ * One of us, Local, Lemon baron. Above them all is Grisha's best friend, which
+ * takes every one of GREG_SAYS, not a number of lemons.
+ */
+export const RANKS = [0, 3, 6, 10, 15, 22];
+
+/**
+ * "Grisha says": small things to do in Atrani, ticked off on the guest's word.
+ * Doing all of them earns the golden lemon. Ids are stored in the browser, never rename one.
+ */
+export const GREG_SAYS = ["espresso", "buongiorno", "steps", "cat", "lemon", "swim", "lane"] as const;
+export type GregSays = (typeof GREG_SAYS)[number];
+
+/**
+ * Where each of GREG_SAYS hides: a folded note on these place pages. The guest finds
+ * it there first; until then the lemons screen only says where to look.
+ */
+export const GREG_SAYS_PLACES: Record<GregSays, string[]> = {
+    espresso: ["palme", "arcate", "birecto", "paranza"],
+    buongiorno: ["magdalene"],
+    steps: ["castiglione"],
+    cat: ["bando"],
+    lemon: ["mimi"],
+    swim: ["castiglione"],
+    lane: ["atrani-waterfall"],
+};
+/** Lemons for each of GREG_SAYS. */
+export const GREG_SAYS_LEMONS = 2;
+
+/** Lemons for booking with Greg through the guide, once each. */
+export const BOOKING_LEMONS: Partial<Record<ServiceKey, number>> = { photo: 10, walk: 5 };
+
+/**
+ * Greg's social pages. Following one earns FOLLOW_LEMONS once, on the guest's word:
+ * the tap that opens the page counts. Ids are stored in the browser, never rename one.
+ */
+export const FOLLOW = [
+    { id: "instagram", url: "https://www.instagram.com/amalfi.day" },
+    { id: "facebook", url: "https://www.facebook.com/amalfi.day/" },
+] as const;
+export const FOLLOW_LEMONS = 3;
+
+/** Greg's series of phone and desktop wallpapers. Empty until he sends the link. */
+export const WALLPAPERS_URL = "";
+
+/**
+ * What lemons are for. `at` is a number of lemons, or "gold" for the golden lemon.
+ * A recipe opens in the guide; its text is under guide.recipe.{key} (Greg to review).
+ * The golden lemon is collected from Greg in person: the guest shows him the screen.
+ */
+export const REWARDS: { key: string; at: number | "gold"; kind: "recipe" | "link" | "gold" }[] = [
+    { key: "limoncello", at: 6, kind: "recipe" },
+    { key: "masaniello", at: 10, kind: "recipe" },
+    { key: "acquapazza", at: 14, kind: "recipe" },
+    { key: "wallpapers", at: 22, kind: "link" },
+    { key: "gold", at: "gold", kind: "gold" },
+];
 
 export const GO_LINKS = [
     { key: "footer.ferryTimetables", icon: "ferry", url: "https://amalfi.day/ferry-timetables" },
@@ -122,8 +178,10 @@ const PORTS = ["Amalfi", "Positano", "Capri", "Salerno", "Sorrento", "opt.other"
 const GUIDE_LANGS = ["English", "Italiano", "Español", "Français", "Deutsch", "Русский"];
 
 /** Concierge requests. Option lists are placeholders until Greg confirms what he offers. */
-export const SERVICES: Record<ServiceKey, { icon: string; links?: boolean; groups: RequestGroup[] }> = {
+/** `art` replaces the card painting `svc-{key}` until one is drawn. */
+export const SERVICES: Record<ServiceKey, { icon: string; art?: string; links?: boolean; groups: RequestGroup[] }> = {
     walk: { icon: "walk", groups: [{ key: "route", label: "req.route", options: ["req.gregPicks", ...PLANS.map((p) => `plan.${p.key}`)] }, WHEN, PEOPLE] },
+    photo: { icon: "camera", art: "/guide-v2/atrani.webp", groups: [{ key: "where", label: "req.where", options: ["opt.beach", "opt.lanes", "opt.terrace", "req.gregPicks"] }, WHEN, PEOPLE] },
     guide: { icon: "guide", groups: [{ key: "lang", label: "req.lang", options: GUIDE_LANGS }, { key: "what", label: "req.what", options: ["opt.history", "opt.hike", "opt.food"] }, WHEN, PEOPLE] },
     taxi: { icon: "taxi", groups: [{ key: "from", label: "req.from", options: RIDE }, { key: "to", label: "req.to", options: RIDE }, WHEN, PEOPLE] },
     ferry: { icon: "ferry", links: true, groups: [{ key: "from", label: "req.from", options: PORTS }, { key: "to", label: "req.to", options: PORTS }, WHEN, PEOPLE] },
@@ -146,6 +204,11 @@ export const REQUEST_EN: Record<string, string> = {
     "svc.tickets": "Tickets and bookings",
     "svc.porter": "Luggage porters",
     "svc.exp": "An experience",
+    "svc.photo": "A photo shoot with Greg",
+    "req.where": "Where",
+    "opt.beach": "Atrani beach",
+    "opt.lanes": "Atrani lanes",
+    "opt.terrace": "On a terrace",
     "req.when": "When",
     "req.people": "People",
     "req.route": "Day",

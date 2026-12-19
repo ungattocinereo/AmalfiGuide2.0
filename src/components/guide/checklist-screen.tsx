@@ -46,6 +46,10 @@ export function ChecklistScreen() {
                 <p className="g-small g-muted">
                     {t("guide.game.how")} {t("guide.tab.places")}: {t("guide.days.progress", { n: state.done.size, m: all.length })}.
                 </p>
+                <Link className="g-btn g-btn-main g-btn-sm" href="/lemons">
+                    <Icon name="lemon" />
+                    {t("guide.lemons.open")}
+                </Link>
                 <Link className="g-link-btn" href="/days">
                     {t("guide.days.title")}
                     <Icon name="next" />
@@ -53,6 +57,7 @@ export function ChecklistScreen() {
             </div>
 
             <div>
+
             <section className="g-block">
                 <h2 className="g-h-sec">{t("guide.list.mine")}</h2>
                 {mine.length ? (
