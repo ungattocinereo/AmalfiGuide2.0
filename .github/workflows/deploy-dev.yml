@@ -19,6 +19,12 @@ on:
     branches:
       - '**'
 
+# The PR comment step needs write access to pull requests; the default token is read-only.
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+
 concurrency:
   group: dev-${{ github.ref_name }}
   cancel-in-progress: true
