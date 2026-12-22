@@ -99,24 +99,13 @@ test("the last hour before closing is counted in minutes", async ({ page }) => {
   await expect(page.locator(".g-fact .g-soon")).toHaveText("Closes in 40 min");
 });
 
-test("the photo opens over the screen and closes back to the place", async ({ page }) => {
+test("a tap on the place photo does nothing", async ({ page }) => {
   await consent(page);
-  await page.goto("/places", { waitUntil: "networkidle" });
-  await page.locator(".g-row-link").first().click();
-  await page.waitForURL("**/place/**");
-  await settled(page);
-  const url = page.url();
-  const photo = page.locator(".g-photo");
-  for (const close of [() => page.keyboard.press("Escape"), () => page.goBack(), () => photo.getByRole("button").click(), () => photo.click({ position: { x: 20, y: 300 } })]) {
-    await page.locator(".g-zoom").click();
-    await expect(photo).toBeVisible();
-    await close();
-    await expect(photo).toHaveCount(0);
-    await expect(page).toHaveURL(url);
-    await expect(page.locator(".g-prose")).toBeVisible();
-  }
-  await page.goBack();
-  await expect(page).toHaveURL(/\/places$/);
+  await page.goto("/place/le-arcate-atrani", { waitUntil: "networkidle" });
+  const steps = await page.evaluate(() => history.length);
+  await page.locator(".g-d-media").click({ position: { x: 60, y: 200 } });
+  await expect(page.locator('[aria-modal="true"]:not([aria-hidden="true"])')).toHaveCount(0);
+  expect(await page.evaluate(() => history.length)).toBe(steps);
 });
 
 test("a list travels by link", async ({ page, browser, baseURL }) => {

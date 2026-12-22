@@ -81,7 +81,7 @@ export function CookieBanner() {
             role="dialog"
             aria-label="Cookie consent"
             // Above the bar with the page's main button; from 1100px beside it, under the place photo.
-            // Steps aside while a sheet or a photo fills the screen.
+            // Steps aside while a sheet fills the screen.
             className="pointer-events-none fixed bottom-[calc(62px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-[9999] p-4 animate-in slide-in-from-bottom duration-300 sm:max-[899px]:left-auto sm:w-[min(28rem,calc(100vw-2rem))] sm:p-5 min-[900px]:left-24 min-[900px]:right-auto min-[1100px]:bottom-0 min-[1500px]:left-28 [html.g-locked_&]:hidden"
         >
             <div className="pointer-events-auto mx-auto flex max-w-2xl flex-col items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-xl dark:border-gray-700 dark:bg-gray-900 sm:p-5">

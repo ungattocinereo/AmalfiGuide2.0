@@ -211,8 +211,7 @@
       "copy": "Copy",
       "copied": "Copied",
       "removed": "Removed from my list",
-      "undo": "Undo",
-      "photo": "Open the photo full screen"
+      "undo": "Undo"
     },
     "detail": {
       "tip": "Greg's tip",
