@@ -2,15 +2,24 @@
 
 import Image from "next/image";
 import { AREA_NAME, PLANS, RANKS, SERVICES, type DayPlan } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
 import { lemonCount, planComplete, planProgress, rankOf } from "@/lib/guide/game";
 import { hoursInfo, type HoursInfo } from "@/lib/guide/hours";
 import { hhmm } from "@/lib/guide/time";
 import type { GuidePlace, PlaceType, ServiceKey } from "@/lib/guide/types";
-import { useGuide } from "./guide-context";
+import { useGuide, type Translate } from "./guide-context";
 import { Icon, type IconName } from "./icons";
+import { PlaceLink } from "./place-opening";
 
-export const placeHref = (place: GuidePlace) => `/place/${place.slug}`;
+/** From this many minutes before closing a place says how long is left. */
+const CLOSING_SOON = 60;
+
+/** "Open until 22:30", and in the last hour "Closes in 40 min". */
+export function openLabel(t: Translate, until: number, min: number): { text: string; className: string } {
+    const left = until - min;
+    return left <= CLOSING_SOON
+        ? { text: t("guide.why.closesIn", { n: left }), className: "g-on g-soon" }
+        : { text: t("guide.why.openUntil", { t: hhmm(until) }), className: "g-on" };
+}
 
 /** "Castiglione Beach (Lido di Ravello)" reads as "Castiglione Beach" on a card. */
 const shortName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
@@ -82,12 +91,13 @@ export function MetaLine({ place, hours }: { place: GuidePlace; hours?: HoursInf
     const bits: React.ReactNode[] = [<span key="area">{AREA_NAME[place.area]}</span>];
     if (hours === undefined) {
         const live = now ? hoursInfo(place.hours, now.day, now.min) : null;
-        if (live) {
+        if (live && now) {
+            const label = live.open ? openLabel(t, live.until, now.min) : null;
             bits.push(
-                live.open ? (
-                    <span key="open" className="g-on">{t("guide.why.openUntil", { t: hhmm(live.until) })}</span>
+                label ? (
+                    <span key="open" className={label.className}>{label.text}</span>
                 ) : (
-                    <span key="open" className="g-off">{live.next !== null ? t("guide.why.opensAt", { t: hhmm(live.next) }) : t("meta.closed")}</span>
+                    <span key="open" className="g-off">{!live.open && live.next !== null ? t("guide.why.opensAt", { t: hhmm(live.next) }) : t("meta.closed")}</span>
                 ),
             );
         }
@@ -137,14 +147,14 @@ export function VisitTick({ place }: { place: GuidePlace }) {
 export function PlaceRow({ place }: { place: GuidePlace }) {
     return (
         <article className="g-row">
-            <Link className="g-row-link" href={placeHref(place)}>
+            <PlaceLink className="g-row-link" place={place}>
                 <Photo place={place} sizes="108px" />
                 <span className="g-row-body">
                     <strong className="g-name"><PlaceName place={place} /></strong>
                     <span className="g-blurb">{place.blurb}</span>
                     <MetaLine place={place} />
                 </span>
-            </Link>
+            </PlaceLink>
             <SaveButton place={place} className="g-save" />
         </article>
     );
@@ -153,12 +163,12 @@ export function PlaceRow({ place }: { place: GuidePlace }) {
 /** A place in a horizontal scroller of the day plan. */
 export function PlaceTile({ place, hours }: { place: GuidePlace; hours: HoursInfo | null }) {
     return (
-        <Link className="g-tile" href={placeHref(place)}>
+        <PlaceLink className="g-tile" place={place}>
             <Photo place={place} sizes="(min-width: 900px) 260px, 72vw" />
             <strong className="g-name"><PlaceName place={place} /></strong>
             <span className="g-blurb">{place.blurb}</span>
             <MetaLine place={place} hours={hours} />
-        </Link>
+        </PlaceLink>
     );
 }
 
@@ -167,17 +177,19 @@ export function PlacePill({ place }: { place: GuidePlace }) {
     const { t, now } = useGuide();
     const live = now ? hoursInfo(place.hours, now.day, now.min) : null;
     let fact: React.ReactNode = <small>{AREA_NAME[place.area]}</small>;
-    if (live?.open) fact = <small className="g-on">{t("guide.why.openUntil", { t: hhmm(live.until) })}</small>;
-    else if (live && live.next !== null) fact = <small>{t("guide.why.opensAt", { t: hhmm(live.next) })}</small>;
+    if (live?.open && now) {
+        const label = openLabel(t, live.until, now.min);
+        fact = <small className={label.className}>{label.text}</small>;
+    } else if (live && !live.open && live.next !== null) fact = <small>{t("guide.why.opensAt", { t: hhmm(live.next) })}</small>;
     else if (place.duration) fact = <small>{AREA_NAME[place.area]}, {place.duration}</small>;
     return (
-        <Link className="g-pill-card" href={placeHref(place)}>
+        <PlaceLink className="g-pill-card" place={place}>
             <Photo place={place} plain sizes="52px" />
             <span>
                 <strong className="g-name"><PlaceName place={place} /></strong>
                 {fact}
             </span>
-        </Link>
+        </PlaceLink>
     );
 }
 

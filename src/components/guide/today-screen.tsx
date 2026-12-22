@@ -7,14 +7,15 @@ import { useTheme } from "next-themes";
 import SunCalc from "suncalc";
 import { OPEN_COOKIE_BANNER_EVENT } from "@/components/cookie-banner";
 import { LEGAL_LINKS, STAY_LINKS } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
 import { dailyQuest } from "@/lib/guide/game";
-import { planDay } from "@/lib/guide/plan";
+import { planDay, type PlannedPart } from "@/lib/guide/plan";
 import { moonPath, skyVars } from "@/lib/guide/sky";
 import { ATRANI, GUIDE_TIME_ZONE, hhmm, skyPhase, type SunTimes } from "@/lib/guide/time";
 import { useGuide } from "./guide-context";
 import { BrandIcon, Icon, isBrand } from "./icons";
-import { Meter, Photo, PlaceName, PlaceTile, ServiceChips, placeHref } from "./place-bits";
+import { Meter, Photo, PlaceName, PlaceTile, ServiceChips } from "./place-bits";
+import { PlaceLink } from "./place-opening";
+import { TabLink } from "./tab-view";
 import { setRootTheme, type ThemeName } from "./theme";
 
 const SCRUB_MIN = 300;
@@ -191,7 +192,6 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
             style={FIRST_LIGHT}
             role="img"
             aria-label={sun ? `${t("contextWidget.sunset")} ${hhmm(sun.set)}` : t("contextWidget.sunset")}
-            data-ink={ready && (minute < sun.rise - 15 || minute > sun.set + 6) ? "light" : undefined}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}
@@ -214,14 +214,18 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                     <div className="g-orbit g-orbit-sun"><i className="g-glow" /><i className="g-glow g-glow-warm" /><i className="g-disc" /></div>
                     <i className="g-clouds" />
                 </div>
-                <div className="g-water">
+                <div className="g-sea">
                     <i className="g-wash g-wash-dawn" />
                     <i className="g-wash g-wash-golden" />
                     <i className="g-wash g-wash-dusk" />
                     <i className="g-wash g-wash-night" />
-                    <div className="g-glitter g-glitter-sun"><i /></div>
-                    <div className="g-glitter g-glitter-moon"><i /></div>
-                    <i className="g-water-lights" />
+                    <i className="g-sea-tide" />
+                    <div className="g-sea-shine g-sea-sun"><i /></div>
+                    <div className="g-sea-shine g-sea-moon"><i /></div>
+                </div>
+                <div className="g-mist">
+                    <div className="g-puff"><i /></div>
+                    <div className="g-puff g-puff-b"><i /></div>
                 </div>
             </div>
             {/* The town stands in front of the sky and its bell tower rises above the card; the sun passes behind it. */}
@@ -237,6 +241,11 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                 <i className="g-lit g-lit-2" />
                 <i className="g-lit g-lit-3" />
             </div>
+            {/* A breath of haze at the foot of the town, where the picture melts into the page. */}
+            <div className="g-haze" aria-hidden="true">
+                <div className="g-puff"><i /></div>
+                <div className="g-puff g-puff-b"><i /></div>
+            </div>
             {/* Near clouds, in front of the town and past the edges of the card. Each is two washes that shift against each other, so its shape keeps changing. */}
             <div className="g-front" aria-hidden="true">
                 {[1, 2, 3].map((n) => (
@@ -246,12 +255,46 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                     </div>
                 ))}
             </div>
-            {sun ? (
-                <div className="g-sky-times">
-                    <span><b>{hhmm(sun.rise)}</b> {t("guide.today.sunrise")}</span>
-                    <span>{t("guide.today.sunsetShort")} <b>{hhmm(sun.set)}</b></span>
-                </div>
-            ) : null}
+        </div>
+    );
+}
+
+const barShare = (minute: number) => (Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, minute)) - SCRUB_MIN) / (SCRUB_MAX - SCRUB_MIN);
+
+/** The day as one bar in the colours of its sky, with the hour on the handle. Sunrise and sunset are named where they fall. */
+function DayBar({ minute, picked, sun, onScrub }: SkyProps & { picked: boolean }) {
+    const { t } = useGuide();
+    const at = minute ?? 720;
+    const up = sun === null || (at >= sun.rise && at <= sun.set);
+    const places = {
+        "--at": barShare(at),
+        ...(sun ? { "--rise": barShare(sun.rise), "--set": barShare(sun.set) } : {}),
+    } as React.CSSProperties;
+    return (
+        <div className="g-daybar" style={places} data-picked={picked || undefined}>
+            <div className="g-daybar-track">
+                <input
+                    type="range"
+                    min={SCRUB_MIN}
+                    max={SCRUB_MAX}
+                    step={5}
+                    value={Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, at))}
+                    aria-label={t("guide.today.scrub")}
+                    aria-valuetext={hhmm(at)}
+                    onChange={(event) => onScrub(Number(event.target.value))}
+                />
+                {minute !== null ? (
+                    <span className="g-daybar-knob" aria-hidden="true"><i data-moon={!up || undefined} />{hhmm(minute)}</span>
+                ) : null}
+            </div>
+            <div className="g-daybar-times">
+                {sun ? (
+                    <>
+                        <span><Icon name="sunrise" label={t("guide.today.sunrise")} /> <b>{hhmm(sun.rise)}</b></span>
+                        <span><Icon name="sunset" label={t("guide.today.sunsetShort")} /> <b>{hhmm(sun.set)}</b></span>
+                    </>
+                ) : null}
+            </div>
         </div>
     );
 }
@@ -263,14 +306,17 @@ export function TodayScreen() {
     /** A minute picked with the slider; null follows the clock. */
     const [picked, setPicked] = useState<number | null>(null);
 
+    const day = now?.day ?? null;
     const minute = picked ?? now?.min ?? null;
     useNightTheme(picked !== null && sun !== null && skyPhase(picked, sun) === "night");
-    const late = minute !== null && minute >= DAY_END;
-    const planFor = now ? (late ? (now.day + 1) % 7 : now.day) : null;
-    const parts = useMemo(
-        () => (planFor !== null && sun ? planDay(all, planFor, { sun, coldSea, done: state.done }) : []),
-        [all, planFor, sun, coldSea, state.done],
-    );
+    // Only what is still ahead. When today has nothing left to offer, the plan is for tomorrow.
+    const plan = useMemo(() => {
+        if (day === null || minute === null || !sun) return null;
+        const ctx = { sun, coldSea, done: state.done };
+        const ahead = (planned: PlannedPart[]) => planned.filter((part) => part.picks.length);
+        const today = minute < DAY_END ? ahead(planDay(all, day, ctx, minute)) : [];
+        return today.length ? { parts: today, tomorrow: false } : { parts: ahead(planDay(all, (day + 1) % 7, ctx)), tomorrow: true };
+    }, [all, day, minute, sun, coldSea, state.done]);
     const quest = now ? dailyQuest(all, state.done, state.bonus, now.date, coldSea) : null;
     const date = now ? new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: GUIDE_TIME_ZONE }).format(new Date()) : "";
 
@@ -295,47 +341,27 @@ export function TodayScreen() {
                     <p className="g-today-sub"><b>{headline}</b> {detail}</p>
                 </div>
                 <div>
-                    <Sky minute={minute} sun={sun} onScrub={setPicked} />
-                    <div className="g-scrub">
-                        <input
-                            type="range"
-                            min={SCRUB_MIN}
-                            max={SCRUB_MAX}
-                            step={10}
-                            value={Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, minute ?? 720))}
-                            aria-label={t("guide.today.scrub")}
-                            onChange={(event) => setPicked(Number(event.target.value))}
-                        />
-                        <output>{minute !== null ? hhmm(minute) : ""}</output>
+                    <div className="g-sky-box">
+                        <Sky minute={minute} sun={sun} onScrub={setPicked} />
                         {picked !== null ? (
-                            <button type="button" className="g-link-btn" onClick={() => setPicked(null)}>{t("guide.today.now")}</button>
+                            <button type="button" className="g-sky-now" onClick={() => setPicked(null)}>{t("guide.today.now")}</button>
                         ) : null}
                     </div>
-                    <p className="g-small g-muted g-sky-hint">{t("guide.today.drag")}</p>
+                    <DayBar minute={minute} picked={picked !== null} sun={sun} onScrub={setPicked} />
                 </div>
             </div>
 
             <section className="g-block">
-                <h2 className="g-h-sec">{t(late ? "guide.today.planTomorrow" : "guide.today.plan")}</h2>
+                <h2 className="g-h-sec">{t(plan?.tomorrow ? "guide.today.planTomorrow" : "guide.today.plan")}</h2>
                 <div>
-                    {parts.map((part) => {
-                        const status = late || minute === null ? "next" : minute >= part.to ? "past" : minute >= part.from ? "now" : "next";
-                        const time = `${hhmm(part.from)}–${hhmm(part.to)}`;
-                        if (status === "past") {
-                            return (
-                                <p key={part.key} className="g-part-past">
-                                    <span>{t(`guide.part.${part.key}`)}</span>
-                                    <span>{time}, {t("guide.part.done")}</span>
-                                </p>
-                            );
-                        }
-                        if (!part.picks.length) return null;
+                    {plan?.parts.map((part) => {
+                        const current = !plan.tomorrow && minute !== null && minute >= part.from;
                         return (
                             <section key={part.key} className="g-part">
                                 <header className="g-part-head">
                                     <h3>{t(`guide.part.${part.key}`)}</h3>
-                                    <span className="g-part-time">{time}</span>
-                                    {status === "now" ? <span className="g-pill-now">{t("guide.part.now")}</span> : null}
+                                    <span className="g-part-time">{hhmm(part.from)}–{hhmm(part.to)}</span>
+                                    {current ? <span className="g-pill-now">{t("guide.part.now")}</span> : null}
                                 </header>
                                 <div className="g-scroller">
                                     {part.picks.map((pick) => (
@@ -354,14 +380,14 @@ export function TodayScreen() {
                     <Meter />
                     {quest ? (
                         <div className="g-quest">
-                            <Link href={placeHref(quest.place)} aria-label={quest.place.name}>
+                            <PlaceLink place={quest.place} aria-label={quest.place.name}>
                                 <Photo place={quest.place} plain sizes="96px" />
-                            </Link>
+                            </PlaceLink>
                             <div className="g-quest-body">
                                 <h2>{t("guide.game.quest")}</h2>
-                                <Link href={placeHref(quest.place)}>
+                                <PlaceLink place={quest.place}>
                                     <strong className="g-name"><PlaceName place={quest.place} /></strong>
-                                </Link>
+                                </PlaceLink>
                                 <p className="g-small g-muted">{t(quest.done ? "guide.game.questDone" : "guide.game.questSub")}</p>
                                 {quest.done ? null : (
                                     <button type="button" className="g-btn g-btn-main g-btn-sm" onClick={() => visit(quest.place.id)}>
@@ -385,11 +411,11 @@ export function TodayScreen() {
                 <ul className="g-index">
                     {sections.map((section, i) => (
                         <li key={section.title}>
-                            <Link href={`/places#sec-${i}`}>
+                            <TabLink href={`/places#sec-${i}`}>
                                 <span className="g-count" aria-hidden="true">{section.items.length}</span>
                                 <strong>{section.title}</strong>
                                 <Icon name="next" />
-                            </Link>
+                            </TabLink>
                         </li>
                     ))}
                 </ul>

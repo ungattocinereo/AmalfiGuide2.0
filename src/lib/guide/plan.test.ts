@@ -13,7 +13,6 @@ const place = (over: Partial<GuidePlace> & Pick<GuidePlace, "id" | "type">): Gui
     image: "/x.webp",
     ai: true,
     category: "",
-    tagline: "",
     blurb: "",
     tip: "",
     maps: null,
@@ -84,6 +83,17 @@ describe("planDay", () => {
         expect(ids(1)).toContain("dinner");
         const midday = planDay(places, 1, ctx).find((p) => p.key === "midday");
         expect(midday?.picks.map((x) => x.place.id)).not.toContain("dinner"); // opens at 19:00
+    });
+    it("plans only what is still ahead", () => {
+        const late = planDay(places, 1, ctx, 21 * 60 + 30);
+        expect(late.map((p) => p.key)).toEqual(["evening"]);
+        expect(late[0].picks.map((x) => x.place.id)).toEqual(["dinner"]);
+    });
+    it("drops a place that has closed before its part of the day is over", () => {
+        const early = [place({ id: "early", type: "eat", hours: "Mon-Sun 19:00-22:15" }), ...places];
+        const evening = (after: number) => planDay(early, 1, ctx, after).find((p) => p.key === "evening")?.picks.map((x) => x.place.id);
+        expect(evening(21 * 60)).toContain("early");
+        expect(evening(22 * 60 + 20)).toEqual(["dinner"]);
     });
     it("hides swimming while the sea is cold", () => {
         const ids = planDay(places, 1, { ...ctx, coldSea: true }).flatMap((p) => p.picks.map((x) => x.place.id));

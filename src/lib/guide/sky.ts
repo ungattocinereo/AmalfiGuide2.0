@@ -1,7 +1,7 @@
 import type { SunTimes } from "./time";
 
-/** The sky card in its own units: its width, its full height, and the waterline the sun rises from. */
-export const SKY = { width: 360, height: 278, horizon: 243 };
+/** The sky card in its own units: its width, its full height, and the level of the sea, as painted under the far tower. */
+export const SKY = { width: 360, height: 278, horizon: 227 };
 
 const DAY = 1440;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -21,7 +21,7 @@ const swell = (a: number, b: number, c: number, d: number, v: number) => smooth(
  */
 export function skyPath(u: number): [number, number] {
     const swing = Math.sin(Math.PI * Math.pow(clamp(u), 1.12));
-    return [24 + 312 * u, SKY.horizon + 17 - 217 * Math.pow(Math.max(0, swing), 1.25)];
+    return [24 + 312 * u, SKY.horizon + 17 - 201 * Math.pow(Math.max(0, swing), 1.25)];
 }
 
 export type SkyLook = {

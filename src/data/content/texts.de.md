@@ -321,7 +321,7 @@ Im Michelin-Guide aufgeführt, ist A'Paranza der Qualität verpflichtet. Trotz s
 
 ### Lo Smeraldino (Amalfi)
 **Category**: Scenic Dining
-**Tagline**: Der älteste Ort in Atrani mit der Aussicht
+**Tagline**: Meeresküche und Holzofenpizza mit Aussicht
 **Hours**: Mon-Sun 12:00-22:30
 **Price**: €€
 

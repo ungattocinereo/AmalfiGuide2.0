@@ -1,17 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useLocale } from "next-intl";
+import { useRef, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { useLanguage } from "@/components/language-context";
-import { Link, usePathname } from "@/i18n/navigation";
 import { PLANS } from "@/data/guide-meta";
 import { planComplete } from "@/lib/guide/game";
-import { LANGUAGES, type Language } from "@/lib/i18n/types";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
+import { LanguageMenu } from "./language-menu";
+import { TabLink, useOpenTab, useTab } from "./tab-view";
 import { setRootTheme, withThemeTransition } from "./theme";
 
 const noop = () => () => {};
@@ -20,60 +18,17 @@ const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
 export function TopBar() {
     const { t } = useGuide();
-    const locale = useLocale();
-    const { setLanguage } = useLanguage();
     const { resolvedTheme, setTheme } = useTheme();
-    const [open, setOpen] = useState(false);
-    const menu = useRef<HTMLDivElement>(null);
     // The theme is only known in the browser; until then the label must match the server's.
     const dark = useHydrated() && resolvedTheme === "dark";
 
-    useEffect(() => {
-        if (!open) return;
-        const onPointer = (event: PointerEvent) => {
-            if (!menu.current?.contains(event.target as Node)) setOpen(false);
-        };
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setOpen(false);
-        };
-        document.addEventListener("pointerdown", onPointer);
-        document.addEventListener("keydown", onKey);
-        return () => {
-            document.removeEventListener("pointerdown", onPointer);
-            document.removeEventListener("keydown", onKey);
-        };
-    }, [open]);
-
     return (
         <header className="g-top g-wrap">
-            <Link className="g-brand" href="/">
+            <TabLink className="g-brand" href="/">
                 <Image src="/images/icon.png" alt="" width={32} height={32} />
                 <span>Amalfi.Day</span>
-            </Link>
-            <div ref={menu}>
-                <button type="button" className="g-pill-btn" aria-haspopup="true" aria-expanded={open} aria-label={t("navbar.language")} onClick={() => setOpen((v) => !v)}>
-                    <Icon name="globe" />
-                    {locale.toUpperCase()}
-                </button>
-                {open ? (
-                    <div className="g-langs">
-                        {(Object.keys(LANGUAGES) as Language[]).map((code) => (
-                            <button
-                                key={code}
-                                type="button"
-                                lang={code}
-                                aria-current={code === locale}
-                                onClick={() => {
-                                    setOpen(false);
-                                    setLanguage(code);
-                                }}
-                            >
-                                {LANGUAGES[code].nativeName}
-                            </button>
-                        ))}
-                    </div>
-                ) : null}
-            </div>
+            </TabLink>
+            <LanguageMenu className="g-pill-btn" />
             <button
                 type="button"
                 className="g-pill-btn"
@@ -107,12 +62,45 @@ const TABS: { href: string; key: string; icon?: IconName }[] = [
 /** Bottom bar on a phone, left rail on a wide screen. The first tab is the brand's own word. */
 export function TabBar() {
     const { t, state } = useGuide();
-    const pathname = usePathname();
+    const path = useTab();
+    const openTab = useOpenTab();
     const pending = [...state.saved].filter((id) => !state.done.has(id)).length;
+    const pressed = useRef<string | null>(null);
+    const handledAt = useRef(-Infinity);
+
+    /**
+     * A touch counts when the finger lifts over the tab it came down on. The browser's
+     * own click is stricter: it is dropped when the finger slides a little on the way.
+     */
+    const onPointerUp = (event: React.PointerEvent<HTMLAnchorElement>, href: string) => {
+        if (event.pointerType !== "touch" || pressed.current !== href) return;
+        pressed.current = null;
+        const box = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top - 8) return;
+        handledAt.current = event.timeStamp;
+        openTab(href);
+    };
+
     return (
         <nav className="g-tabs" aria-label="Amalfi.Day">
             {TABS.map((tab) => (
-                <Link key={tab.key} href={tab.href} aria-current={pathname === tab.href ? "page" : undefined}>
+                <TabLink
+                    key={tab.key}
+                    href={tab.href}
+                    aria-current={path === tab.href ? "page" : undefined}
+                    draggable={false}
+                    onPointerDown={() => {
+                        pressed.current = tab.href;
+                    }}
+                    onPointerCancel={() => {
+                        pressed.current = null;
+                    }}
+                    onPointerUp={(event) => onPointerUp(event, tab.href)}
+                    onClick={(event) => {
+                        // The click that follows a touch we have already acted on.
+                        if (event.timeStamp - handledAt.current < 700) event.preventDefault();
+                    }}
+                >
                     {tab.key === "greg" ? (
                         <Image src="/guide-v2/greg.webp" alt="" width={24} height={24} />
                     ) : (
@@ -124,7 +112,7 @@ export function TabBar() {
                         <span>{t(`guide.tab.${tab.key}`)}</span>
                     )}
                     {tab.key === "list" && pending ? <i className="g-badge">{pending}</i> : null}
-                </Link>
+                </TabLink>
             ))}
         </nav>
     );
@@ -136,12 +124,12 @@ export function TabBar() {
  */
 export function LemonButton() {
     const { state, t } = useGuide();
-    const pathname = usePathname();
-    if (pathname === "/days") return null;
+    const path = useTab();
+    if (path === "/days") return null;
     const earned = PLANS.filter((plan) => planComplete(plan, state.done)).length;
     const gold = earned === PLANS.length;
     return (
-        <Link
+        <TabLink
             className="g-lemon"
             href="/days"
             data-gold={gold}
@@ -152,6 +140,6 @@ export function LemonButton() {
                 <Icon name="check" />
                 {earned}/{PLANS.length}
             </span>
-        </Link>
+        </TabLink>
     );
 }

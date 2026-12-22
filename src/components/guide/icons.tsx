@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 /** The guide's own line icons, drawn on a 24px grid. */
 const SYMBOLS = {
     sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></>,
+    sunrise: <path d="M3 17.5h3.5M17.5 17.5H21M7.5 17.5a4.5 4.5 0 0 1 9 0zM5.2 10.7l1.5 1.5M18.8 10.7l-1.5 1.5M7 21h10M12 9.5V3M9.2 5.6 12 2.8l2.8 2.8" />,
+    sunset: <path d="M3 17.5h3.5M17.5 17.5H21M7.5 17.5a4.5 4.5 0 0 1 9 0zM5.2 10.7l1.5 1.5M18.8 10.7l-1.5 1.5M7 21h10M12 2.8v6.5M9.2 6.7 12 9.5l2.8-2.8" />,
     pin: <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>,
     route: <><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="6" r="2.2" /><path d="M8.2 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8" /></>,
     mark: <path d="M6.5 4h11v16.5l-5.5-4-5.5 4z" />,

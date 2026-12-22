@@ -25,10 +25,9 @@ export type GuidePlace = {
     /** Draft hint for the day plan: a swim that is best early. */
     slot?: "morning";
     category: string;
-    tagline: string;
     /** Hand-written card text, 100 characters at most. */
     blurb: string;
-    /** Greg's tip, shown on the place page. */
+    /** Greg's tip, shown on the place page: what the place is to him, then the practical advice. */
     tip: string;
     hours?: string;
     price?: string;

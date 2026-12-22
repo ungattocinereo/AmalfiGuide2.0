@@ -10,6 +10,7 @@ import { ConsentAnalytics } from "@/components/consent-analytics";
 import { NetworkStatus } from "@/components/network-status";
 import { GuideProvider } from "@/components/guide/guide-context";
 import { IconSprite } from "@/components/guide/icons";
+import { PlaceOpening } from "@/components/guide/place-opening";
 import { RequestSheet } from "@/components/guide/request-sheet";
 import { getGuideSections } from "@/lib/guide/data";
 import type { Language } from "@/lib/i18n/types";
@@ -240,6 +241,7 @@ export default async function LocaleLayout({
               <GuideProvider sections={getGuideSections(locale as Language)}>
                 <IconSprite />
                 {children}
+                <PlaceOpening />
                 <RequestSheet />
               </GuideProvider>
               <CookieBanner />

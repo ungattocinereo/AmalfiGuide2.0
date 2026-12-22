@@ -321,7 +321,7 @@ Incluido en la Guía Michelin, A'Paranza se dedica a la calidad. A pesar de su a
 
 ### Lo Smeraldino (Amalfi)
 **Category**: Con Vista
-**Tagline**: El lugar más antiguo de Atrani con vista
+**Tagline**: Cocina de mar y pizza de leña con vista
 **Hours**: Mon-Sun 12:00-22:30
 **Price**: €€
 

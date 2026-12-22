@@ -52,22 +52,24 @@ function score(key: DayPartKey, place: GuidePlace, hours: HoursInfo | null, from
 
 /**
  * Up to three places for each part of a day (0 = Monday), no place twice.
+ * With `after` (a minute of that day) only what is still ahead is planned: finished
+ * parts are left out, and so are places that have closed by then.
  * The golden hour picks first so the sunset spots are not spent on the morning.
  */
-export function planDay(places: GuidePlace[], day: number, ctx: PlanContext): PlannedPart[] {
-    const parts = dayParts(ctx.sun);
+export function planDay(places: GuidePlace[], day: number, ctx: PlanContext, after = 0): PlannedPart[] {
+    const parts = dayParts(ctx.sun).filter((p) => p.to > after);
     const used = new Set<string>();
     const picked = new Map<DayPartKey, PlanPick[]>();
     for (const key of ["golden", "morning", "evening", "midday", "afternoon"] as const) {
         const part = parts.find((p) => p.key === key);
         if (!part) continue;
-        const middle = (part.from + part.to) / 2;
+        const middle = Math.max((part.from + part.to) / 2, after);
         const scored: (PlanPick & { score: number })[] = [];
         for (const place of places) {
             if (used.has(place.id)) continue;
             const hours = hoursInfo(place.hours, day, middle);
             if (hours && !hours.open) continue;
-            const value = score(key, place, hours, part.from, day, ctx);
+            const value = score(key, place, hours, Math.max(part.from, after), day, ctx);
             if (value > 0) scored.push({ place, hours, score: value });
         }
         scored.sort((a, b) => b.score - a.score);

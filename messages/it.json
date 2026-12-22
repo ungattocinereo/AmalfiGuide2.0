@@ -165,8 +165,7 @@
       "now": "Torna ad adesso",
       "plan": "Cosa fare oggi",
       "planTomorrow": "Cosa fare domani",
-      "guide": "Tutta la guida",
-      "drag": "Scorri il cielo per spostare il sole"
+      "guide": "Tutta la guida"
     },
     "part": {
       "morning": "Mattina",
@@ -174,13 +173,13 @@
       "afternoon": "Pomeriggio",
       "golden": "Ora d'oro e tramonto",
       "evening": "Sera",
-      "now": "Adesso",
-      "done": "passato"
+      "now": "Adesso"
     },
     "why": {
       "openUntil": "Aperto fino alle {t}",
       "opensAt": "Apre alle {t}",
-      "best": "Momento migliore: {x}"
+      "best": "Momento migliore: {x}",
+      "closesIn": "Chiude tra {n} min"
     },
     "game": {
       "lemons": "Limoni: {n}",
@@ -210,7 +209,10 @@
       "directions": "Indicazioni",
       "more": "Leggi tutto",
       "copy": "Copia",
-      "copied": "Copiato"
+      "copied": "Copiato",
+      "removed": "Rimosso dalla lista",
+      "undo": "Annulla",
+      "photo": "Apri la foto a schermo intero"
     },
     "detail": {
       "tip": "Il consiglio di Greg",
@@ -245,7 +247,11 @@
       "essentials": "Dieci cose da non perdere",
       "pack": "Prima di uscire",
       "packSub": "Si azzera ogni mattina.",
-      "note": "Le spunte restano solo su questo telefono."
+      "note": "Le spunte restano solo su questo telefono.",
+      "share": "Condividi la mia lista",
+      "shared": "Una lista condivisa con te",
+      "sharedAdd": "Aggiungi questi luoghi alla mia lista",
+      "sharedAdded": "Aggiunti alla lista"
     },
     "pack": {
       "water": "Borraccia",

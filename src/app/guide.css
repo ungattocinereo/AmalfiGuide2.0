@@ -60,6 +60,7 @@
   .g-nw { white-space: nowrap; }
   svg.g-ti { width: 18px; height: 18px; margin-left: 6px; vertical-align: -3px; stroke-width: 2; }
   .g-t-eat { color: var(--g-t-eat); } .g-t-see { color: var(--g-t-see); } .g-t-hike { color: var(--g-t-hike); } .g-t-swim { color: var(--g-t-swim); } .g-t-shop { color: var(--g-t-shop); }
+  :is(.g-meta, .g-fact, .g-pill-card) .g-on.g-soon { color: var(--g-accent-ink); }
   .g-blurb { font-size: 13.5px; line-height: 1.42; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; color: var(--g-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .g-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; font-weight: 500; color: var(--g-ink-2); }
   .g-meta .g-on { color: var(--g-sea); font-weight: 600; }
@@ -67,6 +68,7 @@
 
   .g-ph { position: relative; overflow: hidden; background: var(--g-sunk); display: block; }
   .g-ph img { width: 100%; height: 100%; object-fit: cover; }
+  .g-ph .g-d-thumb { position: absolute; inset: 0; }
   .g-ai { position: absolute; left: 6px; bottom: 6px; font: 700 9px/1 var(--g-ui); letter-spacing: .04em; font-style: normal; color: #FDF6F0; background: rgba(26, 10, 0, .62); padding: 3px 5px; border-radius: 5px; }
   .g-seen { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--g-accent); color: var(--g-on-accent); display: grid; place-items: center; }
   .g-seen svg { width: 14px; height: 14px; stroke-width: 2.6; }
@@ -82,27 +84,31 @@
   .g-today-sub b { color: var(--g-ink); font-weight: 700; }
   /* The sky card. Every layer is still; useSkyPainter only sets the custom properties
      below, and they drive opacity and transform. Units: the card is 360 by 278. */
-  .g-sky { position: relative; aspect-ratio: 360 / 278; color: #33252B; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: color .6s ease; }
+  .g-sky { position: relative; aspect-ratio: 360 / 278; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .g-sky:active { cursor: grabbing; }
-  .g-sky[data-ink="light"] { color: #F1EEFB; }
   .g-sky i { display: block; }
-  .g-sky-card { position: absolute; inset: 7.2% 0 0; border-radius: 22px; overflow: hidden; isolation: isolate; }
-  /* Sky and water meet at the waterline. The air is measured from the card's own top edge. */
-  .g-sky-air { position: absolute; inset: 0 0 13.6%; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
-  .g-water { position: absolute; inset: 86.4% 0 0; overflow: hidden; background: linear-gradient(#A5CFD2, #C4DFDC); }
+  .g-sky-card { position: absolute; inset: 7.2% 0 6.5%; border-radius: 22px; overflow: hidden; isolation: isolate; }
+  /* The sea lies at the level painted under the far tower on the left: the sun sinks behind it. It keeps its full colour down to the card's edge, because a fade into the page turns muddy on the dark theme. */
+  .g-sky-air { position: absolute; inset: 0 0 13%; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
   .g-wash { position: absolute; inset: 0; }
   .g-wash-dawn { opacity: var(--dawn); background: linear-gradient(#B9B6DC, #F3C3C6 48%, #FFD9A0); }
   .g-wash-golden { opacity: var(--golden); background: linear-gradient(#8E9CCB, #F2A48C 45%, #FFC46B); }
   .g-wash-dusk { opacity: var(--dusk); background: linear-gradient(#2F3270, #84528F 55%, #F08A6A); }
   .g-wash-night { opacity: var(--night); background: linear-gradient(#0B1030, #1A2655 60%, #36437A); }
-  .g-water .g-wash-dawn { background: linear-gradient(#F2C2B4, #D9C3D2); }
-  .g-water .g-wash-golden { background: linear-gradient(#F5A978, #E0A0A0); }
-  .g-water .g-wash-dusk { background: linear-gradient(#A9617E, #5A4684); }
-  .g-water .g-wash-night { background: linear-gradient(#1B2856, #0E1537); }
-  .g-stars { position: absolute; left: 0; bottom: -15.7%; width: 100%; fill: #FFF3D0; opacity: var(--night); }
+  .g-sea { position: absolute; inset: 85.6% 0 0; overflow: hidden; background: linear-gradient(#B4D6DF, #93C3CF); -webkit-mask-image: linear-gradient(transparent, #000 11%); mask-image: linear-gradient(transparent, #000 11%); }
+  .g-sea .g-wash-dawn { background: linear-gradient(#DDB9C2, #B99DBB); }
+  .g-sea .g-wash-golden { background: linear-gradient(#EBA98A, #CC8784); }
+  .g-sea .g-wash-dusk { background: linear-gradient(#77507F, #46356F); }
+  .g-sea .g-wash-night { background: linear-gradient(#25336A, #131C47); }
+  .g-sea-tide { position: absolute; inset: 0 -6%; background: url(/guide-v2/sea.webp) 0 0 / 100% 100% no-repeat; opacity: calc(.8 - .45 * var(--night) - .25 * var(--dusk)); animation: g-tide 14s ease-in-out infinite alternate; will-change: transform; }
+  .g-sea-shine { position: absolute; inset: 0; }
+  .g-sea-shine i { position: absolute; left: -16%; top: -40%; width: 32%; height: 140%; background: radial-gradient(closest-side, currentColor, transparent); }
+  .g-sea-sun { color: #FFE3A6; transform: translate3d(var(--sun-x), 0, 0); opacity: calc(var(--sun-up) * (.25 + .55 * var(--sun-low))); }
+  .g-sea-moon { color: #E9E6FF; transform: translate3d(var(--moon-x), 0, 0); opacity: calc(var(--moon-up) * .4); }
+  .g-stars { position: absolute; left: 0; bottom: -23.5%; width: 100%; fill: #FFF3D0; opacity: var(--night); }
   .g-clouds { position: absolute; inset: 0 auto 0 0; width: 440%; opacity: calc(.62 - .48 * var(--night)); background: url(/guide-v2/sky-clouds.webp) 0 0 / 50% 100% repeat-x; transform: translate3d(calc(var(--drift) * .5), 0, 0); }
   /* An orbit is a layer as large as the whole sky, so moving it by a share of itself puts its corner at that point. */
-  .g-orbit { position: absolute; left: 0; bottom: -15.7%; width: 100%; aspect-ratio: 360 / 278; will-change: transform; }
+  .g-orbit { position: absolute; left: 0; bottom: -23.5%; width: 100%; aspect-ratio: 360 / 278; will-change: transform; }
   .g-orbit > * { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
   .g-orbit-sun { transform: translate3d(var(--sun-x), var(--sun-y), 0); opacity: var(--sun-up); }
   .g-orbit-moon { transform: translate3d(var(--moon-x), var(--moon-y), 0); opacity: var(--moon-up); }
@@ -111,15 +117,8 @@
   .g-glow-warm { opacity: var(--sun-low); background: radial-gradient(closest-side, rgba(255, 236, 180, .95), rgba(255, 196, 104, .55) 28%, rgba(255, 150, 84, .2) 60%, transparent); }
   .g-disc { width: 8.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFF6D6, #FFD25E 55%, #FBB03A); }
   .g-disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #FFB45A, #F43600); opacity: var(--sun-low); }
-  /* The path of light on the water, under the sun or the moon. */
-  .g-glitter { position: absolute; inset: 0; }
-  .g-glitter i { position: absolute; left: -17%; top: 0; width: 34%; height: 100%; background: repeating-linear-gradient(transparent 0 2px, currentColor 2px 3.5px, transparent 3.5px 6px); -webkit-mask-image: radial-gradient(50% 100% at 50% 0, #000, transparent); mask-image: radial-gradient(50% 100% at 50% 0, #000, transparent); }
-  .g-glitter-sun { color: #FFF1C2; transform: translate3d(var(--sun-x), 0, 0); opacity: calc(var(--sun-up) * (.35 + .35 * var(--sun-low))); }
-  .g-glitter-moon { color: #E9E6FF; transform: translate3d(var(--moon-x), 0, 0); opacity: calc(var(--moon-up) * .45); }
-  .g-water-lights { position: absolute; left: 22%; width: 56%; inset-block: 0; opacity: var(--light-3); background: radial-gradient(50% 100% at 50% 0, rgba(255, 176, 74, .5), transparent); }
-
-  /* The town, day under night. It stands on the waterline and its bell tower rises above the card. */
-  .g-sky-art { position: absolute; left: 50%; bottom: 10%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+  /* The town, day under night. Its foot fades into the haze and its bell tower rises above the card. */
+  .g-sky-art { position: absolute; left: 50%; bottom: 8%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 89%, transparent 99%); mask-image: linear-gradient(#000 89%, transparent 99%); }
   .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .g-sky-art .g-day { transition: opacity .5s ease; }
   .g-sky-art .g-day[data-in] { opacity: 1; }
@@ -148,20 +147,45 @@
   .g-cloud-2 .g-puff-b i { background-image: url(/guide-v2/cloud-1.webp); transform: scaleX(-1); }
   .g-cloud-3 .g-puff i { background-image: url(/guide-v2/cloud-3.webp); transform: scaleX(-1); }
   .g-cloud-3 .g-puff-b i { background-image: url(/guide-v2/cloud-2.webp); }
+  /* Haze that lies on the far water, behind the town. */
+  .g-mist { position: absolute; inset: 74% 0 3.5%; }
+  .g-mist .g-puff { left: -14%; top: 0; width: 62%; height: 92%; aspect-ratio: auto; animation-duration: 37s; }
+  .g-mist .g-puff-b { left: 58%; top: 4%; width: 54%; animation-duration: 47s; }
+  .g-mist .g-puff i { opacity: calc(.6 - .34 * var(--night)); }
+  .g-haze { position: absolute; inset: auto 0 7%; height: 14%; pointer-events: none; }
+  .g-haze .g-puff { left: 4%; top: 0; width: 58%; height: 96%; aspect-ratio: auto; animation-duration: 31s; }
+  .g-haze .g-puff-b { left: 45%; top: 14%; width: 52%; animation-duration: 43s; }
+  .g-haze .g-puff i { background-image: url(/guide-v2/cloud-2.webp); opacity: calc(.42 - .2 * var(--night)); }
+  .g-haze .g-puff-b i { background-image: url(/guide-v2/cloud-3.webp); }
   @media (min-width: 900px) { .g-front { inset-inline: -6%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); } }
   @media (prefers-reduced-motion: reduce) {
-    .g-cloud, .g-puff { animation: none; }
+    .g-cloud, .g-puff, .g-sea-tide { animation: none; }
     .g-cloud-1 { transform: translate3d(19%, 0, 0); }
     .g-cloud-2 { transform: translate3d(-20%, 0, 0); }
     .g-cloud-3 { transform: translate3d(73%, 0, 0); }
   }
-  .g-sky-times { position: absolute; inset: auto 0 0; height: 12.6%; padding-inline: 14px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
-  .g-sky-times b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .g-sky-times span { display: inline-flex; align-items: baseline; gap: 6px; }
-  .g-sky-hint { padding-bottom: 2px; }
-  .g-scrub { display: flex; align-items: center; gap: 12px; padding-block: 12px 4px; }
-  .g-scrub input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--g-accent); }
-  .g-scrub output { font: 700 15px var(--g-ui); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+  .g-sky-box { position: relative; }
+  .g-sky-now { position: absolute; left: 12px; top: calc(7.2% + 12px); min-height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(255, 250, 244, .92); color: #1A0A00; font: 600 13px/1 var(--g-ui); box-shadow: 0 2px 10px rgba(26, 10, 0, .16); animation: g-now-in .2s ease-out; }
+  .g-sky-now::before { content: ""; position: absolute; inset: -6px; }
+  /* The day bar. The middle of the handle travels from half a handle in to half a handle before the end, and the colours and the names follow the same measure. */
+  .g-daybar { --rise: .13; --set: .63; --knob: 82px; --run: calc(100% - var(--knob)); padding-top: 4px; }
+  .g-daybar-track { position: relative; height: 44px; }
+  .g-daybar-track::before { content: ""; position: absolute; inset: 16px 0; border-radius: 6px; background: linear-gradient(90deg, #33407C calc(var(--knob) / 2 + var(--run) * (var(--rise) - .13)), #A58BB8 calc(var(--knob) / 2 + var(--run) * (var(--rise) - .04)), #FFCFA6 calc(var(--knob) / 2 + var(--run) * (var(--rise) + .03)), #A9D7E3 calc(var(--knob) / 2 + var(--run) * (var(--rise) + .16)), #A9D7E3 calc(var(--knob) / 2 + var(--run) * (var(--set) - .20)), #FFC987 calc(var(--knob) / 2 + var(--run) * (var(--set) - .07)), #EE9279 calc(var(--knob) / 2 + var(--run) * (var(--set) + .00)), #8A5C93 calc(var(--knob) / 2 + var(--run) * (var(--set) + .07)), #33407C calc(var(--knob) / 2 + var(--run) * (var(--set) + .18))); }
+  .g-daybar input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; touch-action: pan-y; cursor: pointer; outline: none; }
+  .g-daybar input::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+  .g-daybar input::-moz-range-track { height: 44px; background: transparent; }
+  .g-daybar input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: 44px; background: transparent; border: 0; box-shadow: none; cursor: grab; }
+  .g-daybar input::-moz-range-thumb { width: var(--knob); height: 44px; background: transparent; border: 0; cursor: grab; }
+  .g-daybar-knob { position: absolute; top: 4px; left: calc(var(--run) * var(--at)); width: var(--knob); height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 18px; background: #FFFAF4; color: #1A0A00; font: 700 14px/1 var(--g-ui); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px rgba(26, 10, 0, .06), 0 2px 10px rgba(26, 10, 0, .2); pointer-events: none; transition: left .45s cubic-bezier(.2, .8, .2, 1); }
+  .g-daybar[data-picked] .g-daybar-knob { transition: none; }
+  .g-daybar-knob i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFE08A, #FBB03A); }
+  .g-daybar-knob i[data-moon] { background: transparent; box-shadow: inset 4px -2px 0 0 #36437A; }
+  .g-daybar input:focus-visible + .g-daybar-knob { outline: 3px solid var(--g-accent); outline-offset: 2px; }
+  .g-daybar-times { position: relative; height: 20px; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--g-ink-2); }
+  .g-daybar-times span { position: absolute; left: calc(var(--knob) / 2 + var(--run) * var(--rise)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .g-daybar-times span + span { left: calc(var(--knob) / 2 + var(--run) * var(--set)); }
+  .g-daybar-times svg.g-i { width: 20px; height: 20px; color: var(--g-accent-ink); }
+  .g-daybar-times b { font-weight: 700; color: var(--g-ink); font-variant-numeric: tabular-nums; }
   .g-link-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--g-accent-ink); }
 
   /* Blocks */
@@ -177,8 +201,6 @@
   .g-part-head h3 { font: 700 18px/1.2 var(--g-display); }
   .g-part-time { font-size: 13px; font-weight: 600; color: var(--g-ink-2); font-variant-numeric: tabular-nums; }
   .g-pill-now { align-self: center; padding: 3px 10px; border-radius: 999px; background: var(--g-accent); color: var(--g-on-accent); font-size: 12.5px; font-weight: 700; }
-  .g-part-past { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--g-line); margin-bottom: 14px; color: var(--g-ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
-  .g-part-past span:first-child { font: 700 15px var(--g-display); text-decoration: line-through; text-decoration-color: var(--g-line); }
 
   /* Game: lemons, ranks, today's challenge, day stamps */
   .g-card { padding: 16px; border-radius: 20px; background: var(--g-sunk); display: flex; flex-direction: column; gap: 14px; }
@@ -233,6 +255,7 @@
 
   /* Place rows: a tall photo, the name with its icon, three lines, one line of facts */
   .g-row { position: relative; display: flex; border-bottom: 1px solid var(--g-line); }
+  :is(.g-row-link, .g-tile, .g-stop a, .g-ck > a):active .g-ph { opacity: .85; }
   .g-row-link { flex: 1; min-width: 0; display: flex; gap: 12px; padding-block: 14px; }
   .g-row .g-ph { flex: none; width: 108px; aspect-ratio: 4 / 5; border-radius: 16px; }
   .g-row-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding-top: 2px; }
@@ -308,7 +331,6 @@
   .g-d-body h1 { font: 900 28px/1.15 var(--g-display); letter-spacing: -0.02em; text-wrap: balance; }
   .g-d-body h1 svg.g-ti { width: 24px; height: 24px; margin-left: 8px; vertical-align: -3px; }
   .g-d-where { font-size: 14px; font-weight: 500; color: var(--g-ink-2); margin-top: -8px; }
-  .g-tagline { font: italic 400 17px/1.4 var(--g-display); color: var(--g-ink-2); }
   .g-lead { font-size: 18px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
   .g-facts { display: flex; flex-wrap: wrap; gap: 8px; }
   .g-fact { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 12px; background: var(--g-sunk); font-size: 14px; font-weight: 600; }
@@ -348,8 +370,37 @@
   .g-langs button { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px; font-weight: 500; }
   .g-langs button[aria-current="true"] { background: var(--g-sunk); font-weight: 700; }
 
+  /* A place page while it is loading: see place-opening.tsx */
+  .g-opening { position: fixed; inset: 0; z-index: 45; overflow: hidden; touch-action: none; background: var(--g-ground); animation: g-opening .2s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes g-opening { from { opacity: 0; transform: translate3d(32px, 0, 0); } }
+
+  .g-opening-prev { animation-name: g-opening-prev; }
+  @keyframes g-opening-prev { from { opacity: 0; transform: translate3d(-32px, 0, 0); } }
+
+  /* The place photo: a click opens it over the whole screen */
+  .g-zoom { position: absolute; inset: 0; width: 100%; cursor: zoom-in; }
+  .g-zoom:focus-visible { outline-offset: -4px; }
+  .g-photo { position: fixed; inset: 0; z-index: 65; background: rgba(18, 6, 0, .96); cursor: zoom-out; animation: g-gold-fade .2s ease both; }
+  .g-photo img { object-fit: contain; }
+  .g-photo .g-round { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: var(--g-gut-r); }
+  .g-photo .g-ai { left: var(--g-gut-l); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+
+  /* The language button on a place photo */
+  .g-round-lang { width: auto; min-width: 44px; padding: 0 12px; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 13px; }
+
+  /* Photos under the pointer: the picture comes a little closer and leans towards the
+     pointer (--mx and --my, from PlaceLink). Only for a mouse: a tap would leave it stuck. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.g-row-link, .g-tile, .g-stop a, .g-ck > a, .g-pill-card, .g-quest a, a.g-svc) .g-ph img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+    :is(.g-row-link, .g-tile, .g-stop a, .g-ck > a, .g-pill-card, .g-quest a, a.g-svc):hover .g-ph img { transform: translate3d(calc(var(--mx, 0) * -7%), calc(var(--my, 0) * -7%), 0) scale(1.09); }
+  }
+
   /* Tab bar */
   .g-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 var(--g-gut-r) env(safe-area-inset-bottom, 0px) var(--g-gut-l); background: var(--g-ground); border-top: 1px solid var(--g-line); }
+  /* A finger that slips on the bar must not scroll the page: the browser would drop the tap. */
+  .g-tabs, .g-tabs a { touch-action: none; }
+  .g-tabs a { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  .g-tabs a:active { color: var(--g-ink); }
   .g-tabs a { position: relative; height: var(--g-tabs-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--g-ink-2); }
   .g-tabs a b { font-weight: 800; }
   .g-tabs a img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
@@ -361,7 +412,16 @@
 
   .g-toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--g-tabs-h) + env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px; background: var(--g-ink); color: var(--g-ground); font-weight: 600; font-size: 14px; text-align: center; }
 
+  .g-toast:has(button) { display: flex; align-items: center; gap: 4px; padding-block: 0; padding-right: 6px; white-space: nowrap; }
+  .g-toast button { min-height: 44px; padding: 0 12px; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .g-sec-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .g-sec-row .g-link-btn svg { width: 18px; height: 18px; }
+  .g-start { align-self: flex-start; }
+
   @media (min-width: 900px) {
+    .g-d-top .g-lang { position: relative; }
+    .g-d-top .g-langs { position: absolute; top: 52px; right: 0; }
     .g-view { padding-left: 96px; padding-bottom: 60px; }
     .g-tabs { top: 0; right: auto; width: 96px; grid-template-columns: 1fr; grid-auto-rows: 72px; align-content: center; border-top: 0; border-right: 1px solid var(--g-line); padding: 0; }
     .g-tabs a[aria-current="page"]::before { top: 22px; left: -1px; width: 3px; height: 28px; border-radius: 0 3px 3px 0; }
@@ -403,12 +463,6 @@
     .g-place .g-d-bar { border-radius: 0; }
   }
 
-  /* Custom range: a thumb big enough for a thumb. */
-  .g-scrub input { -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y; }
-  .g-scrub input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--g-line); }
-  .g-scrub input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--g-line); }
-  .g-scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--g-sun); border: 3px solid var(--g-accent); }
-  .g-scrub input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--g-sun); border: 3px solid var(--g-accent); }
 
   /* Places as small pill cards */
   .g-pill-row { display: flex; flex-direction: column; gap: 10px; }
@@ -560,6 +614,8 @@
 @property --g-ground { syntax: "<color>"; inherits: true; initial-value: #FFFAF4; }
 @property --g-surface { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
 @keyframes g-drift { from { transform: translate3d(-68%, 0, 0); opacity: 0; } 14% { opacity: 1; } 86% { opacity: 1; } to { transform: translate3d(106%, 0, 0); opacity: 0; } }
+@keyframes g-now-in { from { opacity: 0; transform: translate3d(0, 4px, 0); } }
+@keyframes g-tide { from { transform: translate3d(-2.5%, 0, 0); } to { transform: translate3d(2.5%, 4%, 0); } }
 @keyframes g-puff { from { transform: translate3d(-5%, 3%, 0) scale(.95, 1.05); } to { transform: translate3d(6%, -3%, 0) scale(1.07, .93); } }
 @property --g-sunk { syntax: "<color>"; inherits: true; initial-value: #F6EBDF; }
 @property --g-ink { syntax: "<color>"; inherits: true; initial-value: #1A0A00; }

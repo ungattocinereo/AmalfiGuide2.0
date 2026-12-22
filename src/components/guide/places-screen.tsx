@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { hoursInfo } from "@/lib/guide/hours";
 import type { GuidePlace, PlaceType } from "@/lib/guide/types";
 import { useGuide } from "./guide-context";
@@ -11,10 +11,16 @@ type Filters = { type: PlaceType | "all"; area: "" | "atrani" | "amalfi" | "beyo
 const NO_FILTERS: Filters = { type: "all", area: "", open: false };
 const TYPES: PlaceType[] = ["eat", "see", "hike", "swim", "shop"];
 
+/** Kept while the guest looks at a place, so going back returns to the same list. */
+let lastFilters = NO_FILTERS;
+
 /** Every place of the guide by section. Filters only: with under thirty places a search adds nothing. */
 export function PlacesScreen() {
     const { sections, now, t } = useGuide();
-    const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+    const [filters, setFilters] = useState<Filters>(lastFilters);
+    useEffect(() => {
+        lastFilters = filters;
+    }, [filters]);
 
     const matches = (place: GuidePlace): boolean => {
         if (filters.type !== "all" && place.type !== filters.type) return false;

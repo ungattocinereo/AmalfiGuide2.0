@@ -1,32 +1,54 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+import { useLocale } from "next-intl";
 import { AREA_NAME, ESSENTIALS, PACK, PLANS } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import { guideStore } from "@/lib/guide/store";
 import type { GuidePlace } from "@/lib/guide/types";
+import { PlaceLink } from "./place-opening";
 import { useGuide } from "./guide-context";
 import { Icon } from "./icons";
-import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick, placeHref } from "./place-bits";
+import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick } from "./place-bits";
+import { useShare } from "./share";
+import { TabLink } from "./tab-view";
 
 function PlaceCheck({ place }: { place: GuidePlace }) {
     const { state } = useGuide();
     return (
         <li className="g-ck" data-done={state.done.has(place.id)}>
             <VisitTick place={place} />
-            <Link href={placeHref(place)}>
+            <PlaceLink place={place}>
                 <Photo place={place} plain sizes="52px" />
                 <span>
                     <strong className="g-name"><PlaceName place={place} /></strong>
                     <span className="g-small g-muted">{AREA_NAME[place.area]}</span>
                 </span>
-            </Link>
+            </PlaceLink>
         </li>
     );
 }
 
+const SHARED = "places";
+const onPopState = (listener: () => void) => {
+    window.addEventListener("popstate", listener);
+    return () => window.removeEventListener("popstate", listener);
+};
+
+/** Places that came with the link of someone's list and are not in this guest's list yet. */
+function useSharedPlaces(): GuidePlace[] {
+    const { byId, state } = useGuide();
+    const search = useSyncExternalStore(onPopState, () => window.location.search, () => "");
+    const ids = new Set((new URLSearchParams(search).get(SHARED) ?? "").split(","));
+    return [...ids].filter((id) => Object.hasOwn(byId, id) && !state.saved.has(id)).map((id) => byId[id]);
+}
+
 /** My list, the ten things not to miss, and what to take before heading out. */
 export function ChecklistScreen() {
-    const { all, byId, state, now, t } = useGuide();
+    const { all, byId, state, now, t, toast } = useGuide();
+    const locale = useLocale();
+    const share = useShare();
+    const shared = useSharedPlaces();
     const mine = all.filter((place) => state.saved.has(place.id));
     const packed = now && state.pack.date === now.date ? state.pack.items : [];
     return (
@@ -46,15 +68,48 @@ export function ChecklistScreen() {
                 <p className="g-small g-muted">
                     {t("guide.game.how")} {t("guide.tab.places")}: {t("guide.days.progress", { n: state.done.size, m: all.length })}.
                 </p>
-                <Link className="g-link-btn" href="/days">
+                <TabLink className="g-link-btn" href="/days">
                     {t("guide.days.title")}
                     <Icon name="next" />
-                </Link>
+                </TabLink>
             </div>
 
             <div>
+            {shared.length ? (
+                <section className="g-block">
+                    <h2 className="g-h-sec">{t("guide.list.shared")}</h2>
+                    <ul className="g-cks">
+                        {shared.map((place) => (
+                            <PlaceCheck key={place.id} place={place} />
+                        ))}
+                    </ul>
+                    <button
+                        type="button"
+                        className="g-btn g-btn-main g-start"
+                        onClick={() => {
+                            guideStore.addSaved(shared.map((place) => place.id));
+                            window.history.replaceState(null, "", window.location.pathname);
+                            toast(t("guide.list.sharedAdded"));
+                        }}
+                    >
+                        {t("guide.list.sharedAdd")}
+                    </button>
+                </section>
+            ) : null}
             <section className="g-block">
-                <h2 className="g-h-sec">{t("guide.list.mine")}</h2>
+                <div className="g-sec-row">
+                    <h2 className="g-h-sec">{t("guide.list.mine")}</h2>
+                    {mine.length ? (
+                        <button
+                            type="button"
+                            className="g-link-btn"
+                            onClick={() => share(t("guide.list.mine"), `${window.location.origin}${getPathname({ href: "/list", locale })}?${SHARED}=${mine.map((place) => place.id).join(",")}`)}
+                        >
+                            <Icon name="share" />
+                            {t("guide.list.share")}
+                        </button>
+                    ) : null}
+                </div>
                 {mine.length ? (
                     <ul className="g-cks">
                         {mine.map((place) => (
@@ -64,7 +119,7 @@ export function ChecklistScreen() {
                 ) : (
                     <div className="g-empty">
                         <p>{t("guide.list.mineEmpty")}</p>
-                        <Link className="g-btn g-btn-main" href="/places">{t("guide.list.browse")}</Link>
+                        <TabLink className="g-btn g-btn-main" href="/places">{t("guide.list.browse")}</TabLink>
                     </div>
                 )}
             </section>

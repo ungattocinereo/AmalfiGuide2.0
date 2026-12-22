@@ -165,8 +165,7 @@
       "now": "Back to now",
       "plan": "What fits today",
       "planTomorrow": "What fits tomorrow",
-      "guide": "The whole guide",
-      "drag": "Swipe the sky to move the sun"
+      "guide": "The whole guide"
     },
     "part": {
       "morning": "Morning",
@@ -174,13 +173,13 @@
       "afternoon": "Afternoon",
       "golden": "Golden hour and sunset",
       "evening": "Evening",
-      "now": "Now",
-      "done": "over"
+      "now": "Now"
     },
     "why": {
       "openUntil": "Open until {t}",
       "opensAt": "Opens at {t}",
-      "best": "Best time: {x}"
+      "best": "Best time: {x}",
+      "closesIn": "Closes in {n} min"
     },
     "game": {
       "lemons": "Lemons: {n}",
@@ -210,7 +209,10 @@
       "directions": "Get directions",
       "more": "Read more",
       "copy": "Copy",
-      "copied": "Copied"
+      "copied": "Copied",
+      "removed": "Removed from my list",
+      "undo": "Undo",
+      "photo": "Open the photo full screen"
     },
     "detail": {
       "tip": "Greg's tip",
@@ -245,7 +247,11 @@
       "essentials": "Ten things not to miss",
       "pack": "Before you head out",
       "packSub": "Resets every morning.",
-      "note": "Ticks are kept on this phone only."
+      "note": "Ticks are kept on this phone only.",
+      "share": "Share my list",
+      "shared": "A list shared with you",
+      "sharedAdd": "Add these places to my list",
+      "sharedAdded": "Added to my list"
     },
     "pack": {
       "water": "Water bottle",

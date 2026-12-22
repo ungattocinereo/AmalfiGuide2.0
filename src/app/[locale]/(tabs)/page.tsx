@@ -1,7 +1,6 @@
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { TodayScreen } from "@/components/guide/today-screen";
 import { routing } from "@/i18n/routing";
 import type { Language } from "@/lib/i18n/types";
 import { parseMarkdownContentForLanguage } from "@/lib/markdown-parser";
@@ -27,12 +26,10 @@ export default async function Home({
   const placesJsonLd = buildPlacesJsonLd(content, locale);
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(placesJsonLd) }}
-      />
-      <TodayScreen />
-    </>
+    // The shell shows the screen itself: see tab-view.tsx.
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(placesJsonLd) }}
+    />
   );
 }
