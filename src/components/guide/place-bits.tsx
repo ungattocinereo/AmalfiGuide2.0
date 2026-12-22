@@ -193,26 +193,32 @@ export function PlacePill({ place }: { place: GuidePlace }) {
     );
 }
 
-/** Lemons, the current rank and how far the next one is. */
-export function Meter() {
+/** Lemons, the current rank and how far the next one is. On the paper sheet the rank is a stamp by the last line. */
+export function Meter({ paper = false }: { paper?: boolean }) {
     const { state, t } = useGuide();
     const lemons = lemonCount(state.done, state.bonus);
     const rank = rankOf(lemons);
     const next = RANKS[rank + 1];
-    const percent = next ? ((lemons - RANKS[rank]) / (next - RANKS[rank])) * 100 : 100;
+    // One lemon to colour in for each step to the next rank. The last rank keeps its full row.
+    const from = next ? RANKS[rank] : RANKS[rank - 1];
+    const slots = (next ?? RANKS[rank]) - from;
+    const rankName = <span className="g-rank">{t(`guide.game.rank${rank}`)}</span>;
     return (
         <div className="g-meter">
             <div className="g-meter-top">
-                <Icon name="lemon" />
+                {paper ? null : <Icon name="lemon" />}
                 <strong>{t("guide.game.lemons", { n: lemons })}</strong>
-                <span>{t(`guide.game.rank${rank}`)}</span>
+                {paper ? null : rankName}
             </div>
-            <div className="g-bar" role="img" aria-label={t("guide.game.lemons", { n: lemons })}>
-                <i style={{ width: `${percent}%` }} />
+            <div className="g-lemons" aria-hidden="true">
+                {Array.from({ length: slots }, (_, i) => <i key={i} data-on={i < lemons - from} />)}
             </div>
-            <p className="g-small g-muted">
-                {next ? t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) }) : t("guide.game.top")}
-            </p>
+            <div className="g-meter-foot">
+                <p className="g-small g-muted">
+                    {next ? t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) }) : t("guide.game.top")}
+                </p>
+                {paper ? rankName : null}
+            </div>
         </div>
     );
 }

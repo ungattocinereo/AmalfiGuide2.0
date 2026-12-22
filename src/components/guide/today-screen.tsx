@@ -376,8 +376,8 @@ export function TodayScreen() {
 
             <div className="g-today-lower">
             <section className="g-block g-block-tight">
-                <div className="g-card">
-                    <Meter />
+                <div className="g-card g-paper">
+                    <Meter paper />
                     {quest ? (
                         <div className="g-quest">
                             <PlaceLink place={quest.place} aria-label={quest.place.name}>
