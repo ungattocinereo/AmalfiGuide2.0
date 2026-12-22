@@ -7,8 +7,8 @@ import { useLanguage } from "@/components/language-context";
 type Toast = "offline" | "online" | null;
 
 // The pill is a short notice, not a banner: it slides in, stays a moment and leaves.
-const OFFLINE_VISIBLE_MS = 3500;
-const ONLINE_VISIBLE_MS = 2200;
+const OFFLINE_VISIBLE_MS = 2000;
+const ONLINE_VISIBLE_MS = 1500;
 // Phones report a brief "offline" when the tab wakes up or the network switches.
 // Only tell the guest when the connection is still gone after this pause.
 const OFFLINE_CONFIRM_MS = 1200;
