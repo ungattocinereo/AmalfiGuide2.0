@@ -215,6 +215,16 @@
   .g-quest .g-ph { flex: none; width: 96px; aspect-ratio: 4 / 5; border-radius: 14px; }
   .g-quest-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .g-quest-body h2 { font: 700 13px var(--g-ui); color: var(--g-ink-2); }
+  /* The lemons block on toDAY is a sheet of handmade Amalfi paper with torn edges. It
+     stays paper on the dark theme too, so it carries its own light set of colours.
+     The sheet is cut in nine (border-image): the edges keep their size and only the
+     middle stretches. The lemon watermark sits whole in the bottom right corner piece. */
+  .g-paper { --g-ink: #1A0A00; --g-ink-2: #5E4636; --g-line: #D9C8AE; --g-accent-ink: #B23500; --g-sun: #F6B93B; --g-t-eat: #B23500; --g-t-see: #85580A; --g-t-hike: #35702F; --g-t-swim: #0B6B6E; --g-t-shop: #8A3B6B; position: relative; isolation: isolate; margin: -8px; padding: 26px 24px 28px; border-radius: 0; background: none; color: var(--g-ink); }
+  .g-paper::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 0 solid transparent; border-image: url("/guide-v2/lemon-paper.webp") 75 200 200 75 fill / 30px 80px 80px 30px stretch; filter: drop-shadow(0 1px 1px rgba(60, 30, 8, .45)) drop-shadow(0 10px 14px rgba(60, 30, 8, .3)); }
+  .dark .g-paper::before { filter: brightness(.97) drop-shadow(0 2px 2px rgba(0, 0, 0, .6)) drop-shadow(0 14px 18px rgba(0, 0, 0, .55)); }
+  @media (min-width: 600px) { .g-paper::before { border-image-source: url("/guide-v2/lemon-paper-wide.webp"); } }
+  /* The rank is a rubber stamp in the corner of the sheet. */
+  .g-paper .g-meter-top span { flex: none; margin: -14px -4px -4px auto; padding: 7px 11px 6px; border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; border-radius: 6px; color: var(--g-accent-ink); font: 900 14px/1 var(--g-display); transform: rotate(-7deg); mix-blend-mode: multiply; }
   .g-stamps { display: flex; gap: 10px; flex-wrap: wrap; }
   .g-stamp { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 2px dashed var(--g-ink-2); color: var(--g-ink-2); opacity: .55; display: grid; place-items: center; align-content: center; font: 900 9px/1 var(--g-display); letter-spacing: .08em; }
   .g-stamp b { font: 900 19px/1 var(--g-display); letter-spacing: 0; }

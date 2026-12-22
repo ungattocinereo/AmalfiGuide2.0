@@ -376,7 +376,7 @@ export function TodayScreen() {
 
             <div className="g-today-lower">
             <section className="g-block g-block-tight">
-                <div className="g-card">
+                <div className="g-card g-paper">
                     <Meter />
                     {quest ? (
                         <div className="g-quest">
