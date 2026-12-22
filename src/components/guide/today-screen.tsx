@@ -290,8 +290,8 @@ function DayBar({ minute, picked, sun, onScrub }: SkyProps & { picked: boolean }
             <div className="g-daybar-times">
                 {sun ? (
                     <>
-                        <span>{t("guide.today.sunrise")} <b>{hhmm(sun.rise)}</b></span>
-                        <span>{t("guide.today.sunsetShort")} <b>{hhmm(sun.set)}</b></span>
+                        <span><Icon name="sunrise" label={t("guide.today.sunrise")} /> <b>{hhmm(sun.rise)}</b></span>
+                        <span><Icon name="sunset" label={t("guide.today.sunsetShort")} /> <b>{hhmm(sun.set)}</b></span>
                     </>
                 ) : null}
             </div>
