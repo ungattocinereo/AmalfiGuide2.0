@@ -330,7 +330,6 @@
   .g-d-body h1 { font: 900 28px/1.15 var(--g-display); letter-spacing: -0.02em; text-wrap: balance; }
   .g-d-body h1 svg.g-ti { width: 24px; height: 24px; margin-left: 8px; vertical-align: -3px; }
   .g-d-where { font-size: 14px; font-weight: 500; color: var(--g-ink-2); margin-top: -8px; }
-  .g-tagline { font: italic 400 17px/1.4 var(--g-display); color: var(--g-ink-2); }
   .g-lead { font-size: 18px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
   .g-facts { display: flex; flex-wrap: wrap; gap: 8px; }
   .g-fact { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 12px; background: var(--g-sunk); font-size: 14px; font-weight: 600; }

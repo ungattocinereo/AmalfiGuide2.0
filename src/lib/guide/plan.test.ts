@@ -13,7 +13,6 @@ const place = (over: Partial<GuidePlace> & Pick<GuidePlace, "id" | "type">): Gui
     image: "/x.webp",
     ai: true,
     category: "",
-    tagline: "",
     blurb: "",
     tip: "",
     maps: null,

@@ -48,7 +48,7 @@ function Fact({ icon, label, children }: { icon?: IconName; label: string; child
 }
 
 /**
- * A place page. Format: name with type icon, where, tagline, the card text as lead,
+ * A place page. Format: name with type icon, where, the card text as lead,
  * fact chips, Greg's tip, then the story in short paragraphs.
  */
 export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle = "", more = [], preview, onBack }: Props) {
@@ -103,7 +103,6 @@ export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle =
             <div className="g-wrap g-d-body">
                 <h1><PlaceName place={place} full /></h1>
                 <p className="g-d-where">{place.category}, {AREA_NAME[place.area]}</p>
-                {place.tagline ? <p className="g-tagline">{place.tagline}</p> : null}
                 <p className="g-lead">{place.blurb}</p>
                 <div className="g-facts">
                     {place.hours ? (
@@ -133,7 +132,7 @@ export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle =
                         </p>
                     </>
                 ) : null}
-                {place.tip && !preview ? (
+                {!preview ? (
                     <aside className="g-tip">
                         <Image src="/guide-v2/greg.webp" alt="" width={40} height={40} />
                         <div>
