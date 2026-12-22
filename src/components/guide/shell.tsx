@@ -18,7 +18,7 @@ const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
 export function TopBar() {
     const { t } = useGuide();
-    const { resolvedTheme, setTheme } = useTheme();
+    const { resolvedTheme, systemTheme, setTheme } = useTheme();
     // The theme is only known in the browser; until then the label must match the server's.
     const dark = useHydrated() && resolvedTheme === "dark";
 
@@ -39,7 +39,8 @@ export function TopBar() {
                     withThemeTransition(
                         () => {
                             setRootTheme(next); // so the change is on screen inside the transition
-                            setTheme(next);
+                            // A choice that matches the phone means "follow the phone", so light chosen by day does not stay on at night.
+                            setTheme(next === systemTheme ? "system" : next);
                         },
                         { x: box.left + box.width / 2, y: box.top + box.height / 2 },
                     );
