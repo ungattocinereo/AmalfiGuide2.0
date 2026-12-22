@@ -255,12 +255,46 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                     </div>
                 ))}
             </div>
-            {sun ? (
-                <div className="g-sky-times">
-                    <span><b>{hhmm(sun.rise)}</b> {t("guide.today.sunrise")}</span>
-                    <span>{t("guide.today.sunsetShort")} <b>{hhmm(sun.set)}</b></span>
-                </div>
-            ) : null}
+        </div>
+    );
+}
+
+const barShare = (minute: number) => (Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, minute)) - SCRUB_MIN) / (SCRUB_MAX - SCRUB_MIN);
+
+/** The day as one bar in the colours of its sky, with the hour on the handle. Sunrise and sunset are named where they fall. */
+function DayBar({ minute, picked, sun, onScrub }: SkyProps & { picked: boolean }) {
+    const { t } = useGuide();
+    const at = minute ?? 720;
+    const up = sun === null || (at >= sun.rise && at <= sun.set);
+    const places = {
+        "--at": barShare(at),
+        ...(sun ? { "--rise": barShare(sun.rise), "--set": barShare(sun.set) } : {}),
+    } as React.CSSProperties;
+    return (
+        <div className="g-daybar" style={places} data-picked={picked || undefined}>
+            <div className="g-daybar-track">
+                <input
+                    type="range"
+                    min={SCRUB_MIN}
+                    max={SCRUB_MAX}
+                    step={5}
+                    value={Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, at))}
+                    aria-label={t("guide.today.scrub")}
+                    aria-valuetext={hhmm(at)}
+                    onChange={(event) => onScrub(Number(event.target.value))}
+                />
+                {minute !== null ? (
+                    <span className="g-daybar-knob" aria-hidden="true"><i data-moon={!up || undefined} />{hhmm(minute)}</span>
+                ) : null}
+            </div>
+            <div className="g-daybar-times">
+                {sun ? (
+                    <>
+                        <span>{t("guide.today.sunrise")} <b>{hhmm(sun.rise)}</b></span>
+                        <span>{t("guide.today.sunsetShort")} <b>{hhmm(sun.set)}</b></span>
+                    </>
+                ) : null}
+            </div>
         </div>
     );
 }
@@ -307,23 +341,13 @@ export function TodayScreen() {
                     <p className="g-today-sub"><b>{headline}</b> {detail}</p>
                 </div>
                 <div>
-                    <Sky minute={minute} sun={sun} onScrub={setPicked} />
-                    <div className="g-scrub">
-                        <input
-                            type="range"
-                            min={SCRUB_MIN}
-                            max={SCRUB_MAX}
-                            step={10}
-                            value={Math.min(SCRUB_MAX, Math.max(SCRUB_MIN, minute ?? 720))}
-                            aria-label={t("guide.today.scrub")}
-                            onChange={(event) => setPicked(Number(event.target.value))}
-                        />
-                        <output>{minute !== null ? hhmm(minute) : ""}</output>
+                    <div className="g-sky-box">
+                        <Sky minute={minute} sun={sun} onScrub={setPicked} />
                         {picked !== null ? (
-                            <button type="button" className="g-link-btn" onClick={() => setPicked(null)}>{t("guide.today.now")}</button>
+                            <button type="button" className="g-sky-now" onClick={() => setPicked(null)}>{t("guide.today.now")}</button>
                         ) : null}
                     </div>
-                    <p className="g-small g-muted g-sky-hint">{t("guide.today.drag")}</p>
+                    <DayBar minute={minute} picked={picked !== null} sun={sun} onScrub={setPicked} />
                 </div>
             </div>
 
