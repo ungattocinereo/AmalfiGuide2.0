@@ -1,5 +1,5 @@
 /* Guide v2: a phone app shell. One column, left aligned, thumb-zone tab bar.
-   The day's sun arc over the Atrani watercolor is the one loud element;
+   The living sky behind the Atrani watercolor is the one loud element;
    cards carry large photos, a name with a type icon, and three lines of text.
    Classes are prefixed g- and live in the components layer, so Tailwind
    utilities used elsewhere still win over them. */
@@ -16,8 +16,6 @@
   --g-sea: #0B6B6E;         /* majolica green-blue: open, go, water */
   --g-sea-wash: #E1F1EF;
   --g-sun: #F6B93B;
-  --g-sky: #FBEEDC;
-  --g-sky-ink: #6A5244;
   --g-t-eat: #C23A00; --g-t-see: #96660A; --g-t-hike: #3F7A3A; --g-t-swim: #0B6B6E; --g-t-shop: #8A3B6B;
   --g-display: var(--font-merriweather), Georgia, "Times New Roman", serif;
   --g-ui: var(--font-golos), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -28,7 +26,7 @@
 .dark {
   --g-ground: #1A0A00; --g-surface: #27130A; --g-sunk: #120600; --g-ink: #FDF6F0; --g-ink-2: #C9B2A3;
   --g-line: #43261A; --g-accent: #F43600; --g-accent-ink: #FF8E63;
-  --g-sea: #72D1C8; --g-sea-wash: #12322F; --g-sun: #FFC857; --g-sky: #2B150B; --g-sky-ink: #C9B2A3;
+  --g-sea: #72D1C8; --g-sea-wash: #12322F; --g-sun: #FFC857;
   --g-t-eat: #FF8E63; --g-t-see: #FFC857; --g-t-hike: #8FD08A; --g-t-swim: #72D1C8; --g-t-shop: #E79AC6;
 }
 
@@ -80,29 +78,86 @@
   .g-mark b { font-weight: 900; }
   .g-today-date { font-size: 14px; font-weight: 500; color: var(--g-ink-2); }
   .g-today-date::first-letter { text-transform: uppercase; }
-  .g-today-sub { font-size: 16px; color: var(--g-ink-2); }
+  .g-today-sub { min-height: 1.5em; font-size: 16px; color: var(--g-ink-2); }
   .g-today-sub b { color: var(--g-ink); font-weight: 700; }
-  .g-sky { position: relative; margin-top: 19%; border-radius: 22px; background: var(--g-sky); color: var(--g-sky-ink); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transition: background-color .6s ease, color .6s ease; }
+  /* The sky card. Every layer is still; useSkyPainter only sets the custom properties
+     below, and they drive opacity and transform. Units: the card is 360 by 278. */
+  .g-sky { position: relative; aspect-ratio: 360 / 278; color: #33252B; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: color .6s ease; }
   .g-sky:active { cursor: grabbing; }
-  .g-sky[data-phase="golden"] { --g-sky: #FAD3B0; --g-sky-ink: #6B3A1C; }
-  .g-sky[data-phase="night"] { --g-sky: #141A33; --g-sky-ink: #C9D0EA; }
-  .g-sky svg { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .g-sky .g-arc-base { fill: none; stroke: currentColor; stroke-opacity: .28; stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
-  .g-sky .g-arc-done { fill: none; stroke: var(--g-accent); stroke-width: 2.5; stroke-linecap: round; transition: opacity .3s; }
-  .g-sky .g-horizon { stroke: currentColor; stroke-opacity: .28; stroke-width: 1; }
-  .g-sky .g-sun { fill: var(--g-sun); stroke: var(--g-accent); stroke-width: 2; transition: opacity .3s; }
-  .g-sky .g-stars { fill: #F4E9C9; opacity: 0; transition: opacity .6s; }
-  .g-sky .g-moon { fill: #F4E9C9; opacity: 0; transition: opacity .6s; }
-  .g-sky[data-phase="night"] .g-stars, .g-sky[data-phase="night"] .g-moon { opacity: 1; }
-  .g-sky text { font: 600 11px var(--g-ui); fill: currentColor; }
-  .g-sky .g-t-big { font: 700 13px var(--g-ui); }
-  /* The town is taller than the card: it stands on the horizon line and its bell tower rises above the frame. */
-  .g-sky-art { position: absolute; left: 50%; bottom: 16.7%; width: 68%; aspect-ratio: 900 / 908; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
-  .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: translateY(18px) scale(.95); transform-origin: 50% 100%; transition: opacity .7s ease, transform .9s cubic-bezier(.2, .8, .2, 1), filter .7s ease; }
-  .g-sky-art img[data-in] { transform: none; }
-  .g-sky:not([data-phase="night"]) .g-sky-art .g-day[data-in] { opacity: 1; }
-  .g-sky[data-phase="golden"] .g-sky-art .g-day { filter: sepia(.22) saturate(1.2); }
-  .g-sky[data-phase="night"] .g-sky-art .g-night[data-in] { opacity: 1; }
+  .g-sky[data-ink="light"] { color: #F1EEFB; }
+  .g-sky i { display: block; }
+  .g-sky-card { position: absolute; inset: 7.2% 0 0; border-radius: 22px; overflow: hidden; isolation: isolate; }
+  /* Sky and water meet at the waterline. The air is measured from the card's own top edge. */
+  .g-sky-air { position: absolute; inset: 0 0 13.6%; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
+  .g-water { position: absolute; inset: 86.4% 0 0; overflow: hidden; background: linear-gradient(#A5CFD2, #C4DFDC); }
+  .g-wash { position: absolute; inset: 0; }
+  .g-wash-dawn { opacity: var(--dawn); background: linear-gradient(#B9B6DC, #F3C3C6 48%, #FFD9A0); }
+  .g-wash-golden { opacity: var(--golden); background: linear-gradient(#8E9CCB, #F2A48C 45%, #FFC46B); }
+  .g-wash-dusk { opacity: var(--dusk); background: linear-gradient(#2F3270, #84528F 55%, #F08A6A); }
+  .g-wash-night { opacity: var(--night); background: linear-gradient(#0B1030, #1A2655 60%, #36437A); }
+  .g-water .g-wash-dawn { background: linear-gradient(#F2C2B4, #D9C3D2); }
+  .g-water .g-wash-golden { background: linear-gradient(#F5A978, #E0A0A0); }
+  .g-water .g-wash-dusk { background: linear-gradient(#A9617E, #5A4684); }
+  .g-water .g-wash-night { background: linear-gradient(#1B2856, #0E1537); }
+  .g-stars { position: absolute; left: 0; bottom: -15.7%; width: 100%; fill: #FFF3D0; opacity: var(--night); }
+  .g-clouds { position: absolute; inset: 0 auto 0 0; width: 440%; opacity: calc(.62 - .48 * var(--night)); background: url(/guide-v2/sky-clouds.webp) 0 0 / 50% 100% repeat-x; transform: translate3d(calc(var(--drift) * .5), 0, 0); }
+  /* An orbit is a layer as large as the whole sky, so moving it by a share of itself puts its corner at that point. */
+  .g-orbit { position: absolute; left: 0; bottom: -15.7%; width: 100%; aspect-ratio: 360 / 278; will-change: transform; }
+  .g-orbit > * { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+  .g-orbit-sun { transform: translate3d(var(--sun-x), var(--sun-y), 0); opacity: var(--sun-up); }
+  .g-orbit-moon { transform: translate3d(var(--moon-x), var(--moon-y), 0); opacity: var(--moon-up); }
+  .g-orbit-moon svg { width: 17%; aspect-ratio: 1; fill: #FFF3D0; background: radial-gradient(closest-side, rgba(255, 243, 208, .34), rgba(255, 243, 208, .1) 55%, transparent); }
+  .g-glow { width: 78%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 253, 240, .95), rgba(255, 251, 232, .5) 26%, rgba(255, 250, 235, .16) 58%, transparent); }
+  .g-glow-warm { opacity: var(--sun-low); background: radial-gradient(closest-side, rgba(255, 236, 180, .95), rgba(255, 196, 104, .55) 28%, rgba(255, 150, 84, .2) 60%, transparent); }
+  .g-disc { width: 8.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFF6D6, #FFD25E 55%, #FBB03A); }
+  .g-disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #FFB45A, #F43600); opacity: var(--sun-low); }
+  /* The path of light on the water, under the sun or the moon. */
+  .g-glitter { position: absolute; inset: 0; }
+  .g-glitter i { position: absolute; left: -17%; top: 0; width: 34%; height: 100%; background: repeating-linear-gradient(transparent 0 2px, currentColor 2px 3.5px, transparent 3.5px 6px); -webkit-mask-image: radial-gradient(50% 100% at 50% 0, #000, transparent); mask-image: radial-gradient(50% 100% at 50% 0, #000, transparent); }
+  .g-glitter-sun { color: #FFF1C2; transform: translate3d(var(--sun-x), 0, 0); opacity: calc(var(--sun-up) * (.35 + .35 * var(--sun-low))); }
+  .g-glitter-moon { color: #E9E6FF; transform: translate3d(var(--moon-x), 0, 0); opacity: calc(var(--moon-up) * .45); }
+  .g-water-lights { position: absolute; left: 22%; width: 56%; inset-block: 0; opacity: var(--light-3); background: radial-gradient(50% 100% at 50% 0, rgba(255, 176, 74, .5), transparent); }
+
+  /* The town, day under night. It stands on the waterline and its bell tower rises above the card. */
+  .g-sky-art { position: absolute; left: 50%; bottom: 10%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+  .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .g-sky-art .g-day { transition: opacity .5s ease; }
+  .g-sky-art .g-day[data-in] { opacity: 1; }
+  .g-sky-art .g-night[data-in] { opacity: var(--town); }
+  .g-shade { position: absolute; inset: 0; -webkit-mask: url(/guide-v2/atrani-shape.webp) 0 0 / 100% 100% no-repeat; mask: url(/guide-v2/atrani-shape.webp) 0 0 / 100% 100% no-repeat; }
+  .g-shade-l { opacity: var(--shade-l); background: linear-gradient(80deg, rgba(74, 58, 128, .5) 10%, transparent 62%); }
+  .g-shade-r { opacity: var(--shade-r); background: linear-gradient(-80deg, rgba(74, 58, 128, .5) 10%, transparent 62%); }
+  /* Multiplied, so the ink lines of the drawing stay crisp under the evening colour. */
+  .g-shade-warm { mix-blend-mode: multiply; opacity: max(var(--dawn) * .7, var(--golden)); background: linear-gradient(#FFC2A4, #FFDCA8); }
+  .g-shade-dusk { mix-blend-mode: multiply; opacity: calc(var(--dusk) * (1 - var(--town))); background: linear-gradient(#8E84C6, #B083B4); }
+  .g-lit { position: absolute; inset: 0; background: url(/guide-v2/atrani-lights.webp) 0 0 / 100% 100% no-repeat; }
+  .g-lit-1 { opacity: var(--light-1); clip-path: inset(0 0 67%); }
+  .g-lit-2 { opacity: var(--light-2); clip-path: inset(33% 0 34%); }
+  .g-lit-3 { opacity: var(--light-3); clip-path: inset(66% 0 0); }
+  /* Near clouds. The moving parts only slide and fade, which the phone's graphics chip does by itself; the colour sits on the still <i>. */
+  .g-front { position: absolute; inset: -9% calc(-1 * var(--g-gut-r)) 8% calc(-1 * var(--g-gut-l)); overflow: hidden; pointer-events: none; }
+  .g-cloud { position: absolute; left: 0; width: 100%; aspect-ratio: 4 / 1; animation: g-drift 150s linear infinite; will-change: transform, opacity; }
+  .g-cloud-1 { --w: 52%; top: 3%; animation-delay: -75s; }
+  .g-cloud-2 { --w: 38%; top: 54%; animation-duration: 210s; animation-delay: -58s; }
+  .g-cloud-3 { --w: 34%; top: 33%; animation-duration: 180s; animation-delay: -146s; }
+  .g-puff { position: absolute; left: 0; top: 0; width: var(--w); aspect-ratio: 620 / 260; animation: g-puff 19s ease-in-out infinite alternate; will-change: transform; }
+  .g-puff-b { left: 9%; top: 9%; animation-duration: 27s; animation-direction: alternate-reverse; }
+  .g-puff i { width: 100%; height: 100%; background: url(/guide-v2/cloud-1.webp) 0 0 / 100% 100% no-repeat; opacity: calc(.46 - .18 * var(--night)); --warm: max(0, var(--golden) - var(--dusk), .6 * var(--dawn) - var(--dusk)); filter: sepia(calc(.62 * var(--warm))) saturate(calc(1 + var(--warm) + .6 * var(--dusk) + .5 * var(--night))) hue-rotate(calc(-34deg * var(--warm) + 26deg * var(--dusk))) brightness(calc(1 - .18 * var(--dusk) * (1 - var(--night)) - .4 * var(--night))); }
+  .g-puff-b i { background-image: url(/guide-v2/cloud-3.webp); opacity: calc(.28 - .11 * var(--night)); }
+  .g-cloud-2 .g-puff i { background-image: url(/guide-v2/cloud-2.webp); }
+  .g-cloud-2 .g-puff-b i { background-image: url(/guide-v2/cloud-1.webp); transform: scaleX(-1); }
+  .g-cloud-3 .g-puff i { background-image: url(/guide-v2/cloud-3.webp); transform: scaleX(-1); }
+  .g-cloud-3 .g-puff-b i { background-image: url(/guide-v2/cloud-2.webp); }
+  @media (min-width: 900px) { .g-front { inset-inline: -6%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); } }
+  @media (prefers-reduced-motion: reduce) {
+    .g-cloud, .g-puff { animation: none; }
+    .g-cloud-1 { transform: translate3d(19%, 0, 0); }
+    .g-cloud-2 { transform: translate3d(-20%, 0, 0); }
+    .g-cloud-3 { transform: translate3d(73%, 0, 0); }
+  }
+  .g-sky-times { position: absolute; inset: auto 0 0; height: 12.6%; padding-inline: 14px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
+  .g-sky-times b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .g-sky-times span { display: inline-flex; align-items: baseline; gap: 6px; }
   .g-sky-hint { padding-bottom: 2px; }
   .g-scrub { display: flex; align-items: center; gap: 12px; padding-block: 12px 4px; }
   .g-scrub input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--g-accent); }
@@ -504,6 +559,8 @@
 /* The palette is registered as colours, so switching the theme fades every surface at once. */
 @property --g-ground { syntax: "<color>"; inherits: true; initial-value: #FFFAF4; }
 @property --g-surface { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@keyframes g-drift { from { transform: translate3d(-68%, 0, 0); opacity: 0; } 14% { opacity: 1; } 86% { opacity: 1; } to { transform: translate3d(106%, 0, 0); opacity: 0; } }
+@keyframes g-puff { from { transform: translate3d(-5%, 3%, 0) scale(.95, 1.05); } to { transform: translate3d(6%, -3%, 0) scale(1.07, .93); } }
 @property --g-sunk { syntax: "<color>"; inherits: true; initial-value: #F6EBDF; }
 @property --g-ink { syntax: "<color>"; inherits: true; initial-value: #1A0A00; }
 @property --g-ink-2 { syntax: "<color>"; inherits: true; initial-value: #6A5244; }
