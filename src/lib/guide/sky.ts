@@ -14,16 +14,14 @@ const smooth = (a: number, b: number, v: number) => {
 const swell = (a: number, b: number, c: number, d: number, v: number) => smooth(a, b, v) * (1 - smooth(c, d, v));
 
 /**
- * The way across the sky, for the sun by day and the moon by night. It lifts slowly
- * out of the sea, climbs in the open sky beside the town, glides over the roofs,
- * passes behind the bell tower and settles back into the water.
+ * The way across the sky, for the sun by day and the moon by night. One swing
+ * with no level stretch: out of the sea on the left, up along the outline of the
+ * town, over the crest just before the bell tower, and down behind the houses.
  * x runs evenly with time, so a finger dragged across the sky keeps pace with it.
  */
 export function skyPath(u: number): [number, number] {
-    const k = clamp(Math.min(u, 1 - u) / 0.34);
-    const climb = 0.6 * k * k * (3 - 2 * k) + 0.4 * k * (2 - k);
-    const height = -0.08 + climb + 0.08 * Math.sin(Math.PI * clamp(u));
-    return [24 + 312 * u, SKY.horizon - 198 * height];
+    const swing = Math.sin(Math.PI * Math.pow(clamp(u), 1.12));
+    return [24 + 312 * u, SKY.horizon + 17 - 217 * Math.pow(Math.max(0, swing), 1.25)];
 }
 
 export type SkyLook = {

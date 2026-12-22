@@ -10,6 +10,14 @@ describe("skyPath", () => {
         for (let u = 0; u <= 1; u += 0.01) expect(skyPath(u)[1]).toBeGreaterThan(20 + 15);
     });
 
+    it("never runs level: it climbs to one crest and then falls", () => {
+        const heights = Array.from({ length: 51 }, (_, i) => skyPath(i / 50)[1]);
+        const crest = heights.indexOf(Math.min(...heights));
+        for (let i = 1; i <= 50; i++) expect(heights[i] < heights[i - 1]).toBe(i <= crest);
+        // Nowhere near the crest does it stay within a sun's width for more than a third of the day.
+        expect(heights.filter((y) => y - heights[crest] < 30).length).toBeLessThan(18);
+    });
+
     it("moves evenly from left to right", () => {
         expect(skyPath(0.5)[0]).toBeCloseTo(SKY.width / 2);
         expect(skyPath(0.75)[0] - skyPath(0.5)[0]).toBeCloseTo(skyPath(0.5)[0] - skyPath(0.25)[0]);

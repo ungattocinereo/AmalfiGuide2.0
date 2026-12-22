@@ -134,6 +134,27 @@
   .g-lit-1 { opacity: var(--light-1); clip-path: inset(0 0 67%); }
   .g-lit-2 { opacity: var(--light-2); clip-path: inset(33% 0 34%); }
   .g-lit-3 { opacity: var(--light-3); clip-path: inset(66% 0 0); }
+  /* Near clouds. The moving parts only slide and fade, which the phone's graphics chip does by itself; the colour sits on the still <i>. */
+  .g-front { position: absolute; inset: -9% calc(-1 * var(--g-gut-r)) 8% calc(-1 * var(--g-gut-l)); overflow: hidden; pointer-events: none; }
+  .g-cloud { position: absolute; left: 0; width: 100%; aspect-ratio: 4 / 1; animation: g-drift 150s linear infinite; will-change: transform, opacity; }
+  .g-cloud-1 { --w: 64%; top: 1%; animation-delay: -75s; }
+  .g-cloud-2 { --w: 50%; top: 50%; animation-duration: 210s; animation-delay: -58s; }
+  .g-cloud-3 { --w: 46%; top: 29%; animation-duration: 180s; animation-delay: -146s; }
+  .g-puff { position: absolute; left: 0; top: 0; width: var(--w); aspect-ratio: 620 / 260; animation: g-puff 19s ease-in-out infinite alternate; will-change: transform; }
+  .g-puff-b { left: 9%; top: 9%; animation-duration: 27s; animation-direction: alternate-reverse; }
+  .g-puff i { width: 100%; height: 100%; background: url(/guide-v2/cloud-1.webp) 0 0 / 100% 100% no-repeat; opacity: calc(.66 - .26 * var(--night)); --warm: max(0, var(--golden) - var(--dusk), .6 * var(--dawn) - var(--dusk)); filter: sepia(calc(.62 * var(--warm))) saturate(calc(1 + var(--warm) + .6 * var(--dusk) + .5 * var(--night))) hue-rotate(calc(-34deg * var(--warm) + 26deg * var(--dusk))) brightness(calc(1 - .18 * var(--dusk) * (1 - var(--night)) - .4 * var(--night))); }
+  .g-puff-b i { background-image: url(/guide-v2/cloud-3.webp); opacity: calc(.5 - .2 * var(--night)); }
+  .g-cloud-2 .g-puff i { background-image: url(/guide-v2/cloud-2.webp); }
+  .g-cloud-2 .g-puff-b i { background-image: url(/guide-v2/cloud-1.webp); transform: scaleX(-1); }
+  .g-cloud-3 .g-puff i { background-image: url(/guide-v2/cloud-3.webp); transform: scaleX(-1); }
+  .g-cloud-3 .g-puff-b i { background-image: url(/guide-v2/cloud-2.webp); }
+  @media (min-width: 900px) { .g-front { inset-inline: -6%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); } }
+  @media (prefers-reduced-motion: reduce) {
+    .g-cloud, .g-puff { animation: none; }
+    .g-cloud-1 { transform: translate3d(19%, 0, 0); }
+    .g-cloud-2 { transform: translate3d(-20%, 0, 0); }
+    .g-cloud-3 { transform: translate3d(73%, 0, 0); }
+  }
   .g-sky-times { position: absolute; inset: auto 0 0; height: 12.6%; padding-inline: 14px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
   .g-sky-times b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .g-sky-times span { display: inline-flex; align-items: baseline; gap: 6px; }
@@ -538,6 +559,8 @@
 /* The palette is registered as colours, so switching the theme fades every surface at once. */
 @property --g-ground { syntax: "<color>"; inherits: true; initial-value: #FFFAF4; }
 @property --g-surface { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@keyframes g-drift { from { transform: translate3d(-68%, 0, 0); opacity: 0; } 14% { opacity: 1; } 86% { opacity: 1; } to { transform: translate3d(106%, 0, 0); opacity: 0; } }
+@keyframes g-puff { from { transform: translate3d(-5%, 3%, 0) scale(.95, 1.05); } to { transform: translate3d(6%, -3%, 0) scale(1.07, .93); } }
 @property --g-sunk { syntax: "<color>"; inherits: true; initial-value: #F6EBDF; }
 @property --g-ink { syntax: "<color>"; inherits: true; initial-value: #1A0A00; }
 @property --g-ink-2 { syntax: "<color>"; inherits: true; initial-value: #6A5244; }

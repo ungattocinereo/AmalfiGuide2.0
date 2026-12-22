@@ -29,6 +29,8 @@ const STARS: [number, number, number][] = [
 /** Before the clock is known the card shows this sunrise, and the day plays on from it. */
 const FIRST_LIGHT = skyVars(0, { rise: 0, set: 720 }) as React.CSSProperties;
 const INTRO_MS = 2600;
+/** Clock minutes in which a near cloud crosses the card once when the guest moves time. */
+const CLOUD_LAP = 900;
 /** The day plays through once per visit, not on every return to this tab. */
 let introPlayed = false;
 
@@ -61,7 +63,17 @@ function useSkyPainter(minute: number | null, sun: SunTimes | null) {
     useEffect(() => {
         const node = ref.current;
         if (!node || minute === null || !sun) return;
+        // The wind blows by itself; when time runs, the near clouds run with it.
+        const wind = (minutes: number) => {
+            for (const animation of node.getAnimations?.({ subtree: true }) ?? []) {
+                if (!(animation instanceof CSSAnimation) || animation.animationName !== "g-drift") continue;
+                const lap = Number(animation.effect?.getTiming().duration);
+                const at = Number(animation.currentTime ?? 0) + (minutes / CLOUD_LAP) * lap;
+                animation.currentTime = ((at % lap) + lap) % lap;
+            }
+        };
         const paint = (value: number) => {
+            if (shown.current !== null && shown.current !== value) wind(value - shown.current);
             shown.current = value;
             for (const [name, text] of Object.entries(skyVars(value, sun))) node.style.setProperty(name, text);
         };
@@ -73,6 +85,8 @@ function useSkyPainter(minute: number | null, sun: SunTimes | null) {
         if (shown.current === null) {
             introPlayed = true;
             intro.current = { start: performance.now(), to: minute };
+            // Wound back by as much as the opening adds, so it ends on the composition set in guide.css.
+            wind(sun.rise - minute);
             paint(sun.rise);
         } else if (intro.current && Math.abs(intro.current.to - minute) > 2) {
             // The guest took hold of the sun before the opening was over.
@@ -222,6 +236,15 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                 <i className="g-lit g-lit-1" />
                 <i className="g-lit g-lit-2" />
                 <i className="g-lit g-lit-3" />
+            </div>
+            {/* Near clouds, in front of the town and past the edges of the card. Each is two washes that shift against each other, so its shape keeps changing. */}
+            <div className="g-front" aria-hidden="true">
+                {[1, 2, 3].map((n) => (
+                    <div key={n} className={`g-cloud g-cloud-${n}`}>
+                        <div className="g-puff"><i /></div>
+                        <div className="g-puff g-puff-b"><i /></div>
+                    </div>
+                ))}
             </div>
             {sun ? (
                 <div className="g-sky-times">
