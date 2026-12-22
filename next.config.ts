@@ -19,9 +19,17 @@ const withSerwist = withSerwistInit({
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    qualities: [65, 75, 80],
+    // Every width, quality and format of a picture is a separate paid
+    // transformation on Vercel, so keep the list short.
+    deviceSizes: [640, 828, 1200],
+    imageSizes: [64, 128, 256, 384],
+    qualities: [75],
+    // Only the guide's own pictures can go through the optimizer.
+    localPatterns: [
+      { pathname: '/guide-v2/**', search: '' },
+      { pathname: '/guide-webp/**', search: '' },
+      { pathname: '/images/**', search: '' },
+    ],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
 };

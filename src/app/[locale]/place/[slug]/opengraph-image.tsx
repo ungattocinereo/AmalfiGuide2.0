@@ -9,9 +9,14 @@ export const alt = "Amalfi.Day place card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Intentionally no generateStaticParams — the OG cards are rendered on demand
-// and cached at the edge. Pre-rendering 168 PNGs per build blew past Vercel's
-// free-tier upload quota; dynamic generation is both lighter and fresher.
+// The empty list means: draw no cards during the build (168 PNGs blew past
+// Vercel's free-tier upload quota), draw each one on its first request, then
+// keep it. Without this export every request draws the card again.
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+    return [];
+}
 
 /**
  * Editorial OG card: brand-colored gradient background + category kicker +
