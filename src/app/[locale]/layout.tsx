@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Golos_Text, Merriweather } from "next/font/google";
 import "../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { DROP_STALE_LIGHT } from "@/components/guide/theme";
 import { LanguageProvider } from "@/components/language-context";
 import { EnvironmentBadge } from "@/components/environment-badge";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -223,6 +224,7 @@ export default async function LocaleLayout({
             })
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: DROP_STALE_LIGHT }} />
       </head>
       <body className="antialiased">
         <a

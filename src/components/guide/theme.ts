@@ -4,6 +4,13 @@ type ViewTransitionDocument = Document & {
 
 export type ThemeName = "light" | "dark";
 
+/**
+ * Runs once per browser, before next-themes reads the saved theme. The button used to
+ * save "light" even when the phone was light too, which kept the guide light after the
+ * phone went dark. Those old values are dropped, so the guide follows the phone again.
+ */
+export const DROP_STALE_LIGHT = `try{if(!localStorage.getItem("theme-follows")){localStorage.setItem("theme-follows","1");if(localStorage.getItem("theme")==="light")localStorage.removeItem("theme")}}catch(e){}`;
+
 /** Puts the theme class on <html>, the same way next-themes does. The class also sets color-scheme, in globals.css. */
 export function setRootTheme(theme: ThemeName) {
     const root = document.documentElement;
