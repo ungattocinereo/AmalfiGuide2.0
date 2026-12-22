@@ -18,6 +18,13 @@ export function generateStaticParams() {
     return [];
 }
 
+// ImageResponse says "max-age=0" by default, and Vercel then treats the kept
+// card as stale and redraws it after every request. s-maxage lets it stay.
+const responseInit = {
+    ...size,
+    headers: { "Cache-Control": "public, max-age=86400, s-maxage=31536000" },
+};
+
 /**
  * Editorial OG card: brand-colored gradient background + category kicker +
  * place name + tagline + brand footer. Photo-less by design because next/og's
@@ -31,7 +38,7 @@ export default async function OgImage({
 }) {
     const { locale, slug } = await params;
     if (!hasLocale(routing.locales, locale)) {
-        return new ImageResponse(<div style={{ width: "100%", height: "100%", background: "#1a0a00" }} />, size);
+        return new ImageResponse(<div style={{ width: "100%", height: "100%", background: "#1a0a00" }} />, responseInit);
     }
 
     const place = findPlaceBySlug(locale as Language, slug);
@@ -47,7 +54,7 @@ export default async function OgImage({
                     }}
                 />
             ),
-            size,
+            responseInit,
         );
     }
 
@@ -182,6 +189,6 @@ export default async function OgImage({
                 </div>
             </div>
         ),
-        size,
+        responseInit,
     );
 }
