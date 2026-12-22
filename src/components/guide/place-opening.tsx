@@ -38,6 +38,9 @@ const close = () => {
     if (store.opening) set({ opening: null });
 };
 
+/** True while a tapped place is on screen ahead of its page. */
+export const isPlaceOpening = () => store.opening !== null;
+
 export function useThumb(place: GuidePlace): string | null {
     const { thumb } = useStore();
     return thumb?.id === place.id ? thumb.src : null;

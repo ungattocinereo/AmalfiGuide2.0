@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { AREA_NAME } from "@/data/guide-meta";
 import { useRouter } from "@/i18n/navigation";
 import type { PlaceLink } from "@/lib/guide/data";
@@ -12,7 +12,7 @@ import type { GuidePlace } from "@/lib/guide/types";
 import { routeAssets } from "@/lib/place-routes";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
-import { useThumb } from "./place-opening";
+import { isPlaceOpening, useThumb } from "./place-opening";
 import { PlaceName, PlaceRow, SaveButton } from "./place-bits";
 
 const MapboxRouteMap = dynamic(() => import("@/components/mapbox-route-map").then((mod) => mod.MapboxRouteMap), { ssr: false });
@@ -27,6 +27,16 @@ type Props = {
     preview?: boolean;
     onBack?: () => void;
 };
+
+/**
+ * Whether going back stays in the guide. A guest who came by a link from a chat or a
+ * search has another site behind them. Browsers without the Navigation API can only
+ * tell that there is something to go back to.
+ */
+function canGoBack(): boolean {
+    const { navigation } = window as Window & { navigation?: { canGoBack: boolean } };
+    return navigation ? navigation.canGoBack : window.history.length > 1;
+}
 
 function Fact({ icon, label, children }: { icon?: IconName; label: string; children: React.ReactNode }) {
     return (
@@ -54,9 +64,23 @@ export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle =
 
     const back = () => {
         if (onBack) onBack();
-        else if (window.history.length > 1) router.back();
+        else if (canGoBack()) router.back();
         else router.push("/places");
     };
+    const onEscape = useEffectEvent((event: KeyboardEvent) => {
+        if (event.key !== "Escape" || event.repeat || event.isComposing) return;
+        // The place opening on top of this page is the one to close.
+        if (!preview && isPlaceOpening()) return;
+        // A dialog over the place closes first, by its own handler.
+        if (document.querySelector('[aria-modal="true"]:not([aria-hidden="true"])')) return;
+        back();
+    });
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => onEscape(event);
+        // Capture: asks about dialogs before they have closed themselves.
+        window.addEventListener("keydown", onKey, true);
+        return () => window.removeEventListener("keydown", onKey, true);
+    }, []);
     const share = () => {
         const done = () => toast(t("placeDetails.linkCopied"));
         if (navigator.share) navigator.share({ title: place.name, url: window.location.href }).catch(() => {});
