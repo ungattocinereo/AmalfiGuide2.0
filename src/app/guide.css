@@ -85,19 +85,19 @@
   .g-sky { position: relative; aspect-ratio: 360 / 278; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .g-sky:active { cursor: grabbing; }
   .g-sky i { display: block; }
-  .g-sky-card { position: absolute; inset: 7.2% 0 4%; border-radius: 22px 22px 0 0; overflow: hidden; isolation: isolate; }
-  /* The sea lies at the level painted under the far tower on the left: the sun sinks behind it, and towards the viewer it thins out into the page. */
-  .g-sky-air { position: absolute; inset: 0 0 15.4%; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
+  .g-sky-card { position: absolute; inset: 7.2% 0 6.5%; border-radius: 22px; overflow: hidden; isolation: isolate; }
+  /* The sea lies at the level painted under the far tower on the left: the sun sinks behind it. It keeps its full colour down to the card's edge, because a fade into the page turns muddy on the dark theme. */
+  .g-sky-air { position: absolute; inset: 0 0 13%; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
   .g-wash { position: absolute; inset: 0; }
   .g-wash-dawn { opacity: var(--dawn); background: linear-gradient(#B9B6DC, #F3C3C6 48%, #FFD9A0); }
   .g-wash-golden { opacity: var(--golden); background: linear-gradient(#8E9CCB, #F2A48C 45%, #FFC46B); }
   .g-wash-dusk { opacity: var(--dusk); background: linear-gradient(#2F3270, #84528F 55%, #F08A6A); }
   .g-wash-night { opacity: var(--night); background: linear-gradient(#0B1030, #1A2655 60%, #36437A); }
-  .g-sea { position: absolute; inset: 83.2% 0 0; overflow: hidden; background: linear-gradient(#A9CFDB, #C6E1E3); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 34%, transparent 96%); mask-image: linear-gradient(transparent, #000 9%, #000 34%, transparent 96%); }
-  .g-sea .g-wash-dawn { background: linear-gradient(#D9B4BE, #EBCFCB); }
-  .g-sea .g-wash-golden { background: linear-gradient(#D9927F, #F0BE98); }
-  .g-sea .g-wash-dusk { background: linear-gradient(#6E4A80, #A66C8A); }
-  .g-sea .g-wash-night { background: linear-gradient(#1D2A5C, #2A3768); }
+  .g-sea { position: absolute; inset: 85.6% 0 0; overflow: hidden; background: linear-gradient(#B4D6DF, #93C3CF); -webkit-mask-image: linear-gradient(transparent, #000 11%); mask-image: linear-gradient(transparent, #000 11%); }
+  .g-sea .g-wash-dawn { background: linear-gradient(#DDB9C2, #B99DBB); }
+  .g-sea .g-wash-golden { background: linear-gradient(#EBA98A, #CC8784); }
+  .g-sea .g-wash-dusk { background: linear-gradient(#77507F, #46356F); }
+  .g-sea .g-wash-night { background: linear-gradient(#25336A, #131C47); }
   .g-sea-tide { position: absolute; inset: 0 -6%; background: url(/guide-v2/sea.webp) 0 0 / 100% 100% no-repeat; opacity: calc(.8 - .45 * var(--night) - .25 * var(--dusk)); animation: g-tide 14s ease-in-out infinite alternate; will-change: transform; }
   .g-sea-shine { position: absolute; inset: 0; }
   .g-sea-shine i { position: absolute; left: -16%; top: -40%; width: 32%; height: 140%; background: radial-gradient(closest-side, currentColor, transparent); }
@@ -116,7 +116,7 @@
   .g-disc { width: 8.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFF6D6, #FFD25E 55%, #FBB03A); }
   .g-disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #FFB45A, #F43600); opacity: var(--sun-low); }
   /* The town, day under night. Its foot fades into the haze and its bell tower rises above the card. */
-  .g-sky-art { position: absolute; left: 50%; bottom: 8%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  .g-sky-art { position: absolute; left: 50%; bottom: 8%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 89%, transparent 99%); mask-image: linear-gradient(#000 89%, transparent 99%); }
   .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .g-sky-art .g-day { transition: opacity .5s ease; }
   .g-sky-art .g-day[data-in] { opacity: 1; }
@@ -146,11 +146,11 @@
   .g-cloud-3 .g-puff i { background-image: url(/guide-v2/cloud-3.webp); transform: scaleX(-1); }
   .g-cloud-3 .g-puff-b i { background-image: url(/guide-v2/cloud-2.webp); }
   /* Haze that lies on the far water, behind the town. */
-  .g-mist { position: absolute; inset: 72% 0 6%; }
+  .g-mist { position: absolute; inset: 74% 0 3.5%; }
   .g-mist .g-puff { left: -14%; top: 0; width: 62%; height: 92%; aspect-ratio: auto; animation-duration: 37s; }
   .g-mist .g-puff-b { left: 58%; top: 4%; width: 54%; animation-duration: 47s; }
   .g-mist .g-puff i { opacity: calc(.6 - .34 * var(--night)); }
-  .g-haze { position: absolute; inset: auto 0 6%; height: 14%; pointer-events: none; }
+  .g-haze { position: absolute; inset: auto 0 7%; height: 14%; pointer-events: none; }
   .g-haze .g-puff { left: 4%; top: 0; width: 58%; height: 96%; aspect-ratio: auto; animation-duration: 31s; }
   .g-haze .g-puff-b { left: 45%; top: 14%; width: 52%; animation-duration: 43s; }
   .g-haze .g-puff i { background-image: url(/guide-v2/cloud-2.webp); opacity: calc(.42 - .2 * var(--night)); }
@@ -162,7 +162,7 @@
     .g-cloud-2 { transform: translate3d(-20%, 0, 0); }
     .g-cloud-3 { transform: translate3d(73%, 0, 0); }
   }
-  .g-sky-times { position: absolute; inset: auto 0 -1.5%; padding-inline: 2px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
+  .g-sky-times { position: absolute; inset: calc(93.5% + 9px) 0 auto; padding-inline: 2px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
   .g-sky-times b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .g-sky-times span { display: inline-flex; align-items: baseline; gap: 6px; }
   .g-sky-hint { padding-bottom: 2px; }
