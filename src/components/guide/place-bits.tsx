@@ -2,15 +2,13 @@
 
 import Image from "next/image";
 import { AREA_NAME, PLANS, RANKS, SERVICES, type DayPlan } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
 import { lemonCount, planComplete, planProgress, rankOf } from "@/lib/guide/game";
 import { hoursInfo, type HoursInfo } from "@/lib/guide/hours";
 import { hhmm } from "@/lib/guide/time";
 import type { GuidePlace, PlaceType, ServiceKey } from "@/lib/guide/types";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
-
-export const placeHref = (place: GuidePlace) => `/place/${place.slug}`;
+import { PlaceLink } from "./place-opening";
 
 /** "Castiglione Beach (Lido di Ravello)" reads as "Castiglione Beach" on a card. */
 const shortName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
@@ -137,14 +135,14 @@ export function VisitTick({ place }: { place: GuidePlace }) {
 export function PlaceRow({ place }: { place: GuidePlace }) {
     return (
         <article className="g-row">
-            <Link className="g-row-link" href={placeHref(place)}>
+            <PlaceLink className="g-row-link" place={place}>
                 <Photo place={place} sizes="108px" />
                 <span className="g-row-body">
                     <strong className="g-name"><PlaceName place={place} /></strong>
                     <span className="g-blurb">{place.blurb}</span>
                     <MetaLine place={place} />
                 </span>
-            </Link>
+            </PlaceLink>
             <SaveButton place={place} className="g-save" />
         </article>
     );
@@ -153,12 +151,12 @@ export function PlaceRow({ place }: { place: GuidePlace }) {
 /** A place in a horizontal scroller of the day plan. */
 export function PlaceTile({ place, hours }: { place: GuidePlace; hours: HoursInfo | null }) {
     return (
-        <Link className="g-tile" href={placeHref(place)}>
+        <PlaceLink className="g-tile" place={place}>
             <Photo place={place} sizes="(min-width: 900px) 260px, 72vw" />
             <strong className="g-name"><PlaceName place={place} /></strong>
             <span className="g-blurb">{place.blurb}</span>
             <MetaLine place={place} hours={hours} />
-        </Link>
+        </PlaceLink>
     );
 }
 
@@ -171,13 +169,13 @@ export function PlacePill({ place }: { place: GuidePlace }) {
     else if (live && live.next !== null) fact = <small>{t("guide.why.opensAt", { t: hhmm(live.next) })}</small>;
     else if (place.duration) fact = <small>{AREA_NAME[place.area]}, {place.duration}</small>;
     return (
-        <Link className="g-pill-card" href={placeHref(place)}>
+        <PlaceLink className="g-pill-card" place={place}>
             <Photo place={place} plain sizes="52px" />
             <span>
                 <strong className="g-name"><PlaceName place={place} /></strong>
                 {fact}
             </span>
-        </Link>
+        </PlaceLink>
     );
 }
 

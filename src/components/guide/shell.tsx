@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/language-context";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { PLANS } from "@/data/guide-meta";
 import { planComplete } from "@/lib/guide/game";
 import { LANGUAGES, type Language } from "@/lib/i18n/types";
@@ -108,11 +108,63 @@ const TABS: { href: string; key: string; icon?: IconName }[] = [
 export function TabBar() {
     const { t, state } = useGuide();
     const pathname = usePathname();
+    const router = useRouter();
     const pending = [...state.saved].filter((id) => !state.done.has(id)).length;
+    /** The tab the guest chose, marked at once, before its page is on screen. */
+    const [chosen, setChosen] = useState<{ from: string; href: string } | null>(null);
+    if (chosen && chosen.from !== pathname) setChosen(null);
+    const active = chosen?.href ?? pathname;
+    const pressed = useRef<string | null>(null);
+    const handledAt = useRef(-Infinity);
+
+    // The tabs are a few small static files: get them once the page is quiet, so a tab opens at once.
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            for (const tab of TABS) router.prefetch(tab.href);
+        }, 1500);
+        return () => window.clearTimeout(timer);
+    }, [router]);
+
+    /**
+     * A touch counts when the finger lifts over the tab it came down on. The browser's
+     * own click is stricter: it is dropped when the finger slides a little on the way.
+     */
+    const onPointerUp = (event: React.PointerEvent<HTMLAnchorElement>, href: string) => {
+        if (event.pointerType !== "touch" || pressed.current !== href) return;
+        pressed.current = null;
+        const box = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top - 8) return;
+        handledAt.current = event.timeStamp;
+        if (href === active) {
+            // Tapped again: to the top, unless its page is still on the way.
+            if (!chosen) window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+        setChosen(href === pathname ? null : { from: pathname, href });
+        router.push(href);
+    };
+
     return (
         <nav className="g-tabs" aria-label="Amalfi.Day">
             {TABS.map((tab) => (
-                <Link key={tab.key} href={tab.href} aria-current={pathname === tab.href ? "page" : undefined}>
+                <Link
+                    key={tab.key}
+                    href={tab.href}
+                    aria-current={active === tab.href ? "page" : undefined}
+                    draggable={false}
+                    onPointerDown={() => {
+                        pressed.current = tab.href;
+                    }}
+                    onPointerCancel={() => {
+                        pressed.current = null;
+                    }}
+                    onPointerUp={(event) => onPointerUp(event, tab.href)}
+                    onClick={(event) => {
+                        // The click that follows a touch we have already acted on.
+                        if (event.timeStamp - handledAt.current < 700) event.preventDefault();
+                    }}
+                    onNavigate={() => setChosen(tab.href === pathname ? null : { from: pathname, href: tab.href })}
+                >
                     {tab.key === "greg" ? (
                         <Image src="/guide-v2/greg.webp" alt="" width={24} height={24} />
                     ) : (

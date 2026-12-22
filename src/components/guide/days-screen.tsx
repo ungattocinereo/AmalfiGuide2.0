@@ -1,12 +1,12 @@
 "use client";
 
 import { AREA_NAME, PLANS } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
 import { guideStore } from "@/lib/guide/store";
 import { planProgress } from "@/lib/guide/game";
+import { PlaceLink } from "./place-opening";
 import { useGuide } from "./guide-context";
 import { Icon } from "./icons";
-import { Photo, PlaceName, Stamp, VisitTick, placeHref } from "./place-bits";
+import { Photo, PlaceName, Stamp, VisitTick } from "./place-bits";
 
 /** Ready-made days. Their content is a draft for Greg to review. */
 export function DaysScreen() {
@@ -33,13 +33,13 @@ export function DaysScreen() {
                             if (!place) return null;
                             return (
                                 <li key={id} className="g-stop">
-                                    <Link href={placeHref(place)}>
+                                    <PlaceLink place={place}>
                                         <Photo place={place} plain sizes="68px" />
                                         <span>
                                             <strong className="g-name"><PlaceName place={place} /></strong>
                                             <small>{t(`guide.slot.${slot}`)}, {AREA_NAME[place.area]}</small>
                                         </span>
-                                    </Link>
+                                    </PlaceLink>
                                     <VisitTick place={place} />
                                 </li>
                             );

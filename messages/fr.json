@@ -174,8 +174,7 @@
       "afternoon": "Après-midi",
       "golden": "Heure dorée et coucher du soleil",
       "evening": "Soirée",
-      "now": "Maintenant",
-      "done": "terminé"
+      "now": "Maintenant"
     },
     "why": {
       "openUntil": "Ouvert jusqu'à {t}",

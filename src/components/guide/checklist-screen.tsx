@@ -4,22 +4,23 @@ import { AREA_NAME, ESSENTIALS, PACK, PLANS } from "@/data/guide-meta";
 import { Link } from "@/i18n/navigation";
 import { guideStore } from "@/lib/guide/store";
 import type { GuidePlace } from "@/lib/guide/types";
+import { PlaceLink } from "./place-opening";
 import { useGuide } from "./guide-context";
 import { Icon } from "./icons";
-import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick, placeHref } from "./place-bits";
+import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick } from "./place-bits";
 
 function PlaceCheck({ place }: { place: GuidePlace }) {
     const { state } = useGuide();
     return (
         <li className="g-ck" data-done={state.done.has(place.id)}>
             <VisitTick place={place} />
-            <Link href={placeHref(place)}>
+            <PlaceLink place={place}>
                 <Photo place={place} plain sizes="52px" />
                 <span>
                     <strong className="g-name"><PlaceName place={place} /></strong>
                     <span className="g-small g-muted">{AREA_NAME[place.area]}</span>
                 </span>
-            </Link>
+            </PlaceLink>
         </li>
     );
 }

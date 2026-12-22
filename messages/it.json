@@ -174,8 +174,7 @@
       "afternoon": "Pomeriggio",
       "golden": "Ora d'oro e tramonto",
       "evening": "Sera",
-      "now": "Adesso",
-      "done": "passato"
+      "now": "Adesso"
     },
     "why": {
       "openUntil": "Aperto fino alle {t}",

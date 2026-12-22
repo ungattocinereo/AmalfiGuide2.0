@@ -174,8 +174,7 @@
       "afternoon": "Afternoon",
       "golden": "Golden hour and sunset",
       "evening": "Evening",
-      "now": "Now",
-      "done": "over"
+      "now": "Now"
     },
     "why": {
       "openUntil": "Open until {t}",

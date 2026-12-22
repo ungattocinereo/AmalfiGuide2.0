@@ -12,16 +12,20 @@ import type { GuidePlace } from "@/lib/guide/types";
 import { routeAssets } from "@/lib/place-routes";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
+import { useThumb } from "./place-opening";
 import { PlaceName, PlaceRow, SaveButton } from "./place-bits";
 
 const MapboxRouteMap = dynamic(() => import("@/components/mapbox-route-map").then((mod) => mod.MapboxRouteMap), { ssr: false });
 
 type Props = {
     place: GuidePlace;
-    paragraphs: string[];
-    links: PlaceLink[];
-    sectionTitle: string;
-    more: GuidePlace[];
+    paragraphs?: string[];
+    links?: PlaceLink[];
+    sectionTitle?: string;
+    more?: GuidePlace[];
+    /** The first screen only, shown while the page itself is loading. */
+    preview?: boolean;
+    onBack?: () => void;
 };
 
 function Fact({ icon, label, children }: { icon?: IconName; label: string; children: React.ReactNode }) {
@@ -37,7 +41,7 @@ function Fact({ icon, label, children }: { icon?: IconName; label: string; child
  * A place page. Format: name with type icon, where, tagline, the card text as lead,
  * fact chips, Greg's tip, then the story in short paragraphs.
  */
-export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Props) {
+export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle = "", more = [], preview, onBack }: Props) {
     const { state, now, t, toast, visit } = useGuide();
     const router = useRouter();
     const [expanded, setExpanded] = useState(false);
@@ -46,8 +50,11 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
     const long = paragraphs.length > 3;
     const route = place.route ? routeAssets.find((r) => r.slug === place.route) : undefined;
 
+    const thumb = useThumb(place);
+
     const back = () => {
-        if (window.history.length > 1) router.back();
+        if (onBack) onBack();
+        else if (window.history.length > 1) router.back();
         else router.push("/places");
     };
     const share = () => {
@@ -59,7 +66,9 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
     return (
         <article className={route ? "g-place g-place-hike" : "g-place"}>
             <div className="g-d-media g-ph">
-                <Image src={place.image} alt={place.name} fill sizes="(min-width: 900px) 720px, 100vw" priority placeholder={place.blur ? "blur" : "empty"} blurDataURL={place.blur} />
+                {/* eslint-disable-next-line @next/next/no-img-element -- the exact file the card has already loaded */}
+                {thumb ? <img src={thumb} alt="" className="g-d-thumb" /> : null}
+                <Image src={place.image} alt={place.name} fill sizes="(min-width: 900px) 720px, 100vw" priority placeholder={place.blur && !thumb ? "blur" : "empty"} blurDataURL={place.blur} />
                 {place.ai ? <i className="g-ai" title={t("aiDisclosure.modified")}>AI</i> : null}
                 <div className="g-d-top">
                     <button type="button" className="g-round" aria-label={t("placeDetails.backToGuide")} onClick={back}><Icon name="back" /></button>
@@ -89,7 +98,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                     {place.distance ? <Fact icon="route" label={t("meta.distanceLabel")}>{place.distance}</Fact> : null}
                     {place.best ? <Fact icon="sun" label={t("meta.bestTimeLabel")}>{t(`meta.bestTime.${place.best}`)}</Fact> : null}
                 </div>
-                {route ? (
+                {route && !preview ? (
                     <>
                         <h2 className="g-h-sec">{t("guide.detail.route")}</h2>
                         <div className="g-route-map"><MapboxRouteMap route={route} /></div>
@@ -100,7 +109,7 @@ export function PlaceScreen({ place, paragraphs, links, sectionTitle, more }: Pr
                         </p>
                     </>
                 ) : null}
-                {place.tip ? (
+                {place.tip && !preview ? (
                     <aside className="g-tip">
                         <Image src="/guide-v2/greg.webp" alt="" width={40} height={40} />
                         <div>
