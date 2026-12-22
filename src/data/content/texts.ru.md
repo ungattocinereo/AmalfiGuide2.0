@@ -321,7 +321,7 @@ Le Arcate — любимое местное место для тех, кто х�
 
 ### Lo Smeraldino (Amalfi)
 **Category**: С Видом
-**Tagline**: Самое старое место в Atrani с видом
+**Tagline**: Морская кухня и пицца на дровах с видом
 **Hours**: Mon-Sun 12:00-22:30
 **Price**: €€
 
