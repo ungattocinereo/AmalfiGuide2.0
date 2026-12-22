@@ -12,7 +12,7 @@ import type { GuidePlace, GuideSection } from "./types";
 /** A card text is hand-written and fits three lines on a phone. */
 export const BLURB_MAX = 100;
 
-type Blurb = { blurb: Record<string, string>; tip: Record<string, string> | null };
+type Blurb = { blurb: Record<string, string>; tip: Record<string, string> };
 const BLURBS = blurbs as Record<string, Blurb>;
 
 const SUNSET_WORD: Record<Language, string> = {
@@ -79,6 +79,8 @@ function build(language: Language): Guide {
             const blurb = text?.blurb[language] ?? "";
             if (!blurb) problems.push(`${language}/${meta.id}: no card text in src/data/blurbs.json`);
             else if (blurb.length > BLURB_MAX) problems.push(`${language}/${meta.id}: card text is ${blurb.length} characters, the limit is ${BLURB_MAX}`);
+            const tip = text?.tip?.[language] ?? "";
+            if (!tip) problems.push(`${language}/${meta.id}: no Greg's tip in src/data/blurbs.json`);
             const maps = item.links.find((l) => MAPS_KIND.test(l.kind ?? "") || MAPS_URL.test(l.url));
             const full = `${item.name} ${item.category} ${item.tagline} ${item.shortInfo} ${item.details}`.toLowerCase();
             const place: GuidePlace = {
@@ -91,9 +93,8 @@ function build(language: Language): Guide {
                 ...imageFor(item.slug),
                 slot: meta.slot,
                 category: item.category,
-                tagline: item.tagline,
                 blurb,
-                tip: text?.tip?.[language] ?? "",
+                tip,
                 hours: item.hours,
                 price: item.price,
                 duration: item.duration,
