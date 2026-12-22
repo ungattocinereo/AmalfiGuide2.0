@@ -42,12 +42,14 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
+    /* "only" keeps browsers from repainting the page for a dark phone (Safari's Adaptive Dark Mode, Chrome's forced dark). The guide has its own dark theme. */
+    color-scheme: only light;
   }
 
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
-    color-scheme: dark;
+    color-scheme: only dark;
   }
 
   /* Smooth system font rendering */

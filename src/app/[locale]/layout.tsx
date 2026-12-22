@@ -37,6 +37,7 @@ const golos = Golos_Text({
 
 export const viewport: Viewport = {
   viewportFit: "cover",
+  colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FFFAF4" },
     { media: "(prefers-color-scheme: dark)", color: "#1A0A00" },
@@ -234,6 +235,7 @@ export default async function LocaleLayout({
           attribute="class"
           defaultTheme="system"
           enableSystem
+          enableColorScheme={false}
           disableTransitionOnChange
         >
           <NextIntlClientProvider messages={messages}>

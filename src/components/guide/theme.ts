@@ -4,12 +4,11 @@ type ViewTransitionDocument = Document & {
 
 export type ThemeName = "light" | "dark";
 
-/** Puts the theme class on <html>, the same way next-themes does. */
+/** Puts the theme class on <html>, the same way next-themes does. The class also sets color-scheme, in globals.css. */
 export function setRootTheme(theme: ThemeName) {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.classList.toggle("light", theme === "light");
-    root.style.colorScheme = theme;
 }
 
 /**
