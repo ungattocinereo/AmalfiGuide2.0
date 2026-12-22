@@ -53,3 +53,17 @@ test("a tab answers at once, also when the finger slips", async ({ page }) => {
   await expect(tab).toHaveAttribute("aria-current", "page", { timeout: 500 });
   await page.waitForURL("**/greg");
 });
+
+test("tabs change without the network, and Back returns to the same spot", async ({ page, context }) => {
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await context.setOffline(true);
+  for (const [href, heading] of [["/info", "Getting around"], ["/list", "Checklist"], ["/", "toDAY"], ["/greg", "Greg"]]) {
+    await page.locator(`.g-tabs a[href="${href}"]`).tap();
+    await expect(page.locator("#guide-content h1").first()).toContainText(heading, { timeout: 500 });
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+  for (let i = 0; i < 4; i++) await page.goBack();
+  await expect(page).toHaveURL(/\/places$/);
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(1500);
+});

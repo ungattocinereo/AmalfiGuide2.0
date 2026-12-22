@@ -1,13 +1,13 @@
 "use client";
 
 import { AREA_NAME, ESSENTIALS, PACK, PLANS } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
 import { guideStore } from "@/lib/guide/store";
 import type { GuidePlace } from "@/lib/guide/types";
 import { PlaceLink } from "./place-opening";
 import { useGuide } from "./guide-context";
 import { Icon } from "./icons";
 import { Meter, Photo, PlaceName, Stamp, Tick, VisitTick } from "./place-bits";
+import { TabLink } from "./tab-view";
 
 function PlaceCheck({ place }: { place: GuidePlace }) {
     const { state } = useGuide();
@@ -47,10 +47,10 @@ export function ChecklistScreen() {
                 <p className="g-small g-muted">
                     {t("guide.game.how")} {t("guide.tab.places")}: {t("guide.days.progress", { n: state.done.size, m: all.length })}.
                 </p>
-                <Link className="g-link-btn" href="/days">
+                <TabLink className="g-link-btn" href="/days">
                     {t("guide.days.title")}
                     <Icon name="next" />
-                </Link>
+                </TabLink>
             </div>
 
             <div>
@@ -65,7 +65,7 @@ export function ChecklistScreen() {
                 ) : (
                     <div className="g-empty">
                         <p>{t("guide.list.mineEmpty")}</p>
-                        <Link className="g-btn g-btn-main" href="/places">{t("guide.list.browse")}</Link>
+                        <TabLink className="g-btn g-btn-main" href="/places">{t("guide.list.browse")}</TabLink>
                     </div>
                 )}
             </section>

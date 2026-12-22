@@ -5,13 +5,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/language-context";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { PLANS } from "@/data/guide-meta";
 import { planComplete } from "@/lib/guide/game";
 import { LANGUAGES, type Language } from "@/lib/i18n/types";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
+import { TabLink, useOpenTab, useTab } from "./tab-view";
 import { setRootTheme, withThemeTransition } from "./theme";
 
 const noop = () => () => {};
@@ -46,10 +46,10 @@ export function TopBar() {
 
     return (
         <header className="g-top g-wrap">
-            <Link className="g-brand" href="/">
+            <TabLink className="g-brand" href="/">
                 <Image src="/images/icon.png" alt="" width={32} height={32} />
                 <span>Amalfi.Day</span>
-            </Link>
+            </TabLink>
             <div ref={menu}>
                 <button type="button" className="g-pill-btn" aria-haspopup="true" aria-expanded={open} aria-label={t("navbar.language")} onClick={() => setOpen((v) => !v)}>
                     <Icon name="globe" />
@@ -107,23 +107,11 @@ const TABS: { href: string; key: string; icon?: IconName }[] = [
 /** Bottom bar on a phone, left rail on a wide screen. The first tab is the brand's own word. */
 export function TabBar() {
     const { t, state } = useGuide();
-    const pathname = usePathname();
-    const router = useRouter();
+    const path = useTab();
+    const openTab = useOpenTab();
     const pending = [...state.saved].filter((id) => !state.done.has(id)).length;
-    /** The tab the guest chose, marked at once, before its page is on screen. */
-    const [chosen, setChosen] = useState<{ from: string; href: string } | null>(null);
-    if (chosen && chosen.from !== pathname) setChosen(null);
-    const active = chosen?.href ?? pathname;
     const pressed = useRef<string | null>(null);
     const handledAt = useRef(-Infinity);
-
-    // The tabs are a few small static files: get them once the page is quiet, so a tab opens at once.
-    useEffect(() => {
-        const timer = window.setTimeout(() => {
-            for (const tab of TABS) router.prefetch(tab.href);
-        }, 1500);
-        return () => window.clearTimeout(timer);
-    }, [router]);
 
     /**
      * A touch counts when the finger lifts over the tab it came down on. The browser's
@@ -135,22 +123,16 @@ export function TabBar() {
         const box = event.currentTarget.getBoundingClientRect();
         if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top - 8) return;
         handledAt.current = event.timeStamp;
-        if (href === active) {
-            // Tapped again: to the top, unless its page is still on the way.
-            if (!chosen) window.scrollTo({ top: 0, behavior: "smooth" });
-            return;
-        }
-        setChosen(href === pathname ? null : { from: pathname, href });
-        router.push(href);
+        openTab(href);
     };
 
     return (
         <nav className="g-tabs" aria-label="Amalfi.Day">
             {TABS.map((tab) => (
-                <Link
+                <TabLink
                     key={tab.key}
                     href={tab.href}
-                    aria-current={active === tab.href ? "page" : undefined}
+                    aria-current={path === tab.href ? "page" : undefined}
                     draggable={false}
                     onPointerDown={() => {
                         pressed.current = tab.href;
@@ -163,7 +145,6 @@ export function TabBar() {
                         // The click that follows a touch we have already acted on.
                         if (event.timeStamp - handledAt.current < 700) event.preventDefault();
                     }}
-                    onNavigate={() => setChosen(tab.href === pathname ? null : { from: pathname, href: tab.href })}
                 >
                     {tab.key === "greg" ? (
                         <Image src="/guide-v2/greg.webp" alt="" width={24} height={24} />
@@ -176,7 +157,7 @@ export function TabBar() {
                         <span>{t(`guide.tab.${tab.key}`)}</span>
                     )}
                     {tab.key === "list" && pending ? <i className="g-badge">{pending}</i> : null}
-                </Link>
+                </TabLink>
             ))}
         </nav>
     );
@@ -188,12 +169,12 @@ export function TabBar() {
  */
 export function LemonButton() {
     const { state, t } = useGuide();
-    const pathname = usePathname();
-    if (pathname === "/days") return null;
+    const path = useTab();
+    if (path === "/days") return null;
     const earned = PLANS.filter((plan) => planComplete(plan, state.done)).length;
     const gold = earned === PLANS.length;
     return (
-        <Link
+        <TabLink
             className="g-lemon"
             href="/days"
             data-gold={gold}
@@ -204,6 +185,6 @@ export function LemonButton() {
                 <Icon name="check" />
                 {earned}/{PLANS.length}
             </span>
-        </Link>
+        </TabLink>
     );
 }

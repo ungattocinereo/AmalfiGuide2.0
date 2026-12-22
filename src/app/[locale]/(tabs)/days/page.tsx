@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { DaysScreen } from "@/components/guide/days-screen";
 import { routing } from "@/i18n/routing";
 import { tabMetadata } from "@/lib/guide/metadata";
 
@@ -22,5 +21,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const { locale } = await params;
     if (!hasLocale(routing.locales, locale)) notFound();
     setRequestLocale(locale);
-    return <DaysScreen />;
+    // The shell shows the screen itself: see tab-view.tsx.
+    return null;
 }

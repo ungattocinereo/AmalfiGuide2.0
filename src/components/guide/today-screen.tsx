@@ -7,7 +7,6 @@ import { useTheme } from "next-themes";
 import SunCalc from "suncalc";
 import { OPEN_COOKIE_BANNER_EVENT } from "@/components/cookie-banner";
 import { LEGAL_LINKS, STAY_LINKS } from "@/data/guide-meta";
-import { Link } from "@/i18n/navigation";
 import { dailyQuest } from "@/lib/guide/game";
 import { planDay, type PlannedPart } from "@/lib/guide/plan";
 import { moonPath, skyVars } from "@/lib/guide/sky";
@@ -16,6 +15,7 @@ import { useGuide } from "./guide-context";
 import { BrandIcon, Icon, isBrand } from "./icons";
 import { Meter, Photo, PlaceName, PlaceTile, ServiceChips } from "./place-bits";
 import { PlaceLink } from "./place-opening";
+import { TabLink } from "./tab-view";
 import { setRootTheme, type ThemeName } from "./theme";
 
 const SCRUB_MIN = 300;
@@ -387,11 +387,11 @@ export function TodayScreen() {
                 <ul className="g-index">
                     {sections.map((section, i) => (
                         <li key={section.title}>
-                            <Link href={`/places#sec-${i}`}>
+                            <TabLink href={`/places#sec-${i}`}>
                                 <span className="g-count" aria-hidden="true">{section.items.length}</span>
                                 <strong>{section.title}</strong>
                                 <Icon name="next" />
-                            </Link>
+                            </TabLink>
                         </li>
                     ))}
                 </ul>
