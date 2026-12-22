@@ -31,8 +31,13 @@ describe("skyLook", () => {
         expect(skyLook(sun.set + 80, sun)).toMatchObject({ sunUp: 0, moonUp: 1, night: 1, lights: [1, 1, 1] });
     });
 
+    it("shows the lit night town under the pink sky, before the sun is gone", () => {
+        expect(skyLook(winter.set - 20, winter)).toMatchObject({ sunUp: 1, town: 1, night: 0, lights: [1, 1, 1] });
+        expect(skyLook(winter.set - 90, winter)).toMatchObject({ town: 0, lights: [0, 0, 0] });
+    });
+
     it("lights the windows one group after another", () => {
-        const [a, b, c] = skyLook(winter.set + 18, winter).lights;
+        const [a, b, c] = skyLook(winter.set - 55, winter).lights;
         expect(a).toBeGreaterThan(b);
         expect(b).toBeGreaterThan(c);
     });
@@ -48,7 +53,7 @@ describe("skyLook", () => {
         for (let m = 1; m < 1440; m++) {
             const a = skyLook(m - 1, winter);
             const b = skyLook(m, winter);
-            for (const key of ["dawn", "golden", "dusk", "night", "moonUp"] as const) expect(Math.abs(a[key] - b[key])).toBeLessThan(0.1);
+            for (const key of ["dawn", "golden", "dusk", "night", "town", "moonUp"] as const) expect(Math.abs(a[key] - b[key])).toBeLessThan(0.1);
         }
     });
 });

@@ -37,6 +37,8 @@ export type SkyLook = {
     golden: number;
     dusk: number;
     night: number;
+    /** Strength of the town's night picture. */
+    town: number;
     /** Three groups of lights that come on one after another, from the bell tower down to the street lamps. */
     lights: [number, number, number];
     /** Shade on the side of the town that is turned away from the sun. */
@@ -54,8 +56,10 @@ export function skyLook(minute: number, { rise, set }: SunTimes): SkyLook {
     const [sx, sy] = skyPath(clamp(share));
     const [mx, my] = skyPath(clamp(nightShare));
     const night = Math.max(1 - smooth(rise - 60, rise - 20, minute), smooth(set + 15, set + 55, minute));
+    // The town turns to its night picture before the sky does, while the sunset is still pink.
+    const town = Math.max(1 - smooth(rise - 60, rise - 20, minute), smooth(set - 62, set - 22, minute));
     const lightAt = (order: number) =>
-        Math.max(1 - smooth(rise - 50 + order * 8, rise - 40 + order * 8, minute), smooth(set + 2 + order * 12, set + 12 + order * 12, minute));
+        Math.max(1 - smooth(rise - 50 + order * 8, rise - 40 + order * 8, minute), smooth(set - 75 + order * 14, set - 63 + order * 14, minute));
     const sunUp = share >= 0 && share <= 1 ? 1 : 0;
     const low = 1 - clamp((SKY.horizon - sy) / 150);
     return {
@@ -68,6 +72,7 @@ export function skyLook(minute: number, { rise, set }: SunTimes): SkyLook {
         golden: swell(set - 110, set - 35, set + 10, set + 40, minute),
         dusk: Math.max(swell(rise - 70, rise - 40, rise - 30, rise, minute), swell(set - 5, set + 22, set + 40, set + 70, minute)),
         night,
+        town,
         lights: [lightAt(0), lightAt(1), lightAt(2)],
         shadeLeft: sunUp * smooth(0.55, 0.95, share),
         shadeRight: sunUp * (1 - smooth(0.05, 0.45, share)),
@@ -92,6 +97,7 @@ export function skyVars(minute: number, sun: SunTimes): Record<`--${string}`, st
         "--golden": n(look.golden),
         "--dusk": n(look.dusk),
         "--night": n(look.night),
+        "--town": n(look.town),
         "--light-1": n(look.lights[0]),
         "--light-2": n(look.lights[1]),
         "--light-3": n(look.lights[2]),

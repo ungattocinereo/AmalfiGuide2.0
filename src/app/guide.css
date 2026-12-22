@@ -123,13 +123,13 @@
   .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .g-sky-art .g-day { transition: opacity .5s ease; }
   .g-sky-art .g-day[data-in] { opacity: 1; }
-  .g-sky-art .g-night[data-in] { opacity: var(--night); }
+  .g-sky-art .g-night[data-in] { opacity: var(--town); }
   .g-shade { position: absolute; inset: 0; -webkit-mask: url(/guide-v2/atrani-shape.webp) 0 0 / 100% 100% no-repeat; mask: url(/guide-v2/atrani-shape.webp) 0 0 / 100% 100% no-repeat; }
   .g-shade-l { opacity: var(--shade-l); background: linear-gradient(80deg, rgba(74, 58, 128, .5) 10%, transparent 62%); }
   .g-shade-r { opacity: var(--shade-r); background: linear-gradient(-80deg, rgba(74, 58, 128, .5) 10%, transparent 62%); }
   /* Multiplied, so the ink lines of the drawing stay crisp under the evening colour. */
   .g-shade-warm { mix-blend-mode: multiply; opacity: max(var(--dawn) * .7, var(--golden)); background: linear-gradient(#FFC2A4, #FFDCA8); }
-  .g-shade-dusk { mix-blend-mode: multiply; opacity: calc(var(--dusk) * (1 - var(--night))); background: linear-gradient(#8E84C6, #B083B4); }
+  .g-shade-dusk { mix-blend-mode: multiply; opacity: calc(var(--dusk) * (1 - var(--town))); background: linear-gradient(#8E84C6, #B083B4); }
   .g-lit { position: absolute; inset: 0; background: url(/guide-v2/atrani-lights.webp) 0 0 / 100% 100% no-repeat; }
   .g-lit-1 { opacity: var(--light-1); clip-path: inset(0 0 67%); }
   .g-lit-2 { opacity: var(--light-2); clip-path: inset(33% 0 34%); }
