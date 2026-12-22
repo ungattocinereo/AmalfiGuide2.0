@@ -213,6 +213,19 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                     <div className="g-orbit g-orbit-sun"><i className="g-glow" /><i className="g-glow g-glow-warm" /><i className="g-disc" /></div>
                     <i className="g-clouds" />
                 </div>
+                <div className="g-sea">
+                    <i className="g-wash g-wash-dawn" />
+                    <i className="g-wash g-wash-golden" />
+                    <i className="g-wash g-wash-dusk" />
+                    <i className="g-wash g-wash-night" />
+                    <i className="g-sea-tide" />
+                    <div className="g-sea-shine g-sea-sun"><i /></div>
+                    <div className="g-sea-shine g-sea-moon"><i /></div>
+                </div>
+                <div className="g-mist">
+                    <div className="g-puff"><i /></div>
+                    <div className="g-puff g-puff-b"><i /></div>
+                </div>
             </div>
             {/* The town stands in front of the sky and its bell tower rises above the card; the sun passes behind it. */}
             <div className="g-sky-art">
