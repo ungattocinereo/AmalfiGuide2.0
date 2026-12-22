@@ -193,13 +193,18 @@ export function PlacePill({ place }: { place: GuidePlace }) {
     );
 }
 
+/** A lemon drawn in ink, a little uneven on purpose. */
+const LEMON_BODY = "M6.4 13.4C8.9 9.2 13.6 7 18.9 7.6c4.3.5 7.6 2.8 9.4 6 1.9.2 3.6 1.2 4.3 2.7-.4 1.7-2.1 2.9-4.2 3.2-2.2 4-6.6 6.7-11.7 6.4C10.6 25.5 6.1 21.3 6 16.2c0-1 .1-1.9.4-2.8Z";
+
 /** Lemons, the current rank and how far the next one is. */
 export function Meter() {
     const { state, t } = useGuide();
     const lemons = lemonCount(state.done, state.bonus);
     const rank = rankOf(lemons);
     const next = RANKS[rank + 1];
-    const percent = next ? ((lemons - RANKS[rank]) / (next - RANKS[rank])) * 100 : 100;
+    // One lemon to colour in for each step to the next rank. The last rank keeps its full row.
+    const from = next ? RANKS[rank] : RANKS[rank - 1];
+    const slots = (next ?? RANKS[rank]) - from;
     return (
         <div className="g-meter">
             <div className="g-meter-top">
@@ -207,8 +212,14 @@ export function Meter() {
                 <strong>{t("guide.game.lemons", { n: lemons })}</strong>
                 <span>{t(`guide.game.rank${rank}`)}</span>
             </div>
-            <div className="g-bar" role="img" aria-label={t("guide.game.lemons", { n: lemons })}>
-                <i style={{ width: `${percent}%` }} />
+            <div className="g-lemons" aria-hidden="true">
+                {Array.from({ length: slots }, (_, i) => (
+                    <svg key={i} viewBox="0 0 36 30" data-on={i < lemons - from}>
+                        <path className="g-lemons-fill" d={LEMON_BODY} />
+                        <path d={LEMON_BODY} />
+                        <path d="M6.4 13.4C5 11.6 4.9 9.7 5.6 8M5.6 8C6.4 4.4 10 2.2 14.6 3 13.4 6.6 9.8 8.8 5.6 8ZM11.6 17.6c.7-3.2 3-5.4 6.2-6.1" />
+                    </svg>
+                ))}
             </div>
             <p className="g-small g-muted">
                 {next ? t("guide.game.next", { n: next - lemons, x: t(`guide.game.rank${rank + 1}`) }) : t("guide.game.top")}

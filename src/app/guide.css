@@ -209,8 +209,16 @@
   .g-meter-top svg { width: 30px; height: 30px; color: var(--g-accent); fill: var(--g-sun); stroke-width: 1.5; }
   .g-meter-top strong { font: 900 22px/1 var(--g-display); }
   .g-meter-top span { margin-left: auto; font-weight: 700; font-size: 14px; }
-  .g-bar { height: 6px; border-radius: 3px; background: var(--g-line); overflow: hidden; }
-  .g-bar i { display: block; height: 100%; border-radius: 3px; background: var(--g-accent); transition: width .4s ease; }
+  /* Progress to the next rank: a row of ink lemons, coloured in one by one. The colour
+     sits slightly off the line, like a cheap print. */
+  .g-lemons { display: flex; gap: 5px; margin-left: -3px; }
+  .g-lemons svg { flex: 0 1 34px; min-width: 0; height: auto; overflow: visible; fill: none; stroke: var(--g-ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+  .g-lemons svg:nth-child(3n + 1) { transform: rotate(-5deg); }
+  .g-lemons svg:nth-child(3n) { transform: rotate(6deg) translateY(1px); }
+  .g-lemons svg:nth-child(4n) { transform: rotate(-9deg); }
+  .g-lemons svg[data-on="true"] { stroke: var(--g-ink); opacity: 1; }
+  .g-lemons-fill { fill: var(--g-sun); stroke: none; transform: translate(1.6px, 1.3px) scale(0); transform-origin: 50% 55%; transition: transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+  .g-lemons [data-on="true"] .g-lemons-fill { transform: translate(1.6px, 1.3px); }
   .g-quest { display: flex; gap: 14px; align-items: flex-start; }
   .g-quest .g-ph { flex: none; width: 96px; aspect-ratio: 4 / 5; border-radius: 14px; }
   .g-quest-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
