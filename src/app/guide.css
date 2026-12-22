@@ -162,13 +162,28 @@
     .g-cloud-2 { transform: translate3d(-20%, 0, 0); }
     .g-cloud-3 { transform: translate3d(73%, 0, 0); }
   }
-  .g-sky-times { position: absolute; inset: calc(93.5% + 9px) 0 auto; padding-inline: 2px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
-  .g-sky-times b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .g-sky-times span { display: inline-flex; align-items: baseline; gap: 6px; }
-  .g-sky-hint { padding-bottom: 2px; }
-  .g-scrub { display: flex; align-items: center; gap: 12px; padding-block: 12px 4px; }
-  .g-scrub input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--g-accent); }
-  .g-scrub output { font: 700 15px var(--g-ui); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+  .g-sky-box { position: relative; }
+  .g-sky-now { position: absolute; left: 12px; top: calc(7.2% + 12px); min-height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(255, 250, 244, .92); color: #1A0A00; font: 600 13px/1 var(--g-ui); box-shadow: 0 2px 10px rgba(26, 10, 0, .16); animation: g-now-in .2s ease-out; }
+  .g-sky-now::before { content: ""; position: absolute; inset: -6px; }
+  /* The day bar. The middle of the handle travels from half a handle in to half a handle before the end, and the colours and the names follow the same measure. */
+  .g-daybar { --rise: .13; --set: .63; --knob: 82px; --run: calc(100% - var(--knob)); padding-top: 4px; }
+  .g-daybar-track { position: relative; height: 44px; }
+  .g-daybar-track::before { content: ""; position: absolute; inset: 16px 0; border-radius: 6px; background: linear-gradient(90deg, #33407C calc(var(--knob) / 2 + var(--run) * (var(--rise) - .13)), #A58BB8 calc(var(--knob) / 2 + var(--run) * (var(--rise) - .04)), #FFCFA6 calc(var(--knob) / 2 + var(--run) * (var(--rise) + .03)), #A9D7E3 calc(var(--knob) / 2 + var(--run) * (var(--rise) + .16)), #A9D7E3 calc(var(--knob) / 2 + var(--run) * (var(--set) - .20)), #FFC987 calc(var(--knob) / 2 + var(--run) * (var(--set) - .07)), #EE9279 calc(var(--knob) / 2 + var(--run) * (var(--set) + .00)), #8A5C93 calc(var(--knob) / 2 + var(--run) * (var(--set) + .07)), #33407C calc(var(--knob) / 2 + var(--run) * (var(--set) + .18))); }
+  .g-daybar input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; touch-action: pan-y; cursor: pointer; outline: none; }
+  .g-daybar input::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+  .g-daybar input::-moz-range-track { height: 44px; background: transparent; }
+  .g-daybar input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: 44px; background: transparent; border: 0; box-shadow: none; cursor: grab; }
+  .g-daybar input::-moz-range-thumb { width: var(--knob); height: 44px; background: transparent; border: 0; cursor: grab; }
+  .g-daybar-knob { position: absolute; top: 4px; left: calc(var(--run) * var(--at)); width: var(--knob); height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 18px; background: #FFFAF4; color: #1A0A00; font: 700 14px/1 var(--g-ui); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px rgba(26, 10, 0, .06), 0 2px 10px rgba(26, 10, 0, .2); pointer-events: none; transition: left .45s cubic-bezier(.2, .8, .2, 1); }
+  .g-daybar[data-picked] .g-daybar-knob { transition: none; }
+  .g-daybar-knob i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFE08A, #FBB03A); }
+  .g-daybar-knob i[data-moon] { background: transparent; box-shadow: inset 4px -2px 0 0 #36437A; }
+  .g-daybar input:focus-visible + .g-daybar-knob { outline: 3px solid var(--g-accent); outline-offset: 2px; }
+  .g-daybar-times { position: relative; height: 18px; margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--g-ink-2); }
+  .g-daybar-times span { position: absolute; left: calc(var(--knob) / 2 + var(--run) * var(--rise)); transform: translateX(calc(-100% * var(--rise) - var(--knob) / 2 * (1 - 2 * var(--rise)))); white-space: nowrap; }
+  .g-daybar-times span + span { left: calc(var(--knob) / 2 + var(--run) * var(--set)); transform: translateX(calc(-100% * var(--set) - var(--knob) / 2 * (1 - 2 * var(--set)))); }
+  .g-daybar-times b { font-weight: 700; color: var(--g-ink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 359px) { .g-daybar-times { font-size: 12px; } .g-daybar-times span:first-child { margin-left: -8px; } }
   .g-link-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--g-accent-ink); }
 
   /* Blocks */
@@ -410,12 +425,6 @@
     .g-place .g-d-bar { border-radius: 0; }
   }
 
-  /* Custom range: a thumb big enough for a thumb. */
-  .g-scrub input { -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y; }
-  .g-scrub input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--g-line); }
-  .g-scrub input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--g-line); }
-  .g-scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--g-sun); border: 3px solid var(--g-accent); }
-  .g-scrub input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--g-sun); border: 3px solid var(--g-accent); }
 
   /* Places as small pill cards */
   .g-pill-row { display: flex; flex-direction: column; gap: 10px; }
@@ -567,6 +576,7 @@
 @property --g-ground { syntax: "<color>"; inherits: true; initial-value: #FFFAF4; }
 @property --g-surface { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
 @keyframes g-drift { from { transform: translate3d(-68%, 0, 0); opacity: 0; } 14% { opacity: 1; } 86% { opacity: 1; } to { transform: translate3d(106%, 0, 0); opacity: 0; } }
+@keyframes g-now-in { from { opacity: 0; transform: translate3d(0, 4px, 0); } }
 @keyframes g-tide { from { transform: translate3d(-2.5%, 0, 0); } to { transform: translate3d(2.5%, 4%, 0); } }
 @keyframes g-puff { from { transform: translate3d(-5%, 3%, 0) scale(.95, 1.05); } to { transform: translate3d(6%, -3%, 0) scale(1.07, .93); } }
 @property --g-sunk { syntax: "<color>"; inherits: true; initial-value: #F6EBDF; }
