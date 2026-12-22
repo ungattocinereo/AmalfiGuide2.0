@@ -1,5 +1,5 @@
 export const PLACE_DETAIL_IMAGE_WIDTH = 1200;
-export const PLACE_DETAIL_IMAGE_QUALITY = 65;
+export const PLACE_DETAIL_IMAGE_QUALITY = 75;
 
 type PreloadPriority = "high" | "low" | "auto";
 
