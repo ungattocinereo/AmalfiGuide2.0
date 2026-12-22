@@ -161,7 +161,6 @@ src/
 │   ├── page.tsx                # Main page (static generation)
 │   └── globals.css             # Tailwind + custom styles
 ├── components/
-│   ├── main-content.tsx        # Primary client component (modal state)
 │   ├── navbar.tsx              # Fixed navigation bar
 │   ├── hero.tsx                # Full-viewport hero section
 │   ├── section-grid.tsx        # Adaptive category grid layouts

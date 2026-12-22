@@ -9,9 +9,21 @@ export const alt = "Amalfi.Day place card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Intentionally no generateStaticParams — the OG cards are rendered on demand
-// and cached at the edge. Pre-rendering 168 PNGs per build blew past Vercel's
-// free-tier upload quota; dynamic generation is both lighter and fresher.
+// The empty list means: draw no cards during the build (168 PNGs blew past
+// Vercel's free-tier upload quota), draw each one on its first request, then
+// keep it. Without this export every request draws the card again.
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+    return [];
+}
+
+// ImageResponse says "max-age=0" by default, and Vercel then treats the kept
+// card as stale and redraws it after every request. s-maxage lets it stay.
+const responseInit = {
+    ...size,
+    headers: { "Cache-Control": "public, max-age=86400, s-maxage=31536000" },
+};
 
 /**
  * Editorial OG card: brand-colored gradient background + category kicker +
@@ -26,7 +38,7 @@ export default async function OgImage({
 }) {
     const { locale, slug } = await params;
     if (!hasLocale(routing.locales, locale)) {
-        return new ImageResponse(<div style={{ width: "100%", height: "100%", background: "#1a0a00" }} />, size);
+        return new ImageResponse(<div style={{ width: "100%", height: "100%", background: "#1a0a00" }} />, responseInit);
     }
 
     const place = findPlaceBySlug(locale as Language, slug);
@@ -42,7 +54,7 @@ export default async function OgImage({
                     }}
                 />
             ),
-            size,
+            responseInit,
         );
     }
 
@@ -177,6 +189,6 @@ export default async function OgImage({
                 </div>
             </div>
         ),
-        size,
+        responseInit,
     );
 }

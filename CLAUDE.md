@@ -118,35 +118,29 @@ Categories are auto-created from H1 headers (`# Category Name`) in the markdown 
 - **Icons**: `@phosphor-icons/react`
 - **PWA**: `@ducanh2912/next-pwa`, disabled in dev. Manifest at `public/manifest.json`
 - **Path alias**: `@/*` maps to `./src/*`
-- **Deployment**: Vercel via GitHub Actions (see Deployment Pipeline below)
+- **Deployment**: Vercel Git integration (see Deployment Pipeline below)
 
 ## Deployment Pipeline
 
-Three-tier deployment via GitHub Actions + Vercel CLI:
+Deployments are made by **Vercel's Git integration** (one deployment per push):
 
-| Environment | Trigger | Domain | Workflow |
-|-------------|---------|--------|----------|
-| **Dev** | Push to any branch except `main` | Auto-generated `*.vercel.app` | `deploy-dev.yml` |
-| **Stage** | Push to `main` | Auto-generated `*.vercel.app` | `deploy-stage.yml` |
-| **Prod** | GitHub Release published | `guide.amalfi.day` | `deploy-prod.yml` |
+| Environment | Trigger | Domain |
+|-------------|---------|--------|
+| **Preview** | Push to any branch except `main` | Auto-generated `*.vercel.app` |
+| **Prod** | Push to `main` | `guide.amalfi.day` |
 
-### Branch Strategy
-- `feature/*` or any non-main branch → Dev preview deployment
-- `main` → Stage deployment (lint must pass)
-- GitHub Release (tag from main) → Production deployment
+GitHub Actions:
+- `deploy-stage.yml` — lint only, on push to `main` (no deploy).
+- `deploy-prod.yml` — on GitHub Release, redeploys the tag to prod via Vercel CLI (optional; main is already prod).
 
-### Environment Cleanup
-- Deleting a feature branch automatically removes its Vercel deployment
-- Stage is overwritten on each push to main
-- Production only changes on explicit GitHub Release
+Do not add CLI deploy steps for branches or main: they duplicate the Git integration's deployments and fill the Hobby plan's 10 GB Deployment Storage.
 
-### Creating a Release
-```bash
-gh release create v1.x.x --target main --title "Release title" --notes "Release notes"
-```
+### Storage hygiene
+- Old previews are removed by the project's Deployment Retention Policy (Vercel dashboard → Project Settings → Security).
+- Delete merged branches; their previews then expire with the retention policy.
 
 ### Environment Variables
-- `NEXT_PUBLIC_DEPLOY_ENV`: Set per workflow — `development`, `staging`, or `production`
+- `NEXT_PUBLIC_DEPLOY_ENV`: set only by `deploy-prod.yml`; the env badge falls back to `NEXT_PUBLIC_VERCEL_ENV` (`preview` → green DEV badge).
 - Vercel secrets (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`): In GitHub repo secrets
 
 ## Design Patterns

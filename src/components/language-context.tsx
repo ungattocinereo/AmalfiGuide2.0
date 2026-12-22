@@ -1,8 +1,9 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { Language, LANGUAGES } from "@/lib/i18n/types";
 
 type LanguageContextType = {
@@ -19,6 +20,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [isTransitioning, setIsTransitioning] = useState(false);
+
+  // Pages with a language in the address skip the proxy (see src/proxy.ts), so
+  // remember the language here: the installed app opens at "/" and reads it.
+  useEffect(() => {
+    if (locale !== routing.defaultLocale) {
+      document.cookie = `NEXT_LOCALE=${locale}; path=/; SameSite=lax`;
+    }
+  }, [locale]);
 
   // Use all translations (no namespace) so we can look up any "namespace.key" pattern
   const translations = useTranslations();

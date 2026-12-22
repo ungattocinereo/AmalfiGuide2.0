@@ -2,7 +2,10 @@
 'use client';
 
 export function EnvironmentBadge() {
-  const env = process.env.NEXT_PUBLIC_DEPLOY_ENV;
+  // Vercel's Git integration sets NEXT_PUBLIC_VERCEL_ENV; treat its previews as dev.
+  const env =
+    process.env.NEXT_PUBLIC_DEPLOY_ENV ??
+    (process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview' ? 'development' : undefined);
 
   // Only show in dev and stage — never in production
   if (!env || env === 'production') return null;
