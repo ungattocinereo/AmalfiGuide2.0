@@ -82,27 +82,21 @@
   .g-today-sub b { color: var(--g-ink); font-weight: 700; }
   /* The sky card. Every layer is still; useSkyPainter only sets the custom properties
      below, and they drive opacity and transform. Units: the card is 360 by 278. */
-  .g-sky { position: relative; aspect-ratio: 360 / 278; color: #33252B; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: color .6s ease; }
+  .g-sky { position: relative; aspect-ratio: 360 / 278; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .g-sky:active { cursor: grabbing; }
-  .g-sky[data-ink="light"] { color: #F1EEFB; }
   .g-sky i { display: block; }
-  .g-sky-card { position: absolute; inset: 7.2% 0 0; border-radius: 22px; overflow: hidden; isolation: isolate; }
-  /* Sky and water meet at the waterline. The air is measured from the card's own top edge. */
-  .g-sky-air { position: absolute; inset: 0 0 13.6%; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
-  .g-water { position: absolute; inset: 86.4% 0 0; overflow: hidden; background: linear-gradient(#A5CFD2, #C4DFDC); }
+  .g-sky-card { position: absolute; inset: 7.2% 0 7%; border-radius: 22px 22px 0 0; overflow: hidden; isolation: isolate; -webkit-mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, .8) 78%, transparent); mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, .8) 78%, transparent); }
+  /* The sky has no lower edge: it thins out into the page, and the sun sinks into the haze. */
+  .g-sky-air { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#A9D3E0, #D3E6E2 52%, #FBEBD3); }
   .g-wash { position: absolute; inset: 0; }
   .g-wash-dawn { opacity: var(--dawn); background: linear-gradient(#B9B6DC, #F3C3C6 48%, #FFD9A0); }
   .g-wash-golden { opacity: var(--golden); background: linear-gradient(#8E9CCB, #F2A48C 45%, #FFC46B); }
   .g-wash-dusk { opacity: var(--dusk); background: linear-gradient(#2F3270, #84528F 55%, #F08A6A); }
   .g-wash-night { opacity: var(--night); background: linear-gradient(#0B1030, #1A2655 60%, #36437A); }
-  .g-water .g-wash-dawn { background: linear-gradient(#F2C2B4, #D9C3D2); }
-  .g-water .g-wash-golden { background: linear-gradient(#F5A978, #E0A0A0); }
-  .g-water .g-wash-dusk { background: linear-gradient(#A9617E, #5A4684); }
-  .g-water .g-wash-night { background: linear-gradient(#1B2856, #0E1537); }
-  .g-stars { position: absolute; left: 0; bottom: -15.7%; width: 100%; fill: #FFF3D0; opacity: var(--night); }
+  .g-stars { position: absolute; left: 0; bottom: -8.16%; width: 100%; fill: #FFF3D0; opacity: var(--night); }
   .g-clouds { position: absolute; inset: 0 auto 0 0; width: 440%; opacity: calc(.62 - .48 * var(--night)); background: url(/guide-v2/sky-clouds.webp) 0 0 / 50% 100% repeat-x; transform: translate3d(calc(var(--drift) * .5), 0, 0); }
   /* An orbit is a layer as large as the whole sky, so moving it by a share of itself puts its corner at that point. */
-  .g-orbit { position: absolute; left: 0; bottom: -15.7%; width: 100%; aspect-ratio: 360 / 278; will-change: transform; }
+  .g-orbit { position: absolute; left: 0; bottom: -8.16%; width: 100%; aspect-ratio: 360 / 278; will-change: transform; }
   .g-orbit > * { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
   .g-orbit-sun { transform: translate3d(var(--sun-x), var(--sun-y), 0); opacity: var(--sun-up); }
   .g-orbit-moon { transform: translate3d(var(--moon-x), var(--moon-y), 0); opacity: var(--moon-up); }
@@ -111,15 +105,8 @@
   .g-glow-warm { opacity: var(--sun-low); background: radial-gradient(closest-side, rgba(255, 236, 180, .95), rgba(255, 196, 104, .55) 28%, rgba(255, 150, 84, .2) 60%, transparent); }
   .g-disc { width: 8.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFF6D6, #FFD25E 55%, #FBB03A); }
   .g-disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #FFB45A, #F43600); opacity: var(--sun-low); }
-  /* The path of light on the water, under the sun or the moon. */
-  .g-glitter { position: absolute; inset: 0; }
-  .g-glitter i { position: absolute; left: -17%; top: 0; width: 34%; height: 100%; background: repeating-linear-gradient(transparent 0 2px, currentColor 2px 3.5px, transparent 3.5px 6px); -webkit-mask-image: radial-gradient(50% 100% at 50% 0, #000, transparent); mask-image: radial-gradient(50% 100% at 50% 0, #000, transparent); }
-  .g-glitter-sun { color: #FFF1C2; transform: translate3d(var(--sun-x), 0, 0); opacity: calc(var(--sun-up) * (.35 + .35 * var(--sun-low))); }
-  .g-glitter-moon { color: #E9E6FF; transform: translate3d(var(--moon-x), 0, 0); opacity: calc(var(--moon-up) * .45); }
-  .g-water-lights { position: absolute; left: 22%; width: 56%; inset-block: 0; opacity: var(--light-3); background: radial-gradient(50% 100% at 50% 0, rgba(255, 176, 74, .5), transparent); }
-
-  /* The town, day under night. It stands on the waterline and its bell tower rises above the card. */
-  .g-sky-art { position: absolute; left: 50%; bottom: 10%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+  /* The town, day under night. Its foot fades into the haze and its bell tower rises above the card. */
+  .g-sky-art { position: absolute; left: 50%; bottom: 8%; width: 70.5%; aspect-ratio: 900 / 909; transform: translateX(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
   .g-sky-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .g-sky-art .g-day { transition: opacity .5s ease; }
   .g-sky-art .g-day[data-in] { opacity: 1; }
@@ -148,6 +135,11 @@
   .g-cloud-2 .g-puff-b i { background-image: url(/guide-v2/cloud-1.webp); transform: scaleX(-1); }
   .g-cloud-3 .g-puff i { background-image: url(/guide-v2/cloud-3.webp); transform: scaleX(-1); }
   .g-cloud-3 .g-puff-b i { background-image: url(/guide-v2/cloud-2.webp); }
+  .g-haze { position: absolute; inset: auto 0 6%; height: 14%; pointer-events: none; }
+  .g-haze .g-puff { left: 4%; top: 0; width: 58%; height: 96%; aspect-ratio: auto; animation-duration: 31s; }
+  .g-haze .g-puff-b { left: 45%; top: 14%; width: 52%; animation-duration: 43s; }
+  .g-haze .g-puff i { background-image: url(/guide-v2/cloud-2.webp); opacity: calc(.42 - .2 * var(--night)); }
+  .g-haze .g-puff-b i { background-image: url(/guide-v2/cloud-3.webp); }
   @media (min-width: 900px) { .g-front { inset-inline: -6%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); } }
   @media (prefers-reduced-motion: reduce) {
     .g-cloud, .g-puff { animation: none; }
@@ -155,7 +147,7 @@
     .g-cloud-2 { transform: translate3d(-20%, 0, 0); }
     .g-cloud-3 { transform: translate3d(73%, 0, 0); }
   }
-  .g-sky-times { position: absolute; inset: auto 0 0; height: 12.6%; padding-inline: 14px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
+  .g-sky-times { position: absolute; inset: auto 0 -1.5%; padding-inline: 2px; display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--g-ui); pointer-events: none; }
   .g-sky-times b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .g-sky-times span { display: inline-flex; align-items: baseline; gap: 6px; }
   .g-sky-hint { padding-bottom: 2px; }

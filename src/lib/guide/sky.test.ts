@@ -5,7 +5,7 @@ const winter = { rise: 443, set: 999 };
 const summer = { rise: 332, set: 1230 };
 
 describe("skyPath", () => {
-    it("starts and ends under the waterline and stays inside the card", () => {
+    it("starts and ends below the haze and stays inside the card", () => {
         for (const u of [0, 1]) expect(skyPath(u)[1]).toBeGreaterThan(SKY.horizon + 15);
         for (let u = 0; u <= 1; u += 0.01) expect(skyPath(u)[1]).toBeGreaterThan(20 + 15);
     });

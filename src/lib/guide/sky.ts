@@ -1,6 +1,6 @@
 import type { SunTimes } from "./time";
 
-/** The sky card in its own units: its width, its full height, and the waterline the sun rises from. */
+/** The sky card in its own units: its width, its full height, and the level where the sun comes out of the haze. */
 export const SKY = { width: 360, height: 278, horizon: 243 };
 
 const DAY = 1440;
@@ -15,7 +15,7 @@ const swell = (a: number, b: number, c: number, d: number, v: number) => smooth(
 
 /**
  * The way across the sky, for the sun by day and the moon by night. One swing
- * with no level stretch: out of the sea on the left, up along the outline of the
+ * with no level stretch: out of the haze on the left, up along the outline of the
  * town, over the crest just before the bell tower, and down behind the houses.
  * x runs evenly with time, so a finger dragged across the sky keeps pace with it.
  */
@@ -30,7 +30,7 @@ export type SkyLook = {
     moon: [number, number];
     sunUp: number;
     moonUp: number;
-    /** How low the sun is: 1 at the water, 0 when it stands high. */
+    /** How low the sun is: 1 at the haze, 0 when it stands high. */
     low: number;
     /** Strength of each painted sky. */
     dawn: number;

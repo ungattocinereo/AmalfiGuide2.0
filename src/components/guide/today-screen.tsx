@@ -191,7 +191,6 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
             style={FIRST_LIGHT}
             role="img"
             aria-label={sun ? `${t("contextWidget.sunset")} ${hhmm(sun.set)}` : t("contextWidget.sunset")}
-            data-ink={ready && (minute < sun.rise - 15 || minute > sun.set + 6) ? "light" : undefined}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}
@@ -214,15 +213,6 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                     <div className="g-orbit g-orbit-sun"><i className="g-glow" /><i className="g-glow g-glow-warm" /><i className="g-disc" /></div>
                     <i className="g-clouds" />
                 </div>
-                <div className="g-water">
-                    <i className="g-wash g-wash-dawn" />
-                    <i className="g-wash g-wash-golden" />
-                    <i className="g-wash g-wash-dusk" />
-                    <i className="g-wash g-wash-night" />
-                    <div className="g-glitter g-glitter-sun"><i /></div>
-                    <div className="g-glitter g-glitter-moon"><i /></div>
-                    <i className="g-water-lights" />
-                </div>
             </div>
             {/* The town stands in front of the sky and its bell tower rises above the card; the sun passes behind it. */}
             <div className="g-sky-art">
@@ -236,6 +226,11 @@ function Sky({ minute, sun, onScrub }: SkyProps) {
                 <i className="g-lit g-lit-1" />
                 <i className="g-lit g-lit-2" />
                 <i className="g-lit g-lit-3" />
+            </div>
+            {/* A breath of haze at the foot of the town, where the picture melts into the page. */}
+            <div className="g-haze" aria-hidden="true">
+                <div className="g-puff"><i /></div>
+                <div className="g-puff g-puff-b"><i /></div>
             </div>
             {/* Near clouds, in front of the town and past the edges of the card. Each is two washes that shift against each other, so its shape keeps changing. */}
             <div className="g-front" aria-hidden="true">
