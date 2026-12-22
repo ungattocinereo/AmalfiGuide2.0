@@ -179,11 +179,11 @@
   .g-daybar-knob i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFE08A, #FBB03A); }
   .g-daybar-knob i[data-moon] { background: transparent; box-shadow: inset 4px -2px 0 0 #36437A; }
   .g-daybar input:focus-visible + .g-daybar-knob { outline: 3px solid var(--g-accent); outline-offset: 2px; }
-  .g-daybar-times { position: relative; height: 18px; margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--g-ink-2); }
-  .g-daybar-times span { position: absolute; left: calc(var(--knob) / 2 + var(--run) * var(--rise)); transform: translateX(calc(-100% * var(--rise) - var(--knob) / 2 * (1 - 2 * var(--rise)))); white-space: nowrap; }
-  .g-daybar-times span + span { left: calc(var(--knob) / 2 + var(--run) * var(--set)); transform: translateX(calc(-100% * var(--set) - var(--knob) / 2 * (1 - 2 * var(--set)))); }
+  .g-daybar-times { position: relative; height: 20px; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--g-ink-2); }
+  .g-daybar-times span { position: absolute; left: calc(var(--knob) / 2 + var(--run) * var(--rise)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .g-daybar-times span + span { left: calc(var(--knob) / 2 + var(--run) * var(--set)); }
+  .g-daybar-times svg.g-i { width: 20px; height: 20px; color: var(--g-accent-ink); }
   .g-daybar-times b { font-weight: 700; color: var(--g-ink); font-variant-numeric: tabular-nums; }
-  @media (max-width: 359px) { .g-daybar-times { font-size: 12px; } .g-daybar-times span:first-child { margin-left: -8px; } }
   .g-link-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--g-accent-ink); }
 
   /* Blocks */
