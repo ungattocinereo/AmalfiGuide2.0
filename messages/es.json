@@ -178,7 +178,8 @@
     "why": {
       "openUntil": "Abierto hasta las {t}",
       "opensAt": "Abre a las {t}",
-      "best": "Mejor momento: {x}"
+      "best": "Mejor momento: {x}",
+      "closesIn": "Cierra en {n} min"
     },
     "game": {
       "lemons": "Limones: {n}",
@@ -208,7 +209,10 @@
       "directions": "Cómo llegar",
       "more": "Leer más",
       "copy": "Copiar",
-      "copied": "Copiado"
+      "copied": "Copiado",
+      "removed": "Quitado de mi lista",
+      "undo": "Deshacer",
+      "photo": "Ver la foto a pantalla completa"
     },
     "detail": {
       "tip": "El consejo de Greg",
@@ -243,7 +247,11 @@
       "essentials": "Diez cosas que no perderse",
       "pack": "Antes de salir",
       "packSub": "Se reinicia cada mañana.",
-      "note": "Las marcas se guardan solo en este teléfono."
+      "note": "Las marcas se guardan solo en este teléfono.",
+      "share": "Compartir mi lista",
+      "shared": "Una lista compartida contigo",
+      "sharedAdd": "Añadir estos lugares a mi lista",
+      "sharedAdded": "Añadidos a mi lista"
     },
     "pack": {
       "water": "Botella de agua",

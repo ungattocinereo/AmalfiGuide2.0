@@ -24,16 +24,42 @@ function initialValues(service: ServiceKey, plan?: string): Record<string, strin
     return values;
 }
 
+/**
+ * What the guest has typed, so closing the form or leaving the page does not lose it.
+ * Kept until this browser tab is closed. The name and contact fill every request.
+ */
+const DRAFT_KEY = "amalfi.request";
+type Draft = { name: string; contact: string; forms: Record<string, { values: Record<string, string>; note: string }> };
+
+function loadDraft(): Draft {
+    const empty: Draft = { name: "", contact: "", forms: {} };
+    try {
+        return { ...empty, ...(JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}") as Partial<Draft>) };
+    } catch {
+        return empty;
+    }
+}
+
+function saveDraft(draft: Draft) {
+    try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+        // Storage is off or full: the form still works, it is just not remembered.
+    }
+}
+
 type Status = "idle" | "sending" | "sent" | "error";
 
 function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () => void }) {
     const { t, toast } = useGuide();
     const locale = useLocale();
     const service = SERVICES[request.service];
-    const [values, setValues] = useState(() => initialValues(request.service, request.plan));
-    const [note, setNote] = useState("");
-    const [name, setName] = useState("");
-    const [contact, setContact] = useState("");
+    const formKey = `${request.service}:${request.plan ?? ""}`;
+    const [draft] = useState(loadDraft);
+    const [values, setValues] = useState(() => draft.forms[formKey]?.values ?? initialValues(request.service, request.plan));
+    const [note, setNote] = useState(draft.forms[formKey]?.note ?? "");
+    const [name, setName] = useState(draft.name);
+    const [contact, setContact] = useState(draft.contact);
     const [trap, setTrap] = useState("");
     const [contactError, setContactError] = useState(false);
     const [status, setStatus] = useState<Status>("idle");
@@ -45,6 +71,13 @@ function RequestForm({ request, onClose }: { request: GuideRequest; onClose: () 
         openedAt.current = Date.now();
         close.current?.focus();
     }, []);
+
+    useEffect(() => {
+        const forms = { ...loadDraft().forms };
+        if (status === "sent") delete forms[formKey];
+        else forms[formKey] = { values, note };
+        saveDraft({ name, contact, forms });
+    }, [formKey, values, note, name, contact, status]);
 
     const chosen = service.groups.filter((g) => values[g.key]);
     /** What the guest reads and could send themselves, in their language. */

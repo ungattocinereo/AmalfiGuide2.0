@@ -11,6 +11,9 @@ import { GoldenLemon } from "./golden-lemon";
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;
 
+/** What a toast can offer to do, e.g. undo. */
+export type ToastAction = { label: string; run: () => void };
+
 export type GuideRequest = { service: ServiceKey; plan?: string };
 
 type GuideContextValue = {
@@ -23,7 +26,7 @@ type GuideContextValue = {
     sun: SunTimes | null;
     coldSea: boolean;
     t: Translate;
-    toast: (message: string) => void;
+    toast: (message: string, action?: ToastAction) => void;
     /** Marks a place visited or not, and hands out lemons and day stamps. */
     visit: (id: string) => void;
     toggleSave: (id: string) => void;
@@ -52,7 +55,7 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
     const t = useT();
     const state = useGuideState();
     const now = useRomeNow();
-    const [message, setMessage] = useState<string | null>(null);
+    const [message, setMessage] = useState<{ text: string; action?: ToastAction } | null>(null);
     const [request, setRequest] = useState<GuideRequest | null>(null);
     /** True while the "you earned the golden lemon" moment is on screen. */
     const [golden, setGolden] = useState(false);
@@ -64,10 +67,10 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
     const sun = useMemo(() => (date ? sunTimes() : null), [date]);
     const coldSea = now ? isColdSea(now.month) : false;
 
-    const toast = useCallback((text: string) => {
-        setMessage(text);
+    const toast = useCallback((text: string, action?: ToastAction) => {
+        setMessage({ text, action });
         if (timer.current !== null) window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setMessage(null), 2200);
+        timer.current = window.setTimeout(() => setMessage(null), action ? 6000 : 2200);
     }, []);
     useEffect(() => () => {
         if (timer.current !== null) window.clearTimeout(timer.current);
@@ -102,6 +105,7 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
     const toggleSave = useCallback(
         (id: string) => {
             if (guideStore.toggleSaved(id)) toast(t("guide.act.saved"));
+            else toast(t("guide.act.removed"), { label: t("guide.act.undo"), run: () => guideStore.addSaved([id]) });
         },
         [t, toast],
     );
@@ -117,7 +121,22 @@ export function GuideProvider({ sections, children }: { sections: GuideSection[]
     return (
         <GuideContext.Provider value={value}>
             {children}
-            {message ? <div className="g-toast" role="status">{message}</div> : null}
+            {message ? (
+                <div className="g-toast" role="status">
+                    {message.text}
+                    {message.action ? (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                message.action?.run();
+                                setMessage(null);
+                            }}
+                        >
+                            {message.action.label}
+                        </button>
+                    ) : null}
+                </div>
+            ) : null}
             {golden ? <GoldenLemon onClose={() => setGolden(false)} /> : null}
         </GuideContext.Provider>
     );

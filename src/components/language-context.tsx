@@ -34,18 +34,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const setLanguage = useCallback((lang: Language) => {
     if (lang === locale) return;
+    // A shared list lives in the query, so it has to come along.
+    const href = pathname + window.location.search;
 
     // Use View Transitions API if available
     if (typeof document !== "undefined" && "startViewTransition" in document) {
       setIsTransitioning(true);
       (document as Document & { startViewTransition: (cb: () => void) => void })
         .startViewTransition(() => {
-          router.replace(pathname, { locale: lang });
+          router.replace(href, { locale: lang });
         });
       // Clear transitioning state after animation
       setTimeout(() => setIsTransitioning(false), 400);
     } else {
-      router.replace(pathname, { locale: lang });
+      router.replace(href, { locale: lang });
     }
   }, [locale, router, pathname]);
 

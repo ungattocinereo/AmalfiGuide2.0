@@ -60,6 +60,7 @@
   .g-nw { white-space: nowrap; }
   svg.g-ti { width: 18px; height: 18px; margin-left: 6px; vertical-align: -3px; stroke-width: 2; }
   .g-t-eat { color: var(--g-t-eat); } .g-t-see { color: var(--g-t-see); } .g-t-hike { color: var(--g-t-hike); } .g-t-swim { color: var(--g-t-swim); } .g-t-shop { color: var(--g-t-shop); }
+  :is(.g-meta, .g-fact, .g-pill-card) .g-on.g-soon { color: var(--g-accent-ink); }
   .g-blurb { font-size: 13.5px; line-height: 1.42; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; color: var(--g-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .g-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; font-weight: 500; color: var(--g-ink-2); }
   .g-meta .g-on { color: var(--g-sea); font-weight: 600; }
@@ -373,6 +374,27 @@
   .g-opening { position: fixed; inset: 0; z-index: 45; overflow: hidden; touch-action: none; background: var(--g-ground); animation: g-opening .2s cubic-bezier(.2, .8, .2, 1); }
   @keyframes g-opening { from { opacity: 0; transform: translate3d(32px, 0, 0); } }
 
+  .g-opening-prev { animation-name: g-opening-prev; }
+  @keyframes g-opening-prev { from { opacity: 0; transform: translate3d(-32px, 0, 0); } }
+
+  /* The place photo: a click opens it over the whole screen */
+  .g-zoom { position: absolute; inset: 0; width: 100%; cursor: zoom-in; }
+  .g-zoom:focus-visible { outline-offset: -4px; }
+  .g-photo { position: fixed; inset: 0; z-index: 65; background: rgba(18, 6, 0, .96); cursor: zoom-out; animation: g-gold-fade .2s ease both; }
+  .g-photo img { object-fit: contain; }
+  .g-photo .g-round { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: var(--g-gut-r); }
+  .g-photo .g-ai { left: var(--g-gut-l); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+
+  /* The language button on a place photo */
+  .g-round-lang { width: auto; min-width: 44px; padding: 0 12px; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 13px; }
+
+  /* Photos under the pointer: the picture comes a little closer and leans towards the
+     pointer (--mx and --my, from PlaceLink). Only for a mouse: a tap would leave it stuck. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.g-row-link, .g-tile, .g-stop a, .g-ck > a, .g-pill-card, .g-quest a, a.g-svc) .g-ph img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+    :is(.g-row-link, .g-tile, .g-stop a, .g-ck > a, .g-pill-card, .g-quest a, a.g-svc):hover .g-ph img { transform: translate3d(calc(var(--mx, 0) * -7%), calc(var(--my, 0) * -7%), 0) scale(1.09); }
+  }
+
   /* Tab bar */
   .g-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 var(--g-gut-r) env(safe-area-inset-bottom, 0px) var(--g-gut-l); background: var(--g-ground); border-top: 1px solid var(--g-line); }
   /* A finger that slips on the bar must not scroll the page: the browser would drop the tap. */
@@ -390,7 +412,16 @@
 
   .g-toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--g-tabs-h) + env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px; background: var(--g-ink); color: var(--g-ground); font-weight: 600; font-size: 14px; text-align: center; }
 
+  .g-toast:has(button) { display: flex; align-items: center; gap: 4px; padding-block: 0; padding-right: 6px; white-space: nowrap; }
+  .g-toast button { min-height: 44px; padding: 0 12px; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .g-sec-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .g-sec-row .g-link-btn svg { width: 18px; height: 18px; }
+  .g-start { align-self: flex-start; }
+
   @media (min-width: 900px) {
+    .g-d-top .g-lang { position: relative; }
+    .g-d-top .g-langs { position: absolute; top: 52px; right: 0; }
     .g-view { padding-left: 96px; padding-bottom: 60px; }
     .g-tabs { top: 0; right: auto; width: 96px; grid-template-columns: 1fr; grid-auto-rows: 72px; align-content: center; border-top: 0; border-right: 1px solid var(--g-line); padding: 0; }
     .g-tabs a[aria-current="page"]::before { top: 22px; left: -1px; width: 3px; height: 28px; border-radius: 0 3px 3px 0; }

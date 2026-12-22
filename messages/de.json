@@ -178,7 +178,8 @@
     "why": {
       "openUntil": "Geöffnet bis {t}",
       "opensAt": "Öffnet um {t}",
-      "best": "Beste Zeit: {x}"
+      "best": "Beste Zeit: {x}",
+      "closesIn": "Schließt in {n} Min."
     },
     "game": {
       "lemons": "Zitronen: {n}",
@@ -208,7 +209,10 @@
       "directions": "Route anzeigen",
       "more": "Weiterlesen",
       "copy": "Kopieren",
-      "copied": "Kopiert"
+      "copied": "Kopiert",
+      "removed": "Von der Liste entfernt",
+      "undo": "Rückgängig",
+      "photo": "Foto im Vollbild öffnen"
     },
     "detail": {
       "tip": "Gregs Tipp",
@@ -243,7 +247,11 @@
       "essentials": "Zehn Dinge, die man nicht verpassen sollte",
       "pack": "Bevor es losgeht",
       "packSub": "Wird jeden Morgen zurückgesetzt.",
-      "note": "Die Haken bleiben nur auf diesem Telefon."
+      "note": "Die Haken bleiben nur auf diesem Telefon.",
+      "share": "Meine Liste teilen",
+      "shared": "Eine mit Ihnen geteilte Liste",
+      "sharedAdd": "Diese Orte auf meine Liste setzen",
+      "sharedAdded": "Auf die Liste gesetzt"
     },
     "pack": {
       "water": "Wasserflasche",

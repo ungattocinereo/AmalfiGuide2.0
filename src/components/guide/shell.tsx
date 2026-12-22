@@ -1,16 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useLocale } from "next-intl";
+import { useRef, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { useLanguage } from "@/components/language-context";
 import { PLANS } from "@/data/guide-meta";
 import { planComplete } from "@/lib/guide/game";
-import { LANGUAGES, type Language } from "@/lib/i18n/types";
 import { GOLD_LEMON_IMAGE, LEMON_IMAGE } from "./golden-lemon";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
+import { LanguageMenu } from "./language-menu";
 import { TabLink, useOpenTab, useTab } from "./tab-view";
 import { setRootTheme, withThemeTransition } from "./theme";
 
@@ -20,29 +18,9 @@ const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
 export function TopBar() {
     const { t } = useGuide();
-    const locale = useLocale();
-    const { setLanguage } = useLanguage();
     const { resolvedTheme, setTheme } = useTheme();
-    const [open, setOpen] = useState(false);
-    const menu = useRef<HTMLDivElement>(null);
     // The theme is only known in the browser; until then the label must match the server's.
     const dark = useHydrated() && resolvedTheme === "dark";
-
-    useEffect(() => {
-        if (!open) return;
-        const onPointer = (event: PointerEvent) => {
-            if (!menu.current?.contains(event.target as Node)) setOpen(false);
-        };
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setOpen(false);
-        };
-        document.addEventListener("pointerdown", onPointer);
-        document.addEventListener("keydown", onKey);
-        return () => {
-            document.removeEventListener("pointerdown", onPointer);
-            document.removeEventListener("keydown", onKey);
-        };
-    }, [open]);
 
     return (
         <header className="g-top g-wrap">
@@ -50,30 +28,7 @@ export function TopBar() {
                 <Image src="/images/icon.png" alt="" width={32} height={32} />
                 <span>Amalfi.Day</span>
             </TabLink>
-            <div ref={menu}>
-                <button type="button" className="g-pill-btn" aria-haspopup="true" aria-expanded={open} aria-label={t("navbar.language")} onClick={() => setOpen((v) => !v)}>
-                    <Icon name="globe" />
-                    {locale.toUpperCase()}
-                </button>
-                {open ? (
-                    <div className="g-langs">
-                        {(Object.keys(LANGUAGES) as Language[]).map((code) => (
-                            <button
-                                key={code}
-                                type="button"
-                                lang={code}
-                                aria-current={code === locale}
-                                onClick={() => {
-                                    setOpen(false);
-                                    setLanguage(code);
-                                }}
-                            >
-                                {LANGUAGES[code].nativeName}
-                            </button>
-                        ))}
-                    </div>
-                ) : null}
-            </div>
+            <LanguageMenu className="g-pill-btn" />
             <button
                 type="button"
                 className="g-pill-btn"

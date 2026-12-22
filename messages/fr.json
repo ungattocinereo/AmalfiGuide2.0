@@ -178,7 +178,8 @@
     "why": {
       "openUntil": "Ouvert jusqu'à {t}",
       "opensAt": "Ouvre à {t}",
-      "best": "Meilleur moment : {x}"
+      "best": "Meilleur moment : {x}",
+      "closesIn": "Ferme dans {n} min"
     },
     "game": {
       "lemons": "Citrons : {n}",
@@ -208,7 +209,10 @@
       "directions": "Itinéraire",
       "more": "Lire la suite",
       "copy": "Copier",
-      "copied": "Copié"
+      "copied": "Copié",
+      "removed": "Retiré de ma liste",
+      "undo": "Annuler",
+      "photo": "Voir la photo en plein écran"
     },
     "detail": {
       "tip": "Le conseil de Greg",
@@ -243,7 +247,11 @@
       "essentials": "Dix choses à ne pas manquer",
       "pack": "Avant de sortir",
       "packSub": "Remis à zéro chaque matin.",
-      "note": "Les coches restent uniquement sur ce téléphone."
+      "note": "Les coches restent uniquement sur ce téléphone.",
+      "share": "Partager ma liste",
+      "shared": "Une liste partagée avec vous",
+      "sharedAdd": "Ajouter ces lieux à ma liste",
+      "sharedAdded": "Ajoutés à ma liste"
     },
     "pack": {
       "water": "Gourde",
