@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { AREA_NAME } from "@/data/guide-meta";
 import type { PlaceLink } from "@/lib/guide/data";
 import { hoursInfo } from "@/lib/guide/hours";
@@ -12,7 +12,6 @@ import { routeAssets, type RouteAsset } from "@/lib/place-routes";
 import { useGuide } from "./guide-context";
 import { Icon, type IconName } from "./icons";
 import { LanguageMenu } from "./language-menu";
-import { PhotoViewer } from "./photo-viewer";
 import { isPlaceOpening, useLeavePlace, useStepPlace, useThumb } from "./place-opening";
 import { PlaceName, PlaceRow, SaveButton, openLabel } from "./place-bits";
 import { useShare } from "./share";
@@ -70,13 +69,6 @@ export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle =
 
     const thumb = useThumb(place);
 
-    const [photo, setPhoto] = useState(false);
-    const closePhoto = useCallback(() => setPhoto(false), []);
-    const openPhoto = () => {
-        window.history.pushState(null, "", window.location.href);
-        setPhoto(true);
-    };
-
     const back = onBack ?? leave;
     /** Escape closes the place, the left and right arrows leaf through the list it was opened from. */
     const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -104,7 +96,6 @@ export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle =
                 {/* eslint-disable-next-line @next/next/no-img-element -- the exact file the card has already loaded */}
                 {thumb ? <img src={thumb} alt="" className="g-d-thumb" /> : null}
                 <Image src={place.image} alt={place.name} fill sizes="(min-width: 900px) 720px, 100vw" priority placeholder={place.blur && !thumb ? "blur" : "empty"} blurDataURL={place.blur} />
-                {preview ? null : <button type="button" className="g-zoom" aria-label={t("guide.act.photo")} onClick={openPhoto} />}
                 {place.ai ? <i className="g-ai" title={t("aiDisclosure.modified")}>AI</i> : null}
                 <div className="g-d-top">
                     <button type="button" className="g-round" aria-label={t("placeDetails.backToGuide")} onClick={back}><Icon name="back" /></button>
@@ -204,7 +195,6 @@ export function PlaceScreen({ place, paragraphs = [], links = [], sectionTitle =
                     <Icon name="check" />
                 </button>
             </div>
-            {photo ? <PhotoViewer place={place} onClose={closePhoto} /> : null}
         </article>
     );
 }

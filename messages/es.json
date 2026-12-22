@@ -211,8 +211,7 @@
       "copy": "Copiar",
       "copied": "Copiado",
       "removed": "Quitado de mi lista",
-      "undo": "Deshacer",
-      "photo": "Ver la foto a pantalla completa"
+      "undo": "Deshacer"
     },
     "detail": {
       "tip": "El consejo de Greg",
