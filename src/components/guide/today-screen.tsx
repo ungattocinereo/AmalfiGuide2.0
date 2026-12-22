@@ -30,7 +30,7 @@ const STARS: [number, number, number][] = [
 const FIRST_LIGHT = skyVars(0, { rise: 0, set: 720 }) as React.CSSProperties;
 const INTRO_MS = 2600;
 /** Clock minutes in which a near cloud crosses the card once when the guest moves time. */
-const CLOUD_LAP = 900;
+const CLOUD_LAP = 1800;
 /** The day plays through once per visit, not on every return to this tab. */
 let introPlayed = false;
 

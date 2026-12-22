@@ -100,7 +100,7 @@
   .g-water .g-wash-dusk { background: linear-gradient(#A9617E, #5A4684); }
   .g-water .g-wash-night { background: linear-gradient(#1B2856, #0E1537); }
   .g-stars { position: absolute; left: 0; bottom: -15.7%; width: 100%; fill: #FFF3D0; opacity: var(--night); }
-  .g-clouds { position: absolute; inset: 0 auto 0 0; width: 440%; opacity: calc(.8 - .62 * var(--night)); background: url(/guide-v2/sky-clouds.webp) 0 0 / 50% 100% repeat-x; transform: translate3d(calc(var(--drift) * .5), 0, 0); }
+  .g-clouds { position: absolute; inset: 0 auto 0 0; width: 440%; opacity: calc(.62 - .48 * var(--night)); background: url(/guide-v2/sky-clouds.webp) 0 0 / 50% 100% repeat-x; transform: translate3d(calc(var(--drift) * .5), 0, 0); }
   /* An orbit is a layer as large as the whole sky, so moving it by a share of itself puts its corner at that point. */
   .g-orbit { position: absolute; left: 0; bottom: -15.7%; width: 100%; aspect-ratio: 360 / 278; will-change: transform; }
   .g-orbit > * { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
@@ -137,13 +137,13 @@
   /* Near clouds. The moving parts only slide and fade, which the phone's graphics chip does by itself; the colour sits on the still <i>. */
   .g-front { position: absolute; inset: -9% calc(-1 * var(--g-gut-r)) 8% calc(-1 * var(--g-gut-l)); overflow: hidden; pointer-events: none; }
   .g-cloud { position: absolute; left: 0; width: 100%; aspect-ratio: 4 / 1; animation: g-drift 150s linear infinite; will-change: transform, opacity; }
-  .g-cloud-1 { --w: 64%; top: 1%; animation-delay: -75s; }
-  .g-cloud-2 { --w: 50%; top: 50%; animation-duration: 210s; animation-delay: -58s; }
-  .g-cloud-3 { --w: 46%; top: 29%; animation-duration: 180s; animation-delay: -146s; }
+  .g-cloud-1 { --w: 52%; top: 3%; animation-delay: -75s; }
+  .g-cloud-2 { --w: 38%; top: 54%; animation-duration: 210s; animation-delay: -58s; }
+  .g-cloud-3 { --w: 34%; top: 33%; animation-duration: 180s; animation-delay: -146s; }
   .g-puff { position: absolute; left: 0; top: 0; width: var(--w); aspect-ratio: 620 / 260; animation: g-puff 19s ease-in-out infinite alternate; will-change: transform; }
   .g-puff-b { left: 9%; top: 9%; animation-duration: 27s; animation-direction: alternate-reverse; }
-  .g-puff i { width: 100%; height: 100%; background: url(/guide-v2/cloud-1.webp) 0 0 / 100% 100% no-repeat; opacity: calc(.66 - .26 * var(--night)); --warm: max(0, var(--golden) - var(--dusk), .6 * var(--dawn) - var(--dusk)); filter: sepia(calc(.62 * var(--warm))) saturate(calc(1 + var(--warm) + .6 * var(--dusk) + .5 * var(--night))) hue-rotate(calc(-34deg * var(--warm) + 26deg * var(--dusk))) brightness(calc(1 - .18 * var(--dusk) * (1 - var(--night)) - .4 * var(--night))); }
-  .g-puff-b i { background-image: url(/guide-v2/cloud-3.webp); opacity: calc(.5 - .2 * var(--night)); }
+  .g-puff i { width: 100%; height: 100%; background: url(/guide-v2/cloud-1.webp) 0 0 / 100% 100% no-repeat; opacity: calc(.46 - .18 * var(--night)); --warm: max(0, var(--golden) - var(--dusk), .6 * var(--dawn) - var(--dusk)); filter: sepia(calc(.62 * var(--warm))) saturate(calc(1 + var(--warm) + .6 * var(--dusk) + .5 * var(--night))) hue-rotate(calc(-34deg * var(--warm) + 26deg * var(--dusk))) brightness(calc(1 - .18 * var(--dusk) * (1 - var(--night)) - .4 * var(--night))); }
+  .g-puff-b i { background-image: url(/guide-v2/cloud-3.webp); opacity: calc(.28 - .11 * var(--night)); }
   .g-cloud-2 .g-puff i { background-image: url(/guide-v2/cloud-2.webp); }
   .g-cloud-2 .g-puff-b i { background-image: url(/guide-v2/cloud-1.webp); transform: scaleX(-1); }
   .g-cloud-3 .g-puff i { background-image: url(/guide-v2/cloud-3.webp); transform: scaleX(-1); }
